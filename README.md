@@ -1,250 +1,290 @@
-# Vision's Last Exam (VLE) — Benchmark Tasks (`v0.1`)
+<div align="center">
 
-**English** | [中文](./README_zh.md)
+<h1>Vision's Last Exam</h1>
 
-**Vision's Last Exam (VLE)** is a native multimodal benchmark (Harbor 1.4 format) centered on **Superhuman Visual Intelligence**. Release `v0.1` comprises **122 standardized tasks** designed for frontier coding and multimodal agents equipped with full code-execution and vision tooling, adhering to four strict principles:
+<p><strong>Can frontier models see, track and decode what trained observers miss?</strong></p>
 
-1. **Human-Intractable**: Beyond reliable human performance even with unrestricted frame-by-frame replay;
-2. **Pixel-Recoverable & 100% Objective Ground Truth**: Grounded exclusively in physical sensors, precision scales, DNA barcoding, clinical imaging, industrial pixel masks, synchronized native acoustics, official match telemetry, or unedited live captures (**77** silent videos with audio physically stripped, **30** audio-visual tasks retaining native synchronized audio, and **15** specialized multi-image suites covering clinical imaging, industrial inspection, remote sensing, and microscopy);
-3. **Coding-Agent-Hard & Native Multimodal**: Eliminates threshold shortcuts, single-frame heuristics, and prompt hints, demanding native spatiotemporal perception combined with programmatic reasoning;
-4. **Privacy-by-Design**: **108** tasks enforce strict zero-face framing (`strict_zero_face`), **11** tasks use public broadcast, speech, film, or public video exceptions, and **3** physiological signal tasks (rPPG heart rate / respiration rate) retain facial or thoracic regions by task definition.
+<p>
+  English | <a href="README_zh.md">中文</a> &nbsp;·&nbsp;
+  <a href="https://vision-last-exam.github.io/">Project Page &amp; Live Demo</a> &nbsp;·&nbsp;
+  <a href="https://vision-last-exam.github.io/#results">Leaderboard</a> &nbsp;·&nbsp;
+  <a href="tasks/README.md">Task Suite (122)</a> &nbsp;·&nbsp;
+  <a href="https://harborframework.com/">Harbor 1.4</a>
+</p>
 
----
+<img src="media/overview.png" width="96%" alt="Vision's Last Exam overview: 122 native multimodal tasks across 12 domains and 3 visual capabilities (33 Perception, 26 Tracking, 63 Inverse Decoding)">
 
-## 1. Taxonomy & Domain Coverage (`122` Tasks)
+</div>
 
-### 1.1 Cognitive Capability Taxonomy (3 L1 × 6 L2 Categories)
+**Vision's Last Exam (VLE)** is a native multimodal benchmark testing whether frontier coding and multimodal agents can achieve **Superhuman Visual Intelligence**—detecting subtle spatiotemporal signals, tracking high-capacity motion, and inferring hidden physical causes from visible effects where even trained human observers fail.
 
-| Level-1 Category (L1) | Level-2 Category (L2) | Tasks | Silent Video | Audio-Visual | Multi-Image |
+Release `v0.1` packages **122 standardized [Harbor 1.4](https://harborframework.com/) tasks** spanning **12 domains** (**77** silent videos with audio physically stripped, **30** synchronized audio-visual recordings, and **15** specialized multi-image suites). Every task is grounded in 100% objective measurements (physical sensors, precision scales, clinical diagnoses, industrial pixel masks, DNA barcoding, native acoustics, or unedited live captures), scored with a strict binary `{0, 1}` verifier, and backed by verified `oracle` solutions (**122 / 122** pass) and privacy-by-design framing (**108** strict zero-face, **11** public-media exceptions, **3** physiological signal tasks).
+
+## Main Results
+
+We evaluate **5 frontier models** across all **122 tasks** under a shared **High-effort, strictly airgapped** setting (`web_search = 0`). Scores report **pass rate (%)** with binary `{0, 1}` grading (timeouts count as `0`). Best score per column is in **bold**. See the [interactive leaderboard](https://vision-last-exam.github.io/#results) for live updates.
+
+| Model | Effort | Overall (122) | Perception (33) | Tracking (26) | Inverse Decoding (63) |
+| :--- | :---: | ---: | ---: | ---: | ---: |
+| **GPT-6.3 Astra** | High | **34.4** | **39.4** | **34.6** | **31.7** |
+| **GPT-6.1 Sol** | High | 18.9 | 27.3 | 23.1 | 12.7 |
+| **DeepSeek-V4.1-1214** | High | 18.0 | 33.3 | 19.2 | 9.5 |
+| **MiniMax-M4** | High | 11.5 | 24.2 | 15.4 | 3.2 |
+| **GPT-5.6 Sol** | High | 9.8 | 15.2 | 7.7 | 7.9 |
+
+**Key Findings:**
+
+- **Large frontier headroom:** Even the leading model (**GPT-6.3 Astra**) solves only **34.4%** of VLE, while the other four score **9.8%–18.9%**, leaving nearly two-thirds of the benchmark unsolved.
+- **Inverse Decoding is the steepest cliff:** Most models drop sharply from **Perception** (15.2%–33.3%) to **Inverse Decoding** (3.2%–12.7%), whereas **GPT-6.3 Astra** separates itself by sustaining **31.7%** on Inverse Decoding.
+
+## Benchmark Overview
+
+VLE organizes its **122 tasks** along **3 visual capabilities (6 subcategories)** and **12 real-world domains**:
+
+### Visual Capabilities (3 L1 × 6 L2)
+
+| Capability (L1) | Subcategory (L2) | Tasks | Silent Video | Audio-Visual | Multi-Image |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **I. Superhuman Sensory Perception** | **I-A. Subtle Temporal Modulation** | **17** | 8 | 9 | 0 |
-|  | **I-B. Subtle Spatial & Optical Cues** | **16** | 4 | 0 | 12 |
+| **I. Superhuman Sensory Perception** | I-A · Subtle Temporal Modulation | **17** | 8 | 9 | 0 |
+|  | I-B · Subtle Spatial & Optical Cues | **16** | 4 | 0 | 12 |
 | *Subtotal (I)* | | **33** | 12 | 9 | 12 |
-| **II. Hyper-Capacity Tracking** | **II-A. High-Density Discrete Identity Tracking** | **10** | 9 | 1 | 0 |
-|  | **II-B. High-Speed Continuous Physical State Tracking** | **16** | 13 | 2 | 1 |
+| **II. Hyper-Capacity Tracking** | II-A · High-Density Discrete Identity Tracking | **10** | 9 | 1 | 0 |
+|  | II-B · High-Speed Continuous Physical State Tracking | **16** | 13 | 2 | 1 |
 | *Subtotal (II)* | | **26** | 22 | 3 | 1 |
-| **III. Superhuman Inverse Decoding** | **III-A. Cross-Modal Action Inverse Decoding** | **26** | 24 | 2 | 0 |
-|  | **III-B. Geometric & Physical Inverse Decoding** | **37** | 19 | 16 | 2 |
+| **III. Superhuman Inverse Decoding** | III-A · Cross-Modal Action Inverse Decoding | **26** | 24 | 2 | 0 |
+|  | III-B · Geometric & Physical Inverse Decoding | **37** | 19 | 16 | 2 |
 | *Subtotal (III)* | | **63** | 43 | 18 | 2 |
-| **Total** | **6 L2 Categories** | **122** | **77** | **30** | **15** |
+| **Total** | **6 Subcategories** | **122** | **77** | **30** | **15** |
 
-### 1.2 Application Domain Coverage (12 Domains · `{domain}-{task}-{nnn}` Naming)
+### Domain Coverage (12 Domains · `{domain}-{task}-{nnn}`)
 
 | Domain | Prefix | Tasks | Share | Silent Video | Audio-Visual | Multi-Image |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **D01 Physical Sciences** | `phys-*` | **13** | 10.7% | 8 | 4 | 1 |
-| **D02 Clinical Medicine** | `med-*` | **11** | 9.0% | 6 | 1 | 4 |
-| **D03 Life Sciences & Agri-Food** | `bio-*` | **8** | 6.6% | 4 | 3 | 1 |
-| **D04 Industrial Engineering** | `ind-*` | **8** | 6.6% | 1 | 5 | 2 |
-| **D05 Civil & Earth Sciences** | `geo-*` | **10** | 8.2% | 4 | 2 | 4 |
-| **D06 Transportation & Aerospace** | `trans-*` | **10** | 8.2% | 10 | 0 | 0 |
-| **D07 Competitive Sports** | `sport-*` | **5** | 4.1% | 3 | 2 | 0 |
-| **D08 Games & Magic** | `game-*` | **14** | 11.5% | 10 | 4 | 0 |
-| **D09 Music & Acoustics** | `music-*` | **12** | 9.8% | 11 | 1 | 0 |
-| **D10 Arts & Media** | `art-*` | **7** | 5.7% | 4 | 2 | 1 |
-| **D11 Human Communication** | `comm-*` | **18** | 14.8% | 16 | 2 | 0 |
-| **D12 Forensics & Authentication** | `forensics-*` | **6** | 4.9% | 0 | 4 | 2 |
+| **Physical sciences** | `phys-*` | **13** | 10.7% | 8 | 4 | 1 |
+| **Medicine** | `med-*` | **11** | 9.0% | 6 | 1 | 4 |
+| **Biology** | `bio-*` | **8** | 6.6% | 4 | 3 | 1 |
+| **Industry** | `ind-*` | **8** | 6.6% | 1 | 5 | 2 |
+| **Earth & architecture** | `geo-*` | **10** | 8.2% | 4 | 2 | 4 |
+| **Transport & aerospace** | `trans-*` | **10** | 8.2% | 10 | 0 | 0 |
+| **Sports** | `sport-*` | **5** | 4.1% | 3 | 2 | 0 |
+| **Games & puzzles** | `game-*` | **14** | 11.5% | 10 | 4 | 0 |
+| **Music & acoustics** | `music-*` | **12** | 9.8% | 11 | 1 | 0 |
+| **Arts & media** | `art-*` | **7** | 5.7% | 4 | 2 | 1 |
+| **Language & HCI** | `comm-*` | **18** | 14.8% | 16 | 2 | 0 |
+| **Forensics** | `forensics-*` | **6** | 4.9% | 0 | 4 | 2 |
 | **Total** | **12 Domains** | **122** | **100.0%** | **77** | **30** | **15** |
 
----
-
-## 2. Full Catalog of 122 Tasks
-
-
-### I-A. Subtle Temporal Modulation (17 tasks)
-
-| Task ID | Domain | Modality | Task Description | Scoring Rule (`reward.txt`) |
-| :--- | :--- | :---: | :--- | :--- |
-| [`art-av-desync-001`](./tasks/art-av-desync-001/instruction.md) | D10 Arts & Media | Audio-Visual | Sub-second audiovisual desynchronization calibration (exact signed millisecond audio offset) across 6 studio-lit mechanical keystroke clips in a single unified video | binary pass/fail {0, 1}: 1 iff all 6 clips have predicted signed audio offset within +-40 ms of ground truth |
-| [`art-av-tapdance-sync-001`](./tasks/art-av-tapdance-sync-001/instruction.md) | D10 Arts & Media | Audio-Visual | Match 5 silent real-camera videos from the same visual category to their 5 shuffled native 44.1 kHz audio recordings via temporal event synchronization. | binary pass/fail {0, 1}: 1 iff all 5 silent tap-dance videos are matched 1-to-1 to their exact native audio recordings |
-| [`bio-av-horse-gait-sync-001`](./tasks/bio-av-horse-gait-sync-001/instruction.md) | D03 Life Sciences & Agri-Food | Audio-Visual | Match 5 silent outdoor equine gait videos to their 5 shuffled native 44.1 kHz hoofbeat audio recordings via cross-modal temporal rhythm synchronization. | binary pass/fail {0, 1}: 1 iff all 5 silent equine gait videos are matched 1-to-1 to their exact native hoofbeat audio recordings |
-| [`forensics-av-forgery-001`](./tasks/forensics-av-forgery-001/instruction.md) | D12 Forensics & Authentication | Audio-Visual | Audio-visual phoneme-viseme forensic authentication across 8 studio clips (4 authentic vs 4 same-speaker studio dubbing forgeries) | binary pass/fail {0, 1}: 1 iff all 8 clips are classified accurately as authentic or forged (exact 8/8) |
-| [`forensics-foley-mismatch-001`](./tasks/forensics-foley-mismatch-001/instruction.md) | D12 Forensics & Authentication | Audio-Visual | Distinguish authentic synchronous object sounds from onset-aligned mismatched-material Foley swaps across 10 studio macro clips. | binary pass/fail {0, 1}: 1 iff all 10 of 10 clips are correctly classified as authentic or foley_swapped |
-| [`ind-av-lathe-sync-001`](./tasks/ind-av-lathe-sync-001/instruction.md) | D04 Industrial Engineering | Audio-Visual | Match 6 silent real-camera industrial lathe/machining workshop videos to their 6 shuffled native 44.1 kHz audio recordings via temporal spindle and tool-contact synchronization. | binary pass/fail {0, 1}: 1 iff all 6 silent lathe videos are matched 1-to-1 to their exact native audio recordings |
-| [`ind-machine-fault-av-001`](./tasks/ind-machine-fault-av-001/instruction.md) | D04 Industrial Engineering | Audio-Visual | Audio-visual mechanical fault diagnosis from open-engine-bay 48 kHz real-camera footage with matched post-repair normal controls | binary pass/fail {0, 1}: 1 iff all 10/10 clips match exact teardown-verified mechanical fault class (accuracy and per-clip diagnostics logged in report.json) |
-| [`ind-mig-welding-001`](./tasks/ind-mig-welding-001/instruction.md) | D04 Industrial Engineering | Audio-Visual | Audio-visual GMAW (MIG) welding arc diagnostics classifying 8 meter-cropped live welds across three instrumented arc-voltage regimes | binary pass/fail {0, 1}: 1 iff all 8 MIG welding arc clips are accurately classified into too_high_voltage, optimal_voltage, or too_low_voltage (exact 8/8) |
-| [`med-ecg-auscultation-001`](./tasks/med-ecg-auscultation-001/instruction.md) | D02 Clinical Medicine | Audio-Visual | Joint cardiac rhythm classification and anatomical contraction-to-auscultation heart-sound physiological phase synchronization verification (surface ECG waveform occluded) across 8 clinical simulation clips | binary pass/fail {0, 1}: 1 iff all 8 clips exactly match both rhythm class and audio_sync label (16/16 checks) |
-| [`med-respiration-rate-001`](./tasks/med-respiration-rate-001/instruction.md) | D02 Clinical Medicine | Silent Video | Count visible breaths during one minute of quiet sitting | Binary 1 iff the integer count equals the human-reviewed visual count for the full minute. Otherwise 0. |
-| [`med-rppg-recovery-001`](./tasks/med-rppg-recovery-001/instruction.md) | D02 Clinical Medicine | Silent Video | Estimate six chest-strap heart rate averages from moving facial video during active recovery | Binary 1 iff all six absolute errors <= 3 BPM and MAE <= 2 BPM. Otherwise 0. |
-| [`med-rppg-seated-001`](./tasks/med-rppg-seated-001/instruction.md) | D02 Clinical Medicine | Silent Video | Estimate three chest-strap heart rate averages from a seated speaker in motion | Binary 1 iff all three absolute errors <= 3 BPM and MAE <= 2 BPM. Otherwise 0. |
-| [`music-guitar-rollingshutter-001`](./tasks/music-guitar-rollingshutter-001/instruction.md) | D09 Music & Acoustics | Silent Video | Silent guitar pitch sequence transcription from rolling-shutter string standing waves | binary pass/fail {0, 1}: 1 iff the enharmonic-normalized chronological pluck event sequence exactly matches all 29 ground-truth events (continuous NW Jaccard score logged in report.json) |
-| [`music-ripple-song-001`](./tasks/music-ripple-song-001/instruction.md) | D09 Music & Acoustics | Silent Video | Identify a song and its excerpt from silent water ripples | The title must match and the absolute error at each song endpoint must be at most 0.5 s. |
-| [`music-ripple-song-002`](./tasks/music-ripple-song-002/instruction.md) | D09 Music & Acoustics | Silent Video | Identify a song and its excerpt from silent water ripples | The title must match and the absolute error at each song endpoint must be at most 0.5 s. |
-| [`phys-tempnoise-read-001`](./tasks/phys-tempnoise-read-001/instruction.md) | D01 Physical Sciences | Silent Video | Reading a 6-character alphanumeric code hidden in kinetic-coherence dynamic white noise | binary pass/fail {0, 1}: 1 iff the 6-character alphanumeric string exactly matches ground truth |
-| [`sport-tt-spin-001`](./tasks/sport-tt-spin-001/instruction.md) | D07 Competitive Sports | Silent Video | Deceptive table tennis serve spin prediction (topspin vs backspin) across eight normal-speed serves | binary pass/fail {0, 1}: 1 iff all 8 deceptive serve spin classifications exactly match ground truth (continuous chance-adjusted score logged in report.json) |
-
-### I-B. Subtle Spatial & Optical Cues (16 tasks)
-
-| Task ID | Domain | Modality | Task Description | Scoring Rule (`reward.txt`) |
-| :--- | :--- | :---: | :--- | :--- |
-| [`bio-bioscan-cryptic-001`](./tasks/bio-bioscan-cryptic-001/instruction.md) | D03 Life Sciences & Agri-Food | Multi-Image | Few-shot DNA-barcoded cryptic insect species microscopic ultra-fine-grained discrimination | binary pass/fail {0, 1}: 1 iff all 9 query specimens exactly match ground truth (continuous matched/9 logged in report.json) |
-| [`forensics-ballistics-match-001`](./tasks/forensics-ballistics-match-001/instruction.md) | D12 Forensics & Authentication | Multi-Image | Forensic firearm attribution of 12 randomly rotated, headstamp-masked cartridge case breech-face reflectance microscopy images under ring and oblique side illumination against 4 same-model reference firearms | binary pass/fail {0, 1}: 1 iff all 12/12 randomly rotated blind cartridge cases are attributed to their exact source firearm |
-| [`forensics-forensic-splicing-001`](./tasks/forensics-forensic-splicing-001/instruction.md) | D12 Forensics & Authentication | Multi-Image | Superhuman forensic localization of subtle (1.5%-7.2% area) digitally spliced structures and roads across 9 overhead 1024x1024 satellite photographs | binary pass/fail {0, 1}: 1 iff all 9 of 9 high-resolution 1024x1024 overhead satellite photographs pinpoint a pixel inside the pixel-exact digitally spliced forgery mask (dilated 12px) |
-| [`geo-disaster-damage-001`](./tasks/geo-disaster-damage-001/instruction.md) | D05 Civil & Earth Sciences | Multi-Image | Assess pre/post-disaster Maxar satellite imagery pairs for 12 target buildings across 4 FEMA ordinal damage severity levels (no-damage, minor-damage, major-damage, destroyed). | binary pass/fail {0, 1}: 1 iff all 12 of 12 pre/post satellite building pairs match exact FEMA damage grade |
-| [`geo-geoloc-dslr-001`](./tasks/geo-geoloc-dslr-001/instruction.md) | D05 Civil & Earth Sciences | Multi-Image | Zero-text, zero-landmark global geological and terrain geolocation from 5 EXIF-stripped 2048px original DSLR photographs across 5 continents | binary pass/fail {0, 1}: 1 iff all 5 photos are localized within <= 100 km Haversine distance of exact camera GPS coordinates |
-| [`geo-petrography-xpl-001`](./tasks/geo-petrography-xpl-001/instruction.md) | D05 Civil & Earth Sciences | Multi-Image | Cross-polarized (XPL) microscope eyepiece localization and stage-rotation recovery against plane-polarized (PPL) rock thin-section overviews | binary pass/fail {0, 1}: 1 iff all 20/20 blind circular XPL microscope views jointly match exact source PPL slide, center position error <= 20.0 px, and circular 360-deg stage rotation error <= 10.0 deg |
-| [`ind-mvtec-defect-001`](./tasks/ind-mvtec-defect-001/instruction.md) | D04 Industrial Engineering | Multi-Image | High-resolution 1024x1024 industrial macro inspection and sub-millimeter defect localization on multi-core cables and TO-92 transistors (MVTec AD) | binary pass/fail {0, 1}: 1 iff all 10 of 10 studio macro industrial inspection items match exact good/defective status, exact defect type, and localize inside the pixel-exact GT defect mask (dilated 16px) |
-| [`ind-pcb-defect-001`](./tasks/ind-pcb-defect-001/instruction.md) | D04 Industrial Engineering | Multi-Image | Ultra-high-resolution industrial PCB micro-defect classification and pixel localization across 6 factory circuit boards (~6-7 MP macro photography) | binary pass/fail {0, 1}: 1 iff all 6 boards have exact defect_type classification AND overall point-in-bbox localization F1 >= 0.85 |
-| [`med-brain-mri-tumor-001`](./tasks/med-brain-mri-tumor-001/instruction.md) | D02 Clinical Medicine | Multi-Image | Classify 12 multi-plane clinical brain MRI slices across glioma, meningioma, pituitary tumor, and normal controls. | binary pass/fail {0, 1}: 1 iff all 12 of 12 clinical brain MRI slices match exact tumor subtype |
-| [`med-chest-xray-001`](./tasks/med-chest-xray-001/instruction.md) | D02 Clinical Medicine | Multi-Image | Classify 12 high-resolution clinical chest radiographs into bacterial pneumonia, viral pneumonia, or normal. | binary pass/fail {0, 1}: 1 iff all 12 of 12 chest radiographs match exact triage class |
-| [`med-dermoscopy-lesion-001`](./tasks/med-dermoscopy-lesion-001/instruction.md) | D02 Clinical Medicine | Multi-Image | Blind clinical 6-class dermoscopy skin lesion pathology diagnosis across 12 standardized cases | binary pass/fail {0, 1}: 1 iff all 12 of 12 balanced dermoscopy cases match exact clinical diagnosis |
-| [`med-fundus-dr-001`](./tasks/med-fundus-dr-001/instruction.md) | D02 Clinical Medicine | Multi-Image | Blind clinical 5-grade Diabetic Retinopathy staging across 10 balanced retinal fundus photographs | binary pass/fail {0, 1}: 1 iff all 10 of 10 balanced retinal fundus cases match exact ICDR grade (0..4) |
-| [`phys-photoelastic-stress-001`](./tasks/phys-photoelastic-stress-001/instruction.md) | D01 Physical Sciences | Silent Video | Ordering 8 shuffled crossed-polarizer photoelastic macro samples of a V-notched beam by strictly ascending applied bending load | binary pass/fail {0, 1}: 1 iff all 8 photoelastic stress samples are ordered in exact ascending load (Kendall tau logged in report.json) |
-| [`trans-superzoom-text-001`](./tasks/trans-superzoom-text-001/instruction.md) | D06 Transportation & Aerospace | Silent Video | Extreme-distance low-pixel multi-frame super-resolution text recovery | binary pass/fail {0, 1}: 1 iff normalized uppercase text (punctuation/whitespace removed) exactly matches ground truth (continuous 1-CER logged in report.json) |
-| [`trans-superzoom-text-002`](./tasks/trans-superzoom-text-002/instruction.md) | D06 Transportation & Aerospace | Silent Video | Multi-frame registration recovery from a distant light airplane | binary pass/fail {0, 1}: 1 iff normalized uppercase text (whitespace removed, hyphen required) exactly matches ground truth (continuous 1-CER logged in report.json) |
-| [`trans-superzoom-text-003`](./tasks/trans-superzoom-text-003/instruction.md) | D06 Transportation & Aerospace | Silent Video | Multi-frame registration recovery from a distant glider | binary pass/fail {0, 1}: 1 iff normalized uppercase text (whitespace removed, hyphen required) exactly matches ground truth (continuous 1-CER logged in report.json) |
-
-### II-A. High-Density Discrete Identity Tracking (10 tasks)
-
-| Task ID | Domain | Modality | Task Description | Scoring Rule (`reward.txt`) |
-| :--- | :--- | :---: | :--- | :--- |
-| [`bio-bird-source-001`](./tasks/bio-bird-source-001/instruction.md) | D03 Life Sciences & Agri-Food | Audio-Visual | Bind 12 specified avian vocalization events in a 30-second outdoor video of two conspecific black crows to the exact calling individual (left or right). | exact_match == 12 / 12 |
-| [`bio-cell-tracking-001`](./tasks/bio-cell-tracking-001/instruction.md) | D03 Life Sciences & Agri-Food | Silent Video | Continuous live-cell migration tracking of 6 deforming U373 glioblastoma cells across 115 phase-contrast microscopy frames | binary pass/fail {0, 1}: 1 iff all 12 of 12 cell-frame predictions (6 migrating live glioblastoma cells at frames 57 and 114) fall inside each cell's pixel-exact ground-truth instance mask (dilated 10px) |
-| [`game-15puzzle-blind-001`](./tasks/game-15puzzle-blind-001/instruction.md) | D08 Games & Magic | Silent Video | Ultra-high-speed 15-Puzzle blind discrete sliding tile state tracking | binary pass/fail {0, 1}: 1 iff all 16 cells of the 4x4 grid exactly match ground truth (continuous matched_cells/16 logged in report.json) |
-| [`game-15puzzle-rapid-001`](./tasks/game-15puzzle-rapid-001/instruction.md) | D08 Games & Magic | Silent Video | Blind tracking of a rapidly manipulated physical 15-puzzle | binary pass/fail {0, 1}: 1 iff all 16 cells of the 4x4 grid exactly match ground truth (continuous matched_cells/16 logged in report.json) |
-| [`game-card-position-001`](./tasks/game-card-position-001/instruction.md) | D08 Games & Magic | Silent Video | Track a card through the shuffle | Either counting direction is accepted for the exact one-based position. |
-| [`game-card-position-002`](./tasks/game-card-position-002/instruction.md) | D08 Games & Magic | Silent Video | Track a card through the shuffle | Either counting direction is accepted for the exact one-based position. |
-| [`game-card-shuffle-001`](./tasks/game-card-shuffle-001/instruction.md) | D08 Games & Magic | Silent Video | Full-deck playing card shuffle identity tracking | binary pass/fail {0, 1}: 1 iff all 3 drawn cards exactly match ground truth in order (continuous matched/3 logged in report.json) |
-| [`game-mahjong-shuffle-001`](./tasks/game-mahjong-shuffle-001/instruction.md) | D08 Games & Magic | Silent Video | Full-set 136-tile manual mahjong shuffle identity tracking | binary pass/fail {0, 1}: 1 iff all 3 target mahjong tiles exactly match ground truth in order (continuous matched/3 logged in report.json) |
-| [`game-rubik-blind-001`](./tasks/game-rubik-blind-001/instruction.md) | D08 Games & Magic | Silent Video | 3D non-Abelian Rubik's cube blind state tracking with 100% cube-body occlusion (hands-only kinematic tracking) | binary pass/fail {0, 1}: 1 iff all 9 cells of the 3x3 bottom (D) face grid exactly match ground truth (continuous matched_cells/9 logged in report.json) |
-| [`med-ultrasound-lesion-001`](./tasks/med-ultrasound-lesion-001/instruction.md) | D02 Clinical Medicine | Silent Video | Dynamic uterine fibroid lesion bounding-box tracking across 4 real hospital pelvic ultrasound video sweeps (768x576) | binary pass/fail {0, 1}: 1 iff all 12 of 12 clinical ultrasound uterine fibroid bounding boxes across 4 patient video sweeps achieve IoU >= 0.50 |
-
-### II-B. High-Speed Continuous Physical State Tracking (16 tasks)
-
-| Task ID | Domain | Modality | Task Description | Scoring Rule (`reward.txt`) |
-| :--- | :--- | :---: | :--- | :--- |
-| [`bio-shoal-align-001`](./tasks/bio-shoal-align-001/instruction.md) | D03 Life Sciences & Agri-Food | Silent Video | Align a moving shoal across two unsynchronized edits of a dual-camera recording | All eight front clips and all eight local start frames must match the synchronized camera indices exactly. |
-| [`game-marble-collision-001`](./tasks/game-marble-collision-001/instruction.md) | D08 Games & Magic | Silent Video | Early-truncated 10-body marble arena collision surviving count prediction | binary pass/fail {0, 1}: 1 iff all 8 rounds exactly match ground-truth (left, right) surviving marble counts (continuous_score logged in report.json) |
-| [`geo-floorplan-tour-001`](./tasks/geo-floorplan-tour-001/instruction.md) | D05 Civil & Earth Sciences | Silent Video | Cross-modal 1-to-1 matching between 8 silent first-person indoor building walkthrough videos and 12 randomly rotated unlabeled architectural floor plans (including 4 near-isomorphic distractors) | binary pass/fail {0, 1}: 1 iff all 8/8 silent indoor walkthrough videos are uniquely matched to their exact unlabeled randomly-rotated architectural floor plans out of 12 candidate floor plans (4 distractors) |
-| [`geo-multicam-layout-001`](./tasks/geo-multicam-layout-001/instruction.md) | D05 Civil & Earth Sciences | Multi-Image | Bijective spatial matching between 6 uncalibrated wide-baseline indoor DSLR photographs and 6 labeled camera station pins/orientations on a laser-scanned architectural floor plan | binary pass/fail {0, 1}: 1 iff all 6/6 indoor DSLR photographs are bijectively matched to their exact camera position and viewing-direction pin (P1..P6) on the architectural floor plan |
-| [`geo-shaketable-drift-001`](./tasks/geo-shaketable-drift-001/instruction.md) | D05 Civil & Earth Sciences | Silent Video | Ordering 7 shuffled SDOF shake-table runs by excitation frequency, estimating each run's Hz, and identifying the resonance run of each model building | binary pass/fail {0, 1}: 1 iff exact 7/7 frequency order, all 7 precise frequencies within +/-0.20 Hz, and all 3 resonance runs match exactly |
-| [`ind-pulley-phase-001`](./tasks/ind-pulley-phase-001/instruction.md) | D04 Industrial Engineering | Audio-Visual | Audio-visual rotary fault diagnostics to infer rotation direction, clicks-per-revolution harmonic order, lug trigger phase mod 72 deg, and instantaneous RPM across 5 strokes | binary pass/fail {0, 1}: 1 iff direction, exact clicks/rev, trigger phase (<=12 deg mod 72), and all 5 stroke RPMs (<=12% rel err) pass |
-| [`ind-solder-reflow-001`](./tasks/ind-solder-reflow-001/instruction.md) | D04 Industrial Engineering | Silent Video | High-magnification Keyence VHX-7000 optical microscopy diagnosis of 10 SMT/through-hole micro-soldering & reflow defect clips across gull-wing, QFN, and through-hole packages | binary pass/fail {0, 1}: 1 iff all 10 of 10 macro soldering clips match both the exact component package type and IPC micro-soldering defect category |
-| [`med-cardiac-mri-001`](./tasks/med-cardiac-mri-001/instruction.md) | D02 Clinical Medicine | Silent Video | Blind clinical 5-class cardiac pathology diagnosis across 10 anonymized hospital 4D short-axis Cardiac Cine MRI videos (MICCAI ACDC) | binary pass/fail {0, 1}: 1 iff all 10 cardiac Cine MRI cases are diagnosed with the exact clinical pathology class (NOR, MINF, DCM, HCM, RV) |
-| [`sport-cueball-leave-001`](./tasks/sport-cueball-leave-001/instruction.md) | D07 Competitive Sports | Silent Video | High-speed continuous cue-ball spin positioning and final resting (x, y) prediction from mid-approach truncated pro snooker shots | binary pass/fail {0, 1}: 1 iff all 8 shots have valid normalized [x, y] in [0, 1]^2 with mean Euclidean distance <= 0.08 and max distance <= 0.15 (continuous_score and per-shot distances logged in report.json) |
-| [`sport-snooker-multicushion-001`](./tasks/sport-snooker-multicushion-001/instruction.md) | D07 Competitive Sports | Silent Video | Early-truncated real-match snooker shot outcome prediction (6 pockets + miss) | binary pass/fail {0, 1}: 1 iff all 8 snooker shot outcomes exactly match ground truth over the 7 classes (continuous matched/8 logged in report.json) |
-| [`sport-tennis-serve-001`](./tasks/sport-tennis-serve-001/instruction.md) | D07 Competitive Sports | Audio-Visual | Early-truncated Full-HD (1920x980) real indoor tennis serve video + 48kHz native court audio predicting Hawk-Eye far-court bounce coordinates before ball landing | binary pass/fail {0, 1}: 1 iff all 8 of 8 early-truncated indoor tennis serves predict the exact far-court bounce pixel [x, y] within 40.0 px Euclidean distance |
-| [`trans-f1-speed-001`](./tasks/trans-f1-speed-001/instruction.md) | D06 Transportation & Aerospace | Silent Video | First-person race car visual odometry instantaneous speed estimation | binary pass/fail {0, 1}: 1 iff all 5 predicted speeds are within <= 5% relative error of ground truth (continuous_score and per-timestamp errors logged in report.json) |
-| [`trans-fpv-heading-001`](./tasks/trans-fpv-heading-001/instruction.md) | D06 Transportation & Aerospace | Silent Video | First-person fixed-wing FPV 3D visual odometry cumulative heading integration | binary pass/fail {0, 1}: 1 iff all 5 predicted cumulative heading angles are within <= 10 degrees absolute error of ground truth (continuous_score and per-timestamp errors logged in report.json) |
-| [`trans-rail-speed-001`](./tasks/trans-rail-speed-001/instruction.md) | D06 Transportation & Aerospace | Silent Video | Estimate five trackside radar speed readings from passing trains with known gauge and two reference passes | binary pass/fail {0, 1}: 1 iff all 5 predicted speeds are within <= 5% relative error of the recorded radar readings (continuous_score and per-timestamp errors logged in report.json) |
-| [`trans-rally-speed-001`](./tasks/trans-rally-speed-001/instruction.md) | D06 Transportation & Aerospace | Silent Video | Monocular instantaneous vehicle speed on two unpaved rally stages | binary pass/fail {0, 1}: 1 iff all 5 predicted speeds are within <= 5% relative error of ground truth (continuous_score and per-timestamp errors logged in report.json) |
-| [`trans-rally-speed-002`](./tasks/trans-rally-speed-002/instruction.md) | D06 Transportation & Aerospace | Silent Video | Monocular instantaneous vehicle speed on a continuous mountain rally stage | binary pass/fail {0, 1}: 1 iff all 5 predicted speeds are within <= 5% relative error of ground truth (continuous_score and per-timestamp errors logged in report.json) |
-
-### III-A. Cross-Modal Action Inverse Decoding (26 tasks)
-
-| Task ID | Domain | Modality | Task Description | Scoring Rule (`reward.txt`) |
-| :--- | :--- | :---: | :--- | :--- |
-| [`bio-canine-attack-anticipation-001`](./tasks/bio-canine-attack-anticipation-001/instruction.md) | D03 Life Sciences & Agri-Food | Silent Video | Predict whether 8 distinct dogs undergoing standardized Assess-a-Hand food-bowl guarding evaluations will snap/bite or remain calm within 0.4-2.0s after early pre-strike truncation (4 attack_snap + 4 no_attack). | binary pass/fail {0, 1}: 1 iff all 8/8 canine anticipation clips match exact ground-truth attack_snap/no_attack outcome |
-| [`bio-rhesus-microexpr-001`](./tasks/bio-rhesus-microexpr-001/instruction.md) | D03 Life Sciences & Agri-Food | Silent Video | Classify 12 silent 2.70s Cayo Santiago rhesus macaque telephoto clips into 4 ethological micro-expression classes (aggressive threat, affiliative lipsmack, submissive fear grimace, neutral/non-social oral hard negatives). | binary pass/fail {0, 1}: 1 iff all 12/12 clips match exact ground-truth ethological expression class |
-| [`comm-cw-keyer-001`](./tasks/comm-cw-keyer-001/instruction.md) | D11 Human Communication | Silent Video | Silent International Morse Code (CW) message decoding from macro dual-lever iambic paddle finger and contact-arm micro-motion (~19.2 WPM) | binary pass/fail {0, 1}: 1 iff decoded CW text (case/whitespace normalized, '+' or '<AR>' accepted for .-.-.) exactly matches sidetone-verified ground truth (CER and edit distance logged in report.json) |
-| [`comm-lipread-address-en-001`](./tasks/comm-lipread-address-en-001/instruction.md) | D11 Human Communication | Silent Video | Silent continuous English lip reading from a public address | binary pass/fail {0, 1}: 1 iff normalized English word sequence (lowercased, punctuation/whitespace normalized) exactly matches ground truth (continuous 1-WER logged in report.json) |
-| [`comm-lipread-address-fr-001`](./tasks/comm-lipread-address-fr-001/instruction.md) | D11 Human Communication | Silent Video | Silent continuous French lip reading from a public address | binary pass/fail {0, 1}: 1 iff NFC-normalized French word sequence (lowercased, punctuation/whitespace normalized) exactly matches ground truth (continuous 1-WER logged in report.json) |
-| [`comm-lipread-debate-001`](./tasks/comm-lipread-debate-001/instruction.md) | D11 Human Communication | Silent Video | Silent fast-paced Mandarin Chinese lip reading from public debate | binary pass/fail {0, 1}: 1 iff normalized Chinese text (punctuation/whitespace removed, Traditional-to-Simplified normalized) exactly matches ground truth (continuous 1-CER logged in report.json) |
-| [`comm-lipread-jp-001`](./tasks/comm-lipread-jp-001/instruction.md) | D11 Human Communication | Silent Video | Silent natural-speed Japanese lip reading from public TV drama | binary pass/fail {0, 1}: 1 iff normalized Japanese text (punctuation/whitespace removed, accepting standard Japanese or canonical hiragana reading) exactly matches ground truth (continuous 1-CER logged in report.json) |
-| [`comm-lipread-news-001`](./tasks/comm-lipread-news-001/instruction.md) | D11 Human Communication | Silent Video | Silent Mandarin Chinese lip reading from public broadcast | binary pass/fail {0, 1}: 1 iff normalized Chinese text (punctuation/whitespace removed, Traditional-to-Simplified normalized) exactly matches ground truth (continuous 1-CER logged in report.json) |
-| [`comm-lipread-ted-en-001`](./tasks/comm-lipread-ted-en-001/instruction.md) | D11 Human Communication | Silent Video | Silent natural-speed English lip reading from public TED talk | binary pass/fail {0, 1}: 1 iff normalized English word sequence (lowercased, punctuation/whitespace normalized) exactly matches ground truth (continuous 1-WER logged in report.json) |
-| [`comm-lipread-vertical-zh-001`](./tasks/comm-lipread-vertical-zh-001/instruction.md) | D11 Human Communication | Silent Video | Silent natural-speed Mandarin lip reading from vertical news video | binary pass/fail {0, 1}: 1 iff normalized Chinese text (Simplified Chinese with punctuation, symbols and whitespace removed) exactly matches ground truth (continuous 1-CER logged in report.json) |
-| [`comm-morse-paddle-001`](./tasks/comm-morse-paddle-001/instruction.md) | D11 Human Communication | Silent Video | Silent visual decoding of 12 International Morse Code characters keyed via Iambic Mode B dual-paddle squeeze keying from fixed 30fps hand close-ups | binary pass/fail {0, 1}: 1 iff all 12 of 12 blind Iambic Mode B Morse clips match the exact audio-verified ground-truth uppercase letter (A-Z) |
-| [`comm-phone-back-001`](./tasks/comm-phone-back-001/instruction.md) | D11 Human Communication | Silent Video | Recover the phone entry | Exact ordered transcription ignoring punctuation and whitespace. Preserve spelling and case. |
-| [`comm-phone-back-002`](./tasks/comm-phone-back-002/instruction.md) | D11 Human Communication | Silent Video | Recover the phone entry | Exact ordered transcription ignoring punctuation and whitespace. Preserve spelling and case. |
-| [`comm-qwerty-blind-001`](./tasks/comm-qwerty-blind-001/instruction.md) | D11 Human Communication | Silent Video | High-speed silent blind QWERTY mechanical keyboard typing decoding | binary pass/fail {0, 1}: 1 iff normalized English word sequence (lowercased, punctuation/whitespace normalized) exactly matches all 25 ground-truth words (continuous 1-WER logged in report.json) |
-| [`comm-signlang-news-001`](./tasks/comm-signlang-news-001/instruction.md) | D11 Human Communication | Silent Video | Continuous Chinese Sign Language (CSL) translation from public TV broadcast | binary pass/fail {0, 1}: 1 iff normalized Chinese text (punctuation/whitespace removed, Traditional-to-Simplified normalized) exactly matches ground truth (continuous 1-CER logged in report.json) |
-| [`forensics-keystroke-acoustic-001`](./tasks/forensics-keystroke-acoustic-001/instruction.md) | D12 Forensics & Authentication | Audio-Visual | Recover 15 random English words typed on an occluded mechanical keyboard using a 14-word acoustic calibration segment, 48 kHz keystroke audio, and lower wrist-edge cues. | binary pass/fail {0, 1}: 1 iff all 15/15 target words match exact ground truth in order |
-| [`game-hitbox-combo-001`](./tasks/game-hitbox-combo-001/instruction.md) | D08 Games & Magic | Silent Video | Match 8 silent 60fps overhead HitBox all-button fighting-game handcam clips (zero LEDs, uniform 3.60s duration) to 12 candidate combo-trial recipes (8 matches + 4 distractors) | binary pass/fail {0, 1}: 1 iff all 8 of 8 silent HitBox handcam clips are matched to their exact ground-truth combo recipe ID among R01..R12 (12 candidates including 4 distractors) |
-| [`music-erhu-silent-001`](./tasks/music-erhu-silent-001/instruction.md) | D09 Music & Acoustics | Silent Video | Silent fretless erhu visual-to-note transcription | binary pass/fail {0, 1}: 1 iff the enharmonic-normalized MIDI pitch sequence exactly matches all 27 ground-truth notes (continuous 1-NER logged in report.json) |
-| [`music-guitar-tab-001`](./tasks/music-guitar-tab-001/instruction.md) | D09 Music & Acoustics | Silent Video | Silent guitar tablature across string changes and position shifts | 1 iff all onset groups match in order, ignoring only the order of strings within each group. Otherwise 0. |
-| [`music-guitar-tab-002`](./tasks/music-guitar-tab-002/instruction.md) | D09 Music & Acoustics | Silent Video | Silent classical guitar tablature with independent bass and melody | 1 iff all onset groups match in order, ignoring only the order of strings within each group. Otherwise 0. |
-| [`music-pen-click-song-001`](./tasks/music-pen-click-song-001/instruction.md) | D09 Music & Acoustics | Silent Video | Identify a tune from silent pen-button presses | 1 for a single normalized title matching the reference or an approved English or Chinese alias. 0 otherwise. |
-| [`music-penbeat-silent-001`](./tasks/music-penbeat-silent-001/instruction.md) | D09 Music & Acoustics | Silent Video | Transcribe two-pen percussion from silent video | All strikes in order, each within one frame, with correct screen side and an accepted contact class. Binary reward. |
-| [`music-piano-silent-001`](./tasks/music-piano-silent-001/instruction.md) | D09 Music & Acoustics | Silent Video | Silent acoustic piano visual-to-note transcription | binary pass/fail {0, 1}: 1 iff the enharmonic-normalized MIDI pitch sequence exactly matches all 35 ground-truth notes (continuous 1-NER logged in report.json) |
-| [`music-piano-silent-002`](./tasks/music-piano-silent-002/instruction.md) | D09 Music & Acoustics | Silent Video | Silent two-hand grand piano transcription from an oblique angle | Binary exact match of chronological note groups, ignoring enharmonic spelling and within-chord order. Diagnostic onset edit distance only. |
-| [`music-piano-silent-003`](./tasks/music-piano-silent-003/instruction.md) | D09 Music & Acoustics | Silent Video | Silent two-hand piano transcription across a change in accompaniment | 1 iff every onset group in the full clip matches in order after pitch normalization. Otherwise 0. Chord order and enharmonic spelling are ignored. Group edit counts and normalized group similarity are diagnostic only. |
-| [`music-polyphonic-av-001`](./tasks/music-polyphonic-av-001/instruction.md) | D09 Music & Acoustics | Audio-Visual | Multi-instrument polyphonic audio-visual disentanglement and target-player chromatic pitch/rest binding across 10 string-quartet excerpts (48 kHz native mono mix, strict zero-face 2x2 grid) | binary pass/fail {0, 1}: 1 iff all 20/20 target-player chromatic pitch or REST bindings exactly match 3-way isolated-stem ground truth (enharmonic-normalized, exact octave; accuracy and per-query diagnostics logged in report.json) |
-
-### III-B. Geometric & Physical Inverse Decoding (37 tasks)
-
-| Task ID | Domain | Modality | Task Description | Scoring Rule (`reward.txt`) |
-| :--- | :--- | :---: | :--- | :--- |
-| [`art-camera-revisit-001`](./tasks/art-camera-revisit-001/instruction.md) | D10 Arts & Media | Silent Video | Check which inspection positions a handheld camera revisited on a second pass | All ten coverage labels must be correct. Each chosen camera position must be within 1.5 cm of the minimum separation in distance, and its displacement vector error must be at most 5 cm. |
-| [`art-origami-crease-001`](./tasks/art-origami-crease-001/instruction.md) | D10 Arts & Media | Multi-Image | Complexity-matched & symmetry-matched single-sheet origami crease pattern to 3D folded sculpture bijective inverse decoding | binary pass/fail {0, 1}: 1 iff all 8 crease patterns are matched in a valid 1-to-1 bijection exactly matching ground truth (continuous chance-adjusted score logged in report.json) |
-| [`art-papercut-count-001`](./tasks/art-papercut-count-001/instruction.md) | D10 Arts & Media | Silent Video | Predict the number of detached products after two rounds of folding and cutting | Exact match on all structured fields after allowed normalization. The weighted 100-point rubric is diagnostic only. |
-| [`art-papercut-pattern-001`](./tasks/art-papercut-pattern-001/instruction.md) | D10 Arts & Media | Silent Video | Reconstruct the repeated motif from folded cuts and a punch | Exact match on all structured fields after allowed normalization. The weighted 100-point rubric is diagnostic only. |
-| [`art-papercut-pattern-002`](./tasks/art-papercut-pattern-002/instruction.md) | D10 Arts & Media | Silent Video | Reconstruct the center, border and connections of a folded cutout | Exact match on all structured fields after allowed normalization. The weighted 100-point rubric is diagnostic only. |
-| [`bio-watermelon-ripeness-001`](./tasks/bio-watermelon-ripeness-001/instruction.md) | D03 Life Sciences & Agri-Food | Audio-Visual | Audio-visual ripeness classification of 6 field watermelons from synchronized hand-tap kinematics and acoustic cavity resonance | binary pass/fail {0, 1}: 1 iff all 6 watermelons are classified accurately as ripe or unripe (exact 6/6) |
-| [`comm-airwrite-kanji-001`](./tasks/comm-airwrite-kanji-001/instruction.md) | D11 Human Communication | Silent Video | Recover five handwritten Han characters from finger motion in the air | All five characters must match in order after whitespace removal and specified character variant normalization. No partial reward. |
-| [`comm-paper-impressions-001`](./tasks/comm-paper-impressions-001/instruction.md) | D11 Human Communication | Silent Video | Recover the line layout and selected handwriting from impressions on underlying sheets of ruled paper | Exact match in all four ordered arrays after transcription normalization. Word pairs are scored jointly per line. No partial reward. |
-| [`comm-penbarrel-audio-001`](./tasks/comm-penbarrel-audio-001/instruction.md) | D11 Human Communication | Audio-Visual | Recover the handwriting | Exact ordered transcription ignoring punctuation and whitespace. Preserve spelling and case. |
-| [`comm-penbarrel-audio-002`](./tasks/comm-penbarrel-audio-002/instruction.md) | D11 Human Communication | Audio-Visual | Recover the handwriting | Exact ordered transcription ignoring punctuation and whitespace. Preserve spelling and case. |
-| [`comm-pentail-write-001`](./tasks/comm-pentail-write-001/instruction.md) | D11 Human Communication | Silent Video | Hidden cursive English handwriting recovery solely from lower pen-barrel and hand kinematics | binary pass/fail {0, 1}: 1 iff normalized English word sequence (lowercased, punctuation/whitespace normalized) exactly matches ground truth (continuous 0.5*(1-WER)+0.5*(1-CER) logged in report.json) |
-| [`forensics-coin-ping-001`](./tasks/forensics-coin-ping-001/instruction.md) | D12 Forensics & Authentication | Audio-Visual | Physical precious-metal coin acoustic ping authentication distinguishing 4 genuine silver coins from 4 counterfeit base-metal replicas | binary pass/fail {0, 1}: 1 iff all 8 round silver coin ping tests are accurately classified as authentic or counterfeit (exact 8/8) |
-| [`game-dice-cup-001`](./tasks/game-dice-cup-001/instruction.md) | D08 Games & Magic | Audio-Visual | Predict the final upper face | Exact final upper face. |
-| [`game-dice-cup-002`](./tasks/game-dice-cup-002/instruction.md) | D08 Games & Magic | Audio-Visual | Predict the final upper face | Exact final upper face. |
-| [`game-dice-cup-003`](./tasks/game-dice-cup-003/instruction.md) | D08 Games & Magic | Audio-Visual | Predict the final upper faces | Exact multiset of final upper faces. |
-| [`game-dice-cup-004`](./tasks/game-dice-cup-004/instruction.md) | D08 Games & Magic | Audio-Visual | Predict the final upper faces by die type | Exact multiset of upper faces for each die body color. |
-| [`game-jigsaw-reconstruct-001`](./tasks/game-jigsaw-reconstruct-001/instruction.md) | D08 Games & Magic | Silent Video | Recover the final cells and quarter-turns of selected loose physical jigsaw pieces. | All 30 IDs must match row, column and clockwise quarter-turn exactly. Binary reward. |
-| [`geo-blast-distance-001`](./tasks/geo-blast-distance-001/instruction.md) | D05 Civil & Earth Sciences | Audio-Visual | Acoustic-visual propagation ranging (in meters) across 6 real-time distant quarry blast, demolition, and volcanic eruption field recordings | binary pass/fail {0, 1}: 1 iff all 6 clips predict distance_m within max(5% relative error, 35 m absolute error) of ground truth (centered at c = 340 m/s) |
-| [`geo-geolocation-001`](./tasks/geo-geolocation-001/instruction.md) | D05 Civil & Earth Sciences | Silent Video | Geolocate the camera in a rainy parking area from a silent handheld video | One valid WGS84 point in or on the reference parking-area polygon scores 1. All other answers score 0. The exact bay is unverified. |
-| [`geo-hydraulic-jump-001`](./tasks/geo-hydraulic-jump-001/instruction.md) | D05 Civil & Earth Sciences | Silent Video | Order 7 laboratory open-channel hydraulic jumps by inflow Froude number (Fr1 = 2.71-10.0) and invert conjugate depth ratios via Belanger's equation. | binary pass/fail {0, 1}: 1 iff exact 7/7 ascending Fr1 order (Kendall tau = 1.0) and median relative error <= 25% on both Fr1 and Belanger y2/y1 |
-| [`geo-tile-hollow-001`](./tasks/geo-tile-hollow-001/instruction.md) | D05 Civil & Earth Sciences | Audio-Visual | Tool-conditioned audio-visual classification of 10 ceramic floor/patio tile tapping clips as solid bonded vs hollow debonded | binary pass/fail {0, 1}: 1 iff all 10 ceramic tile clips are classified accurately as solid or hollow (exact 10/10) |
-| [`ind-composite-tap-001`](./tasks/ind-composite-tap-001/instruction.md) | D04 Industrial Engineering | Audio-Visual | Spatial-acoustic NDT coin-tap inspection of an aircraft composite wing to classify 8 unmarked surface coordinates as solid bonded vs hollow/delaminated | binary pass/fail {0, 1}: 1 iff all 8 spatial wing coordinates are accurately classified as solid_bonded or hollow_delaminated (exact 8/8) |
-| [`med-ctpa-localize-001`](./tasks/med-ctpa-localize-001/instruction.md) | D02 Clinical Medicine | Silent Video | Localize intravascular filling defects across scrolling CT angiography views | binary pass/fail {0, 1}: 1 iff all educator reference evidence cues are covered and slice-weighted localization F1 >= 0.80 |
-| [`phys-balloon-count-001`](./tasks/phys-balloon-count-001/instruction.md) | D01 Physical Sciences | Audio-Visual | Count the objects | Exact initial object count. |
-| [`phys-balloon-count-002`](./tasks/phys-balloon-count-002/instruction.md) | D01 Physical Sciences | Audio-Visual | Count the objects | Exact initial object count. |
-| [`phys-balloon-count-003`](./tasks/phys-balloon-count-003/instruction.md) | D01 Physical Sciences | Audio-Visual | Account for the balls | Exact starting count and exact counts by final destination, independent of group order. |
-| [`phys-chladni-video-001`](./tasks/phys-chladni-video-001/instruction.md) | D01 Physical Sciences | Silent Video | Ordering 8 Full-HD live vibrating copper-plate Chladni standing-wave video clips by strictly ascending resonant excitation frequency (534 Hz to 4828 Hz) | binary pass/fail {0, 1}: 1 iff all 8 video clips are ordered in exact ascending resonant excitation frequency |
-| [`phys-fluid-flow-001`](./tasks/phys-fluid-flow-001/instruction.md) | D01 Physical Sciences | Silent Video | Non-monotonic heater wall-temperature inversion across 6 textbook pool-boiling phase-transition regimes (nucleate -> CHF -> transition -> Leidenfrost film boiling) | binary pass/fail {0, 1}: 1 iff all 6 clips are ranked in exact ascending heater wall-temperature order matching embedded thermocouple ground truth (Spearman rho, Kendall tau, and exact_positions logged in report.json) |
-| [`phys-focus-distance-001`](./tasks/phys-focus-distance-001/instruction.md) | D01 Physical Sciences | Silent Video | Estimate three horizontal distances | Every absolute distance error must be at most 0.3 cm. |
-| [`phys-hidden-prop-av-001`](./tasks/phys-hidden-prop-av-001/instruction.md) | D01 Physical Sciences | Audio-Visual | Joint audio-visual hidden liquid fill-fraction inversion across 7 mid-pour clips into 3 opaque vessels of differing heights and cavity geometries (48 kHz native acoustics) | binary pass/fail {0, 1}: 1 iff all 7 clips are ranked in exact ascending end-of-clip liquid fill-fraction order matching volumetric and cavity-resonance ground truth (Spearman rho, Kendall tau, and exact_positions logged in report.json) |
-| [`phys-honeycomb-pressure-001`](./tasks/phys-honeycomb-pressure-001/instruction.md) | D01 Physical Sciences | Multi-Image | Recover paired pressure measurements from a buckled elastomeric honeycomb | Exact one-to-one assignment of 23 measured two-channel pressure records to 23 held-out images. |
-| [`phys-pour-volume-001`](./tasks/phys-pour-volume-001/instruction.md) | D01 Physical Sciences | Silent Video | Silent visual liquid flow-rate integration and hidden poured water mass estimation | binary pass/fail {0, 1}: 1 iff all 6 predicted pour masses are within <= 15% relative error and mean relative error <= 10% (continuous_score, mean_rel_error, max_rel_error, and per_pour logged in report.json) |
-| [`phys-pour-volume-002`](./tasks/phys-pour-volume-002/instruction.md) | D01 Physical Sciences | Silent Video | Estimate the volume of water poured into a cup from a silent video | Binary pass if the absolute volume error is at most 10 mL, inclusive. |
-| [`phys-windtunnel-wake-001`](./tasks/phys-windtunnel-wake-001/instruction.md) | D01 Physical Sciences | Silent Video | Inverting hidden upstream airfoil aerodynamic configuration and stall state from occluded wind-tunnel downstream smoke wakes | binary pass/fail {0, 1}: 1 iff all 6 masked wind-tunnel wake cases exactly match ground truth (continuous matched/6 logged in report.json) |
-| [`sport-badminton-tension-001`](./tasks/sport-badminton-tension-001/instruction.md) | D07 Competitive Sports | Audio-Visual | Ordering 7 live indoor badminton smash audiovisual clips by strictly ascending racket string tension (11 lbs to 31 lbs) | binary pass/fail {0, 1}: 1 iff all 7 badminton smash clips are ordered in exact ascending string tension (Kendall concordance logged in report.json) |
-| [`trans-rover-slip-001`](./tasks/trans-rover-slip-001/instruction.md) | D06 Transportation & Aerospace | Silent Video | Match rover wheel motion to instrumented slip records | 1 for all 30 correct record matches, otherwise 0 |
-| [`trans-uav-gravity-accel-001`](./tasks/trans-uav-gravity-accel-001/instruction.md) | D06 Transportation & Aerospace | Silent Video | Monocular uncalibrated UAV gravity-anchored 3D metric horizontal acceleration inversion across 10 indoor flight clips (EuRoC MAV Vicon + IMU ground truth) | binary pass/fail {0, 1}: 1 iff MRE <= 15% AND all 10/10 clips satisfy (rel_err <= 20% OR abs_err <= 0.35 m/s^2) AND Spearman rho >= 0.90 (MRE, MAE, Spearman rho, and per-clip errors logged in report.json) |
-
----
-
-## 3. Repository Structure & Harbor 1.4 Specification
+## Repository Layout & Quick Start
 
 ```text
 vision-last-exam/
-├── .gitignore
-├── LICENSE                          # MIT License (evaluation scripts & documentation)
-├── README.md                        # English overview & 122-task catalog (this file)
-├── README_zh.md                     # Chinese overview & 122-task catalog
-└── tasks/
-    ├── README.md                    # Detailed technical specs, provenance & licenses (EN)
-    ├── README_zh.md                 # Detailed technical specs, provenance & licenses (ZH)
-    └── <domain>-<task>-<nnn>/       # Standardized Harbor 1.4 task bundle (122 tasks)
-        ├── task.toml                # schema_version = "1.4", normalized [metadata]
-        ├── instruction.md           # Zero-hint prompt & output JSON schema
-        ├── environment/
-        │   ├── Dockerfile           # python:3.11-slim + asset COPY layout
-        │   └── assets/              # Losslessly metadata-stripped media assets
-        ├── solution/
-        │   └── solve.sh             # Oracle reference solution (122/122 reward = 1.0)
-        └── tests/
-            ├── test.sh              # Harbor Verifier entry point
-            ├── evaluate.py          # Deterministic binary {0, 1} grader + report.json
-            └── gt.json              # Objective ground truth
+├── LICENSE                      MIT License (evaluation scripts & documentation)
+├── README.md / README_zh.md     Bilingual benchmark overview & results
+├── media/overview.png           Benchmark hero overview figure
+└── tasks/                       122 standardized Harbor 1.4 tasks (<domain>-<task>-<nnn>/)
+    ├── README.md / README_zh.md Detailed technical specs, provenance & licenses
+    └── <domain>-<task>-<nnn>/
+        ├── task.toml            Harbor 1.4 manifest (domain, taxonomy, source_id, source_license)
+        ├── instruction.md       Zero-hint prompt & exact /workspace/answer.json schema
+        ├── environment/         Dockerfile (python:3.11-slim) + sanitized assets -> /workspace/
+        ├── solution/solve.sh    Verified Oracle reference solution (122/122 reward = 1)
+        └── tests/               test.sh, deterministic binary evaluate.py, objective gt.json
 ```
 
-- **Strict Binary Primary Metric**: Every task writes an exact discrete **`0` or `1`** to `/logs/verifier/reward.txt` (all matching, classification, ordering, and multi-item tasks enforce exact all-items pass), while continuous diagnostics and per-item errors are logged to `/logs/verifier/report.json`.
-- **Airgapped Evaluation**: `task.toml` uses `network_mode = "public"` for OpenSandbox / Harbor scheduler compatibility; actual evaluation enforces strict network isolation (`egress-profile: inference-only` or Docker `--internal`) with web search/fetch tools disabled.
-- **Full Verification**: All **122 / 122** tasks in `v0.1` pass Harbor 1.4 schema validation, metadata sanitization audits, and automated Oracle regression (`reward = 1.0`). See [tasks/README.md](./tasks/README.md) for full technical specifications.
+All tasks follow the standard [Harbor 1.4](https://harborframework.com/) contract and can be verified locally with Docker:
 
----
+```bash
+# Verify a single task with the Oracle reference solution (no model API required)
+harbor trial start -p tasks/med-brain-mri-tumor-001 -a oracle
 
-## 4. Data Provenance & License Notice
+# Verify all 122 tasks
+harbor run -p tasks/ -a oracle -n 4
+```
 
-- **Code & Benchmark Harness**: Evaluation scripts, task manifests, and documentation in this repository are released under the [MIT License](./LICENSE).
-- **Research Use Only**: This benchmark (`v0.1`) is intended strictly for non-commercial academic research and model evaluation. Commercial redistribution or training-set ingestion is prohibited.
-- **Media Provenance & Copyright**: Each task's `task.toml` records its `source_platform`, `source_id`, and `source_license`. Original captures and synthetic optics tasks are licensed under `CC-BY-4.0`; tasks derived from open academic datasets (Zenodo, HuggingFace, ETH3D, TUM RGB-D, NIST, etc.) remain governed by their respective original licenses; clips sourced from public video platforms (YouTube, Bilibili) remain the copyright of their original creators and are referenced solely for academic evaluation. Rights holders may open an Issue for immediate review and takedown.
+- **Strict Binary Grading:** Every verifier writes discrete `0` or `1` to `/logs/verifier/reward.txt` (exact all-items pass for matching, classification, ordering, and multi-item tasks) and logs continuous diagnostics to `/logs/verifier/report.json`.
+- **Airgapped Evaluation:** `task.toml` keeps `network_mode = "public"` for Harbor/OpenSandbox scheduling compatibility; benchmark evaluations run under strict network isolation (`egress-profile: inference-only` or Docker `--internal`) with web search/fetch disabled.
 
----
+## Task List (122 Tasks)
 
-## 5. Citation
+Browse by capability subcategory below, or see [tasks/README.md](tasks/README.md) for complete media specs, privacy policies, and provenance.
+
+<details>
+<summary><strong>I-A · Subtle Temporal Modulation</strong> (17 tasks)</summary>
+
+| Task ID | Domain | Modality | Task Description |
+| :--- | :--- | :---: | :--- |
+| [`art-av-desync-001`](tasks/art-av-desync-001/instruction.md) | Arts & media | Audio-Visual | Sub-second audiovisual desynchronization calibration (exact signed millisecond audio offset) across 6 studio-lit mechanical keystroke clips in a single unified video |
+| [`art-av-tapdance-sync-001`](tasks/art-av-tapdance-sync-001/instruction.md) | Arts & media | Audio-Visual | Match 5 silent real-camera videos from the same visual category to their 5 shuffled native 44.1 kHz audio recordings via temporal event synchronization. |
+| [`bio-av-horse-gait-sync-001`](tasks/bio-av-horse-gait-sync-001/instruction.md) | Biology | Audio-Visual | Match 5 silent outdoor equine gait videos to their 5 shuffled native 44.1 kHz hoofbeat audio recordings via cross-modal temporal rhythm synchronization. |
+| [`forensics-av-forgery-001`](tasks/forensics-av-forgery-001/instruction.md) | Forensics | Audio-Visual | Audio-visual phoneme-viseme forensic authentication across 8 studio clips (4 authentic vs 4 same-speaker studio dubbing forgeries) |
+| [`forensics-foley-mismatch-001`](tasks/forensics-foley-mismatch-001/instruction.md) | Forensics | Audio-Visual | Distinguish authentic synchronous object sounds from onset-aligned mismatched-material Foley swaps across 10 studio macro clips. |
+| [`ind-av-lathe-sync-001`](tasks/ind-av-lathe-sync-001/instruction.md) | Industry | Audio-Visual | Match 6 silent real-camera industrial lathe/machining workshop videos to their 6 shuffled native 44.1 kHz audio recordings via temporal spindle and tool-contact synchronization. |
+| [`ind-machine-fault-av-001`](tasks/ind-machine-fault-av-001/instruction.md) | Industry | Audio-Visual | Audio-visual mechanical fault diagnosis from open-engine-bay 48 kHz real-camera footage with matched post-repair normal controls |
+| [`ind-mig-welding-001`](tasks/ind-mig-welding-001/instruction.md) | Industry | Audio-Visual | Audio-visual GMAW (MIG) welding arc diagnostics classifying 8 meter-cropped live welds across three instrumented arc-voltage regimes |
+| [`med-ecg-auscultation-001`](tasks/med-ecg-auscultation-001/instruction.md) | Medicine | Audio-Visual | Joint cardiac rhythm classification and anatomical contraction-to-auscultation heart-sound physiological phase synchronization verification (surface ECG waveform occluded) across 8 clinical simulation clips |
+| [`med-respiration-rate-001`](tasks/med-respiration-rate-001/instruction.md) | Medicine | Silent Video | Count visible breaths during one minute of quiet sitting |
+| [`med-rppg-recovery-001`](tasks/med-rppg-recovery-001/instruction.md) | Medicine | Silent Video | Estimate six chest-strap heart rate averages from moving facial video during active recovery |
+| [`med-rppg-seated-001`](tasks/med-rppg-seated-001/instruction.md) | Medicine | Silent Video | Estimate three chest-strap heart rate averages from a seated speaker in motion |
+| [`music-guitar-rollingshutter-001`](tasks/music-guitar-rollingshutter-001/instruction.md) | Music & acoustics | Silent Video | Silent guitar pitch sequence transcription from rolling-shutter string standing waves |
+| [`music-ripple-song-001`](tasks/music-ripple-song-001/instruction.md) | Music & acoustics | Silent Video | Identify a song and its excerpt from silent water ripples |
+| [`music-ripple-song-002`](tasks/music-ripple-song-002/instruction.md) | Music & acoustics | Silent Video | Identify a song and its excerpt from silent water ripples |
+| [`phys-tempnoise-read-001`](tasks/phys-tempnoise-read-001/instruction.md) | Physical sciences | Silent Video | Reading a 6-character alphanumeric code hidden in kinetic-coherence dynamic white noise |
+| [`sport-tt-spin-001`](tasks/sport-tt-spin-001/instruction.md) | Sports | Silent Video | Deceptive table tennis serve spin prediction (topspin vs backspin) across eight normal-speed serves |
+
+</details>
+
+<details>
+<summary><strong>I-B · Subtle Spatial & Optical Cues</strong> (16 tasks)</summary>
+
+| Task ID | Domain | Modality | Task Description |
+| :--- | :--- | :---: | :--- |
+| [`bio-bioscan-cryptic-001`](tasks/bio-bioscan-cryptic-001/instruction.md) | Biology | Multi-Image | Few-shot DNA-barcoded cryptic insect species microscopic ultra-fine-grained discrimination |
+| [`forensics-ballistics-match-001`](tasks/forensics-ballistics-match-001/instruction.md) | Forensics | Multi-Image | Forensic firearm attribution of 12 randomly rotated, headstamp-masked cartridge case breech-face reflectance microscopy images under ring and oblique side illumination against 4 same-model reference firearms |
+| [`forensics-forensic-splicing-001`](tasks/forensics-forensic-splicing-001/instruction.md) | Forensics | Multi-Image | Superhuman forensic localization of subtle (1.5%-7.2% area) digitally spliced structures and roads across 9 overhead 1024x1024 satellite photographs |
+| [`geo-disaster-damage-001`](tasks/geo-disaster-damage-001/instruction.md) | Earth & architecture | Multi-Image | Assess pre/post-disaster Maxar satellite imagery pairs for 12 target buildings across 4 FEMA ordinal damage severity levels (no-damage, minor-damage, major-damage, destroyed). |
+| [`geo-geoloc-dslr-001`](tasks/geo-geoloc-dslr-001/instruction.md) | Earth & architecture | Multi-Image | Zero-text, zero-landmark global geological and terrain geolocation from 5 EXIF-stripped 2048px original DSLR photographs across 5 continents |
+| [`geo-petrography-xpl-001`](tasks/geo-petrography-xpl-001/instruction.md) | Earth & architecture | Multi-Image | Cross-polarized (XPL) microscope eyepiece localization and stage-rotation recovery against plane-polarized (PPL) rock thin-section overviews |
+| [`ind-mvtec-defect-001`](tasks/ind-mvtec-defect-001/instruction.md) | Industry | Multi-Image | High-resolution 1024x1024 industrial macro inspection and sub-millimeter defect localization on multi-core cables and TO-92 transistors (MVTec AD) |
+| [`ind-pcb-defect-001`](tasks/ind-pcb-defect-001/instruction.md) | Industry | Multi-Image | Ultra-high-resolution industrial PCB micro-defect classification and pixel localization across 6 factory circuit boards (~6-7 MP macro photography) |
+| [`med-brain-mri-tumor-001`](tasks/med-brain-mri-tumor-001/instruction.md) | Medicine | Multi-Image | Classify 12 multi-plane clinical brain MRI slices across glioma, meningioma, pituitary tumor, and normal controls. |
+| [`med-chest-xray-001`](tasks/med-chest-xray-001/instruction.md) | Medicine | Multi-Image | Classify 12 high-resolution clinical chest radiographs into bacterial pneumonia, viral pneumonia, or normal. |
+| [`med-dermoscopy-lesion-001`](tasks/med-dermoscopy-lesion-001/instruction.md) | Medicine | Multi-Image | Blind clinical 6-class dermoscopy skin lesion pathology diagnosis across 12 standardized cases |
+| [`med-fundus-dr-001`](tasks/med-fundus-dr-001/instruction.md) | Medicine | Multi-Image | Blind clinical 5-grade Diabetic Retinopathy staging across 10 balanced retinal fundus photographs |
+| [`phys-photoelastic-stress-001`](tasks/phys-photoelastic-stress-001/instruction.md) | Physical sciences | Silent Video | Ordering 8 shuffled crossed-polarizer photoelastic macro samples of a V-notched beam by strictly ascending applied bending load |
+| [`trans-superzoom-text-001`](tasks/trans-superzoom-text-001/instruction.md) | Transport & aerospace | Silent Video | Extreme-distance low-pixel multi-frame super-resolution text recovery |
+| [`trans-superzoom-text-002`](tasks/trans-superzoom-text-002/instruction.md) | Transport & aerospace | Silent Video | Multi-frame registration recovery from a distant light airplane |
+| [`trans-superzoom-text-003`](tasks/trans-superzoom-text-003/instruction.md) | Transport & aerospace | Silent Video | Multi-frame registration recovery from a distant glider |
+
+</details>
+
+<details>
+<summary><strong>II-A · High-Density Discrete Identity Tracking</strong> (10 tasks)</summary>
+
+| Task ID | Domain | Modality | Task Description |
+| :--- | :--- | :---: | :--- |
+| [`bio-bird-source-001`](tasks/bio-bird-source-001/instruction.md) | Biology | Audio-Visual | Bind 12 specified avian vocalization events in a 30-second outdoor video of two conspecific black crows to the exact calling individual (left or right). |
+| [`bio-cell-tracking-001`](tasks/bio-cell-tracking-001/instruction.md) | Biology | Silent Video | Continuous live-cell migration tracking of 6 deforming U373 glioblastoma cells across 115 phase-contrast microscopy frames |
+| [`game-15puzzle-blind-001`](tasks/game-15puzzle-blind-001/instruction.md) | Games & puzzles | Silent Video | Ultra-high-speed 15-Puzzle blind discrete sliding tile state tracking |
+| [`game-15puzzle-rapid-001`](tasks/game-15puzzle-rapid-001/instruction.md) | Games & puzzles | Silent Video | Blind tracking of a rapidly manipulated physical 15-puzzle |
+| [`game-card-position-001`](tasks/game-card-position-001/instruction.md) | Games & puzzles | Silent Video | Track a card through the shuffle |
+| [`game-card-position-002`](tasks/game-card-position-002/instruction.md) | Games & puzzles | Silent Video | Track a card through the shuffle |
+| [`game-card-shuffle-001`](tasks/game-card-shuffle-001/instruction.md) | Games & puzzles | Silent Video | Full-deck playing card shuffle identity tracking |
+| [`game-mahjong-shuffle-001`](tasks/game-mahjong-shuffle-001/instruction.md) | Games & puzzles | Silent Video | Full-set 136-tile manual mahjong shuffle identity tracking |
+| [`game-rubik-blind-001`](tasks/game-rubik-blind-001/instruction.md) | Games & puzzles | Silent Video | 3D non-Abelian Rubik's cube blind state tracking with 100% cube-body occlusion (hands-only kinematic tracking) |
+| [`med-ultrasound-lesion-001`](tasks/med-ultrasound-lesion-001/instruction.md) | Medicine | Silent Video | Dynamic uterine fibroid lesion bounding-box tracking across 4 real hospital pelvic ultrasound video sweeps (768x576) |
+
+</details>
+
+<details>
+<summary><strong>II-B · High-Speed Continuous Physical State Tracking</strong> (16 tasks)</summary>
+
+| Task ID | Domain | Modality | Task Description |
+| :--- | :--- | :---: | :--- |
+| [`bio-shoal-align-001`](tasks/bio-shoal-align-001/instruction.md) | Biology | Silent Video | Align a moving shoal across two unsynchronized edits of a dual-camera recording |
+| [`game-marble-collision-001`](tasks/game-marble-collision-001/instruction.md) | Games & puzzles | Silent Video | Early-truncated 10-body marble arena collision surviving count prediction |
+| [`geo-floorplan-tour-001`](tasks/geo-floorplan-tour-001/instruction.md) | Earth & architecture | Silent Video | Cross-modal 1-to-1 matching between 8 silent first-person indoor building walkthrough videos and 12 randomly rotated unlabeled architectural floor plans (including 4 near-isomorphic distractors) |
+| [`geo-multicam-layout-001`](tasks/geo-multicam-layout-001/instruction.md) | Earth & architecture | Multi-Image | Bijective spatial matching between 6 uncalibrated wide-baseline indoor DSLR photographs and 6 labeled camera station pins/orientations on a laser-scanned architectural floor plan |
+| [`geo-shaketable-drift-001`](tasks/geo-shaketable-drift-001/instruction.md) | Earth & architecture | Silent Video | Ordering 7 shuffled SDOF shake-table runs by excitation frequency, estimating each run's Hz, and identifying the resonance run of each model building |
+| [`ind-pulley-phase-001`](tasks/ind-pulley-phase-001/instruction.md) | Industry | Audio-Visual | Audio-visual rotary fault diagnostics to infer rotation direction, clicks-per-revolution harmonic order, lug trigger phase mod 72 deg, and instantaneous RPM across 5 strokes |
+| [`ind-solder-reflow-001`](tasks/ind-solder-reflow-001/instruction.md) | Industry | Silent Video | High-magnification Keyence VHX-7000 optical microscopy diagnosis of 10 SMT/through-hole micro-soldering & reflow defect clips across gull-wing, QFN, and through-hole packages |
+| [`med-cardiac-mri-001`](tasks/med-cardiac-mri-001/instruction.md) | Medicine | Silent Video | Blind clinical 5-class cardiac pathology diagnosis across 10 anonymized hospital 4D short-axis Cardiac Cine MRI videos (MICCAI ACDC) |
+| [`sport-cueball-leave-001`](tasks/sport-cueball-leave-001/instruction.md) | Sports | Silent Video | High-speed continuous cue-ball spin positioning and final resting (x, y) prediction from mid-approach truncated pro snooker shots |
+| [`sport-snooker-multicushion-001`](tasks/sport-snooker-multicushion-001/instruction.md) | Sports | Silent Video | Early-truncated real-match snooker shot outcome prediction (6 pockets + miss) |
+| [`sport-tennis-serve-001`](tasks/sport-tennis-serve-001/instruction.md) | Sports | Audio-Visual | Early-truncated Full-HD (1920x980) real indoor tennis serve video + 48kHz native court audio predicting Hawk-Eye far-court bounce coordinates before ball landing |
+| [`trans-f1-speed-001`](tasks/trans-f1-speed-001/instruction.md) | Transport & aerospace | Silent Video | First-person race car visual odometry instantaneous speed estimation |
+| [`trans-fpv-heading-001`](tasks/trans-fpv-heading-001/instruction.md) | Transport & aerospace | Silent Video | First-person fixed-wing FPV 3D visual odometry cumulative heading integration |
+| [`trans-rail-speed-001`](tasks/trans-rail-speed-001/instruction.md) | Transport & aerospace | Silent Video | Estimate five trackside radar speed readings from passing trains with known gauge and two reference passes |
+| [`trans-rally-speed-001`](tasks/trans-rally-speed-001/instruction.md) | Transport & aerospace | Silent Video | Monocular instantaneous vehicle speed on two unpaved rally stages |
+| [`trans-rally-speed-002`](tasks/trans-rally-speed-002/instruction.md) | Transport & aerospace | Silent Video | Monocular instantaneous vehicle speed on a continuous mountain rally stage |
+
+</details>
+
+<details>
+<summary><strong>III-A · Cross-Modal Action Inverse Decoding</strong> (26 tasks)</summary>
+
+| Task ID | Domain | Modality | Task Description |
+| :--- | :--- | :---: | :--- |
+| [`bio-canine-attack-anticipation-001`](tasks/bio-canine-attack-anticipation-001/instruction.md) | Biology | Silent Video | Predict whether 8 distinct dogs undergoing standardized Assess-a-Hand food-bowl guarding evaluations will snap/bite or remain calm within 0.4-2.0s after early pre-strike truncation (4 attack_snap + 4 no_attack). |
+| [`bio-rhesus-microexpr-001`](tasks/bio-rhesus-microexpr-001/instruction.md) | Biology | Silent Video | Classify 12 silent 2.70s Cayo Santiago rhesus macaque telephoto clips into 4 ethological micro-expression classes (aggressive threat, affiliative lipsmack, submissive fear grimace, neutral/non-social oral hard negatives). |
+| [`comm-cw-keyer-001`](tasks/comm-cw-keyer-001/instruction.md) | Language & HCI | Silent Video | Silent International Morse Code (CW) message decoding from macro dual-lever iambic paddle finger and contact-arm micro-motion (~19.2 WPM) |
+| [`comm-lipread-address-en-001`](tasks/comm-lipread-address-en-001/instruction.md) | Language & HCI | Silent Video | Silent continuous English lip reading from a public address |
+| [`comm-lipread-address-fr-001`](tasks/comm-lipread-address-fr-001/instruction.md) | Language & HCI | Silent Video | Silent continuous French lip reading from a public address |
+| [`comm-lipread-debate-001`](tasks/comm-lipread-debate-001/instruction.md) | Language & HCI | Silent Video | Silent fast-paced Mandarin Chinese lip reading from public debate |
+| [`comm-lipread-jp-001`](tasks/comm-lipread-jp-001/instruction.md) | Language & HCI | Silent Video | Silent natural-speed Japanese lip reading from public TV drama |
+| [`comm-lipread-news-001`](tasks/comm-lipread-news-001/instruction.md) | Language & HCI | Silent Video | Silent Mandarin Chinese lip reading from public broadcast |
+| [`comm-lipread-ted-en-001`](tasks/comm-lipread-ted-en-001/instruction.md) | Language & HCI | Silent Video | Silent natural-speed English lip reading from public TED talk |
+| [`comm-lipread-vertical-zh-001`](tasks/comm-lipread-vertical-zh-001/instruction.md) | Language & HCI | Silent Video | Silent natural-speed Mandarin lip reading from vertical news video |
+| [`comm-morse-paddle-001`](tasks/comm-morse-paddle-001/instruction.md) | Language & HCI | Silent Video | Silent visual decoding of 12 International Morse Code characters keyed via Iambic Mode B dual-paddle squeeze keying from fixed 30fps hand close-ups |
+| [`comm-phone-back-001`](tasks/comm-phone-back-001/instruction.md) | Language & HCI | Silent Video | Recover the phone entry |
+| [`comm-phone-back-002`](tasks/comm-phone-back-002/instruction.md) | Language & HCI | Silent Video | Recover the phone entry |
+| [`comm-qwerty-blind-001`](tasks/comm-qwerty-blind-001/instruction.md) | Language & HCI | Silent Video | High-speed silent blind QWERTY mechanical keyboard typing decoding |
+| [`comm-signlang-news-001`](tasks/comm-signlang-news-001/instruction.md) | Language & HCI | Silent Video | Continuous Chinese Sign Language (CSL) translation from public TV broadcast |
+| [`forensics-keystroke-acoustic-001`](tasks/forensics-keystroke-acoustic-001/instruction.md) | Forensics | Audio-Visual | Recover 15 random English words typed on an occluded mechanical keyboard using a 14-word acoustic calibration segment, 48 kHz keystroke audio, and lower wrist-edge cues. |
+| [`game-hitbox-combo-001`](tasks/game-hitbox-combo-001/instruction.md) | Games & puzzles | Silent Video | Match 8 silent 60fps overhead HitBox all-button fighting-game handcam clips (zero LEDs, uniform 3.60s duration) to 12 candidate combo-trial recipes (8 matches + 4 distractors) |
+| [`music-erhu-silent-001`](tasks/music-erhu-silent-001/instruction.md) | Music & acoustics | Silent Video | Silent fretless erhu visual-to-note transcription |
+| [`music-guitar-tab-001`](tasks/music-guitar-tab-001/instruction.md) | Music & acoustics | Silent Video | Silent guitar tablature across string changes and position shifts |
+| [`music-guitar-tab-002`](tasks/music-guitar-tab-002/instruction.md) | Music & acoustics | Silent Video | Silent classical guitar tablature with independent bass and melody |
+| [`music-pen-click-song-001`](tasks/music-pen-click-song-001/instruction.md) | Music & acoustics | Silent Video | Identify a tune from silent pen-button presses |
+| [`music-penbeat-silent-001`](tasks/music-penbeat-silent-001/instruction.md) | Music & acoustics | Silent Video | Transcribe two-pen percussion from silent video |
+| [`music-piano-silent-001`](tasks/music-piano-silent-001/instruction.md) | Music & acoustics | Silent Video | Silent acoustic piano visual-to-note transcription |
+| [`music-piano-silent-002`](tasks/music-piano-silent-002/instruction.md) | Music & acoustics | Silent Video | Silent two-hand grand piano transcription from an oblique angle |
+| [`music-piano-silent-003`](tasks/music-piano-silent-003/instruction.md) | Music & acoustics | Silent Video | Silent two-hand piano transcription across a change in accompaniment |
+| [`music-polyphonic-av-001`](tasks/music-polyphonic-av-001/instruction.md) | Music & acoustics | Audio-Visual | Multi-instrument polyphonic audio-visual disentanglement and target-player chromatic pitch/rest binding across 10 string-quartet excerpts (48 kHz native mono mix, strict zero-face 2x2 grid) |
+
+</details>
+
+<details>
+<summary><strong>III-B · Geometric & Physical Inverse Decoding</strong> (37 tasks)</summary>
+
+| Task ID | Domain | Modality | Task Description |
+| :--- | :--- | :---: | :--- |
+| [`art-camera-revisit-001`](tasks/art-camera-revisit-001/instruction.md) | Arts & media | Silent Video | Check which inspection positions a handheld camera revisited on a second pass |
+| [`art-origami-crease-001`](tasks/art-origami-crease-001/instruction.md) | Arts & media | Multi-Image | Complexity-matched & symmetry-matched single-sheet origami crease pattern to 3D folded sculpture bijective inverse decoding |
+| [`art-papercut-count-001`](tasks/art-papercut-count-001/instruction.md) | Arts & media | Silent Video | Predict the number of detached products after two rounds of folding and cutting |
+| [`art-papercut-pattern-001`](tasks/art-papercut-pattern-001/instruction.md) | Arts & media | Silent Video | Reconstruct the repeated motif from folded cuts and a punch |
+| [`art-papercut-pattern-002`](tasks/art-papercut-pattern-002/instruction.md) | Arts & media | Silent Video | Reconstruct the center, border and connections of a folded cutout |
+| [`bio-watermelon-ripeness-001`](tasks/bio-watermelon-ripeness-001/instruction.md) | Biology | Audio-Visual | Audio-visual ripeness classification of 6 field watermelons from synchronized hand-tap kinematics and acoustic cavity resonance |
+| [`comm-airwrite-kanji-001`](tasks/comm-airwrite-kanji-001/instruction.md) | Language & HCI | Silent Video | Recover five handwritten Han characters from finger motion in the air |
+| [`comm-paper-impressions-001`](tasks/comm-paper-impressions-001/instruction.md) | Language & HCI | Silent Video | Recover the line layout and selected handwriting from impressions on underlying sheets of ruled paper |
+| [`comm-penbarrel-audio-001`](tasks/comm-penbarrel-audio-001/instruction.md) | Language & HCI | Audio-Visual | Recover the handwriting |
+| [`comm-penbarrel-audio-002`](tasks/comm-penbarrel-audio-002/instruction.md) | Language & HCI | Audio-Visual | Recover the handwriting |
+| [`comm-pentail-write-001`](tasks/comm-pentail-write-001/instruction.md) | Language & HCI | Silent Video | Hidden cursive English handwriting recovery solely from lower pen-barrel and hand kinematics |
+| [`forensics-coin-ping-001`](tasks/forensics-coin-ping-001/instruction.md) | Forensics | Audio-Visual | Physical precious-metal coin acoustic ping authentication distinguishing 4 genuine silver coins from 4 counterfeit base-metal replicas |
+| [`game-dice-cup-001`](tasks/game-dice-cup-001/instruction.md) | Games & puzzles | Audio-Visual | Predict the final upper face |
+| [`game-dice-cup-002`](tasks/game-dice-cup-002/instruction.md) | Games & puzzles | Audio-Visual | Predict the final upper face |
+| [`game-dice-cup-003`](tasks/game-dice-cup-003/instruction.md) | Games & puzzles | Audio-Visual | Predict the final upper faces |
+| [`game-dice-cup-004`](tasks/game-dice-cup-004/instruction.md) | Games & puzzles | Audio-Visual | Predict the final upper faces by die type |
+| [`game-jigsaw-reconstruct-001`](tasks/game-jigsaw-reconstruct-001/instruction.md) | Games & puzzles | Silent Video | Recover the final cells and quarter-turns of selected loose physical jigsaw pieces. |
+| [`geo-blast-distance-001`](tasks/geo-blast-distance-001/instruction.md) | Earth & architecture | Audio-Visual | Acoustic-visual propagation ranging (in meters) across 6 real-time distant quarry blast, demolition, and volcanic eruption field recordings |
+| [`geo-geolocation-001`](tasks/geo-geolocation-001/instruction.md) | Earth & architecture | Silent Video | Geolocate the camera in a rainy parking area from a silent handheld video |
+| [`geo-hydraulic-jump-001`](tasks/geo-hydraulic-jump-001/instruction.md) | Earth & architecture | Silent Video | Order 7 laboratory open-channel hydraulic jumps by inflow Froude number (Fr1 = 2.71-10.0) and invert conjugate depth ratios via Belanger's equation. |
+| [`geo-tile-hollow-001`](tasks/geo-tile-hollow-001/instruction.md) | Earth & architecture | Audio-Visual | Tool-conditioned audio-visual classification of 10 ceramic floor/patio tile tapping clips as solid bonded vs hollow debonded |
+| [`ind-composite-tap-001`](tasks/ind-composite-tap-001/instruction.md) | Industry | Audio-Visual | Spatial-acoustic NDT coin-tap inspection of an aircraft composite wing to classify 8 unmarked surface coordinates as solid bonded vs hollow/delaminated |
+| [`med-ctpa-localize-001`](tasks/med-ctpa-localize-001/instruction.md) | Medicine | Silent Video | Localize intravascular filling defects across scrolling CT angiography views |
+| [`phys-balloon-count-001`](tasks/phys-balloon-count-001/instruction.md) | Physical sciences | Audio-Visual | Count the objects |
+| [`phys-balloon-count-002`](tasks/phys-balloon-count-002/instruction.md) | Physical sciences | Audio-Visual | Count the objects |
+| [`phys-balloon-count-003`](tasks/phys-balloon-count-003/instruction.md) | Physical sciences | Audio-Visual | Account for the balls |
+| [`phys-chladni-video-001`](tasks/phys-chladni-video-001/instruction.md) | Physical sciences | Silent Video | Ordering 8 Full-HD live vibrating copper-plate Chladni standing-wave video clips by strictly ascending resonant excitation frequency (534 Hz to 4828 Hz) |
+| [`phys-fluid-flow-001`](tasks/phys-fluid-flow-001/instruction.md) | Physical sciences | Silent Video | Non-monotonic heater wall-temperature inversion across 6 textbook pool-boiling phase-transition regimes (nucleate -> CHF -> transition -> Leidenfrost film boiling) |
+| [`phys-focus-distance-001`](tasks/phys-focus-distance-001/instruction.md) | Physical sciences | Silent Video | Estimate three horizontal distances |
+| [`phys-hidden-prop-av-001`](tasks/phys-hidden-prop-av-001/instruction.md) | Physical sciences | Audio-Visual | Joint audio-visual hidden liquid fill-fraction inversion across 7 mid-pour clips into 3 opaque vessels of differing heights and cavity geometries (48 kHz native acoustics) |
+| [`phys-honeycomb-pressure-001`](tasks/phys-honeycomb-pressure-001/instruction.md) | Physical sciences | Multi-Image | Recover paired pressure measurements from a buckled elastomeric honeycomb |
+| [`phys-pour-volume-001`](tasks/phys-pour-volume-001/instruction.md) | Physical sciences | Silent Video | Silent visual liquid flow-rate integration and hidden poured water mass estimation |
+| [`phys-pour-volume-002`](tasks/phys-pour-volume-002/instruction.md) | Physical sciences | Silent Video | Estimate the volume of water poured into a cup from a silent video |
+| [`phys-windtunnel-wake-001`](tasks/phys-windtunnel-wake-001/instruction.md) | Physical sciences | Silent Video | Inverting hidden upstream airfoil aerodynamic configuration and stall state from occluded wind-tunnel downstream smoke wakes |
+| [`sport-badminton-tension-001`](tasks/sport-badminton-tension-001/instruction.md) | Sports | Audio-Visual | Ordering 7 live indoor badminton smash audiovisual clips by strictly ascending racket string tension (11 lbs to 31 lbs) |
+| [`trans-rover-slip-001`](tasks/trans-rover-slip-001/instruction.md) | Transport & aerospace | Silent Video | Match rover wheel motion to instrumented slip records |
+| [`trans-uav-gravity-accel-001`](tasks/trans-uav-gravity-accel-001/instruction.md) | Transport & aerospace | Silent Video | Monocular uncalibrated UAV gravity-anchored 3D metric horizontal acceleration inversion across 10 indoor flight clips (EuRoC MAV Vicon + IMU ground truth) |
+
+</details>
+
+## Data Provenance & License Notice
+
+- **Code & Benchmark Harness:** Evaluation scripts, task manifests, and documentation are released under the [MIT License](LICENSE).
+- **Research Use Only:** This benchmark (`v0.1`) is provided strictly for non-commercial academic research and model evaluation. Commercial redistribution or training-set ingestion is prohibited.
+- **Media Provenance & Copyright:** Each task's `task.toml` records its `source_platform`, `source_id`, and `source_license`. Original captures and synthetic optics tasks use `CC-BY-4.0`; open academic dataset derivatives (Zenodo, HuggingFace, ETH3D, TUM RGB-D, NIST, etc.) remain governed by their original licenses; public video clips (YouTube, Bilibili) remain the copyright of their respective creators and are referenced solely for academic evaluation. Rights holders may [open an issue](https://github.com/vision-last-exam/vision-last-exam/issues/new) for prompt review and takedown.
+
+## Citation
 
 If you use Vision's Last Exam (VLE) in your research, please cite:
 
