@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/trans-superzoom-text-002"
 version = "0.1.0"
 description = "Multi-frame registration recovery from a distant light airplane"
-keywords = ["vle", "superhuman-vision", "super-resolution", "text-recovery", "I-B-1", "trans"]
+keywords = ["vle", "superhuman-vision", "super-resolution", "text-recovery", "trans"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D06 Transportation & Aerospace"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-1"
+capability = "I. Micro-Perception"
 modality = "silent_video"
 source_platform = "youtube"
 source_id = "n1g_bhp1KZc"

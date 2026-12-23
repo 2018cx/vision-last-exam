@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/phys-windtunnel-wake-001"
 version = "0.1.0"
 description = "Inverting hidden upstream airfoil aerodynamic configuration and stall state from occluded wind-tunnel downstream smoke wakes"
-keywords = ["vle", "superhuman-vision", "inverse-physics", "aerodynamics", "wind-tunnel-wake", "III-B-3", "phys"]
+keywords = ["vle", "superhuman-vision", "inverse-physics", "aerodynamics", "wind-tunnel-wake", "phys"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-3"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV1ps411G74s"

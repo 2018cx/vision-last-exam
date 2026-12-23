@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/ind-pulley-phase-001"
 version = "0.1.0"
 description = "Audio-visual rotary fault diagnostics to infer rotation direction, clicks-per-revolution harmonic order, lug trigger phase mod 72 deg, and instantaneous RPM across 5 strokes"
-keywords = ["vle", "rotary-diagnostics", "mechanical-fault", "phase-locking", "audio-visual", "D04", "II-B-9", "ind"]
+keywords = ["vle", "rotary-diagnostics", "mechanical-fault", "phase-locking", "audio-visual", "D04", "ind"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D04 Industrial Engineering"
-taxonomy_l1 = "II. Hyper-Capacity"
-task_type = "II-B-9"
+capability = "II. Hyper-Capacity"
 modality = "audio_visual"
 source_platform = "youtube"
 source_id = "bwSFZ1rbzC0"

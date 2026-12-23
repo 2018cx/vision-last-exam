@@ -81,7 +81,7 @@ vision-last-exam/
 └── tasks/                       122 standardized Harbor 1.4 tasks (<domain>-<task>-<nnn>/)
     ├── README.md / README_zh.md Detailed technical specs, provenance & licenses
     └── <domain>-<task>-<nnn>/
-        ├── task.toml            Harbor 1.4 manifest (domain, taxonomy, source_id, source_license)
+        ├── task.toml            Harbor 1.4 manifest (domain, capability, source_id, source_license)
         ├── instruction.md       Zero-hint prompt & exact /workspace/answer.json schema
         ├── environment/         Dockerfile (python:3.11-slim) + sanitized assets -> /workspace/
         ├── solution/solve.sh    Verified Oracle reference solution (122/122 reward = 1)

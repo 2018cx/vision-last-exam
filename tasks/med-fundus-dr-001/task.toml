@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/med-fundus-dr-001"
 version = "0.1.0"
 description = "Blind clinical 5-grade Diabetic Retinopathy staging across 10 balanced retinal fundus photographs"
-keywords = ["vle", "superhuman-vision", "clinical-medicine", "ophthalmology", "fundus", "diabetic-retinopathy", "I-B-10", "med"]
+keywords = ["vle", "superhuman-vision", "clinical-medicine", "ophthalmology", "fundus", "diabetic-retinopathy", "med"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D02 Clinical Medicine"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-10"
+capability = "I. Micro-Perception"
 modality = "multi_image"
 source_platform = "huggingface"
 source_id = "youssefedweqd/Diabetic_Retinopathy_Detection:test"

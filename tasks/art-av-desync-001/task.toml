@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/art-av-desync-001"
 version = "0.1.0"
 description = "Sub-second audiovisual desynchronization calibration (exact signed millisecond audio offset) across 6 studio-lit mechanical keystroke clips in a single unified video"
-keywords = ["vle", "superhuman-vision", "video-audio", "av-desync", "temporal-alignment", "I-A-9", "art"]
+keywords = ["vle", "superhuman-vision", "video-audio", "av-desync", "temporal-alignment", "art"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D10 Arts & Media"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-A-9"
+capability = "I. Micro-Perception"
 modality = "audio_visual"
 source_platform = "bilibili"
 source_id = "BV1WS4y1N7bH"

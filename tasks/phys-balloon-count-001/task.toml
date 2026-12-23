@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/phys-balloon-count-001"
 version = "0.1.0"
 description = "Count the objects"
-keywords = ["vle", "superhuman-vision", "balloon-count", "III-B-9", "phys"]
+keywords = ["vle", "superhuman-vision", "balloon-count", "phys"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-9"
+capability = "III. Super-Decoding"
 modality = "audio_visual"
 source_platform = "original_capture"
 source_id = "balloon-count-001"

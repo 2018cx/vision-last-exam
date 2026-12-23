@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/phys-fluid-flow-001"
 version = "0.1.0"
 description = "Non-monotonic heater wall-temperature inversion across 6 textbook pool-boiling phase-transition regimes (nucleate -> CHF -> transition -> Leidenfrost film boiling)"
-keywords = ["vle", "superhuman-vision", "fluid-physics", "pool-boiling", "leidenfrost", "thermodynamics", "inverse-problem", "D01", "III-B-1", "phys"]
+keywords = ["vle", "superhuman-vision", "fluid-physics", "pool-boiling", "leidenfrost", "thermodynamics", "inverse-problem", "D01", "phys"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-1"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "huggingface"
 source_id = "hanhuark/BoilingBench-Multimodal"

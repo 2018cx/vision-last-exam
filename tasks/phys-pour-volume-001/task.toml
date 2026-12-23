@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/phys-pour-volume-001"
 version = "0.1.0"
 description = "Silent visual liquid flow-rate integration and hidden poured water mass estimation"
-keywords = ["vle", "superhuman-vision", "fluid-mechanics", "flow-rate-integration", "mass-estimation", "III-B-4", "phys"]
+keywords = ["vle", "superhuman-vision", "fluid-mechanics", "flow-rate-integration", "mass-estimation", "phys"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-4"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV1CA4y1Q7ww,BV1rT4y1f7mQ,BV16Z4y1Q7wa,BV1vP4y1j7fo"

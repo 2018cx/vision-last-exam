@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/ind-pcb-defect-001"
 version = "0.1.0"
 description = "Ultra-high-resolution industrial PCB micro-defect classification and pixel localization across 6 factory circuit boards (~6-7 MP macro photography)"
-keywords = ["vle", "superhuman-vision", "industrial-inspection", "pcb-defect", "fine-grained-detection", "D04", "I-B-5", "ind"]
+keywords = ["vle", "superhuman-vision", "industrial-inspection", "pcb-defect", "fine-grained-detection", "D04", "ind"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D04 Industrial Engineering"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-5"
+capability = "I. Micro-Perception"
 modality = "multi_image"
 source_platform = "huggingface"
 source_id = "Yeongkwon/pcb-defect-coco:val"

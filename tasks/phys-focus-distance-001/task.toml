@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/phys-focus-distance-001"
 version = "0.1.0"
 description = "Estimate three horizontal distances"
-keywords = ["vle", "superhuman-vision", "focus", "distance-estimation", "III-B-12", "phys"]
+keywords = ["vle", "superhuman-vision", "focus", "distance-estimation", "phys"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-12"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "original_capture"
 source_id = "focus-distance-001"

@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/trans-fpv-heading-001"
 version = "0.1.0"
 description = "First-person fixed-wing FPV 3D visual odometry cumulative heading integration"
-keywords = ["vle", "superhuman-vision", "visual-odometry", "3d-heading", "fpv", "II-B-1", "trans"]
+keywords = ["vle", "superhuman-vision", "visual-odometry", "3d-heading", "fpv", "trans"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D06 Transportation & Aerospace"
-taxonomy_l1 = "II. Hyper-Capacity"
-task_type = "II-B-1"
+capability = "II. Hyper-Capacity"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV1CGRhYqErP"

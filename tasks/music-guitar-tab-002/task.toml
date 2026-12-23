@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/music-guitar-tab-002"
 version = "0.1.0"
 description = "Silent classical guitar tablature with independent bass and melody"
-keywords = ["vle", "superhuman-vision", "silent-guitar", "tablature", "III-A-6", "music"]
+keywords = ["vle", "superhuman-vision", "silent-guitar", "tablature", "music"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D09 Music & Acoustics"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-A-6"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "youtube"
 source_id = "dLJZV8KGIRM"

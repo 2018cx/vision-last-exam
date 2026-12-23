@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/game-dice-cup-004"
 version = "0.1.0"
 description = "Predict the final upper faces by die type"
-keywords = ["vle", "superhuman-vision", "dice", "hidden-state", "audio-visual", "III-B-11", "game"]
+keywords = ["vle", "superhuman-vision", "dice", "hidden-state", "audio-visual", "game"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D08 Games & Magic"
-taxonomy_l1 = "II. Hyper-Capacity"
-task_type = "II-B-11"
+capability = "II. Hyper-Capacity"
 modality = "audio_visual"
 source_platform = "original_capture"
 source_id = "dice-cup-004"

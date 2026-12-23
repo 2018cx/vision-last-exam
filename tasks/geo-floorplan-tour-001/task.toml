@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/geo-floorplan-tour-001"
 version = "0.1.0"
 description = "Cross-modal 1-to-1 matching between 8 silent first-person indoor building walkthrough videos and 12 randomly rotated unlabeled architectural floor plans (including 4 near-isomorphic distractors)"
-keywords = ["vle", "superhuman-vision", "architecture", "spatial-reasoning", "floorplan", "indoor-navigation", "3d-to-2d", "D05", "II-B-4", "geo"]
+keywords = ["vle", "superhuman-vision", "architecture", "spatial-reasoning", "floorplan", "indoor-navigation", "3d-to-2d", "D05", "geo"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-29"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "github"
 source_id = "Chenkehan21/FloorPlan-VLN"

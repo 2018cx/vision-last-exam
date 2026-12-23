@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/trans-rover-slip-001"
 version = "0.1.0"
 description = "Match rover wheel motion to instrumented slip records"
-keywords = ["vle", "rover", "terramechanics", "wheel-slip", "III-B-18", "trans"]
+keywords = ["vle", "rover", "terramechanics", "wheel-slip", "trans"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D06 Transportation & Aerospace"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-18"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "zenodo"
 source_id = "10.5281/zenodo.5033623"

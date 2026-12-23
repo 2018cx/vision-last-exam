@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/game-marble-collision-001"
 version = "0.1.0"
 description = "Early-truncated 10-body marble arena collision surviving count prediction"
-keywords = ["vle", "superhuman-vision", "multi-body-collision", "physics-tracking", "marble-collision", "II-B-3", "game"]
+keywords = ["vle", "superhuman-vision", "multi-body-collision", "physics-tracking", "marble-collision", "game"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D08 Games & Magic"
-taxonomy_l1 = "II. Hyper-Capacity"
-task_type = "II-B-3"
+capability = "II. Hyper-Capacity"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV1HT4y1g7zE"

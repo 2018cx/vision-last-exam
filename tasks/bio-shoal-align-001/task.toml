@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/bio-shoal-align-001"
 version = "0.1.0"
 description = "Align a moving shoal across two unsynchronized edits of a dual-camera recording"
-keywords = ["vle", "vision", "shoal-align", "II-B-7", "bio"]
+keywords = ["vle", "vision", "shoal-align", "bio"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D03 Life Sciences & Agri-Food"
-taxonomy_l1 = "II. Hyper-Capacity"
-task_type = "II-A-8"
+capability = "II. Hyper-Capacity"
 modality = "silent_video"
 source_platform = "huggingface"
 source_id = "vapaau/3D-ZeF/ZebraFish-08"

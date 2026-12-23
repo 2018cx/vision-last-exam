@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/trans-f1-speed-001"
 version = "0.1.0"
 description = "First-person race car visual odometry instantaneous speed estimation"
-keywords = ["vle", "superhuman-vision", "visual-odometry", "speed-estimation", "II-B-1", "trans"]
+keywords = ["vle", "superhuman-vision", "visual-odometry", "speed-estimation", "trans"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D06 Transportation & Aerospace"
-taxonomy_l1 = "II. Hyper-Capacity"
-task_type = "II-B-1"
+capability = "II. Hyper-Capacity"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV1Mz4y1n7Kt"

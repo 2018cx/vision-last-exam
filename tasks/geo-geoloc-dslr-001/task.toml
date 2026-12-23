@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/geo-geoloc-dslr-001"
 version = "0.1.0"
 description = "Zero-text, zero-landmark global geological and terrain geolocation from 5 EXIF-stripped 2048px original DSLR photographs across 5 continents"
-keywords = ["vle", "superhuman-vision", "geospatial", "earth-science", "geolocation", "D05", "I-B-6", "geo"]
+keywords = ["vle", "superhuman-vision", "geospatial", "earth-science", "geolocation", "D05", "geo"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-6"
+capability = "I. Micro-Perception"
 modality = "multi_image"
 source_platform = "wikimedia_commons"
 source_id = "wikimedia_commons_exif_gps_5regions"

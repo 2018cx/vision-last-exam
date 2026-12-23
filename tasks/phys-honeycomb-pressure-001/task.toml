@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/phys-honeycomb-pressure-001"
 version = "0.1.0"
 description = "Recover paired pressure measurements from a buckled elastomeric honeycomb"
-keywords = ["vle", "vision", "honeycomb-pressure", "III-B-14", "phys"]
+keywords = ["vle", "vision", "honeycomb-pressure", "phys"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-14"
+capability = "III. Super-Decoding"
 modality = "multi_image"
 source_platform = "zenodo"
 source_id = "10.5281/zenodo.17360233"

@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/art-papercut-count-001"
 version = "0.1.0"
 description = "Predict the number of detached products after two rounds of folding and cutting"
-keywords = ["vle", "superhuman-vision", "fold-and-cut", "piece-counting", "III-B-7", "art"]
+keywords = ["vle", "superhuman-vision", "fold-and-cut", "piece-counting", "art"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D10 Arts & Media"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-7"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "youtube"
 source_id = "SfZIsqB8GZs"

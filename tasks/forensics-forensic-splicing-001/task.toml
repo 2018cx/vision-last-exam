@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/forensics-forensic-splicing-001"
 version = "0.1.0"
 description = "Superhuman forensic localization of subtle (1.5%-7.2% area) digitally spliced structures and roads across 9 overhead 1024x1024 satellite photographs"
-keywords = ["vle", "superhuman-vision", "forensics", "satellite-imagery", "splicing-localization", "D12", "I-B-8"]
+keywords = ["vle", "superhuman-vision", "forensics", "satellite-imagery", "splicing-localization", "D12"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D12 Forensics & Authentication"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-8"
+capability = "I. Micro-Perception"
 modality = "multi_image"
 source_platform = "huggingface"
 source_id = "RyuMasamichi/Image_Forgery_Localization_Datasets:test_satellite_splicing"

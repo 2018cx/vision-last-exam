@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/game-mahjong-shuffle-001"
 version = "0.1.0"
 description = "Full-set 136-tile manual mahjong shuffle identity tracking"
-keywords = ["vle", "superhuman-vision", "identity-tracking", "mahjong-shuffle", "II-A-2", "game"]
+keywords = ["vle", "superhuman-vision", "identity-tracking", "mahjong-shuffle", "game"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D08 Games & Magic"
-taxonomy_l1 = "II. Hyper-Capacity"
-task_type = "II-A-2"
+capability = "II. Hyper-Capacity"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV1Tu411i7Q5"

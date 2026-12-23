@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/comm-penbarrel-audio-002"
 version = "0.1.0"
 description = "Recover the handwriting"
-keywords = ["vle", "superhuman-vision", "penbarrel", "III-B-1", "comm"]
+keywords = ["vle", "superhuman-vision", "penbarrel", "comm"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D11 Human Communication"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-1"
+capability = "III. Super-Decoding"
 modality = "audio_visual"
 source_platform = "original_capture"
 source_id = "penbarrel-002"

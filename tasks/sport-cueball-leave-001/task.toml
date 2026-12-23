@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/sport-cueball-leave-001"
 version = "0.1.0"
 description = "High-speed continuous cue-ball spin positioning and final resting (x, y) prediction from mid-approach truncated pro snooker shots"
-keywords = ["vle", "superhuman-vision", "snooker", "cue-ball-spin", "trajectory-prediction", "physics-tracking", "II-B-2", "sport"]
+keywords = ["vle", "superhuman-vision", "snooker", "cue-ball-spin", "trajectory-prediction", "physics-tracking", "sport"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D07 Competitive Sports"
-taxonomy_l1 = "II. Hyper-Capacity"
-task_type = "II-B-2"
+capability = "II. Hyper-Capacity"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV12F4m1u7Bg"

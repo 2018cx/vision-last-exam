@@ -13,8 +13,7 @@ keywords = ["radiology", "chest-xray", "pneumonia", "medical-imaging", "clinical
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D02 Clinical Medicine"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-34"
+capability = "I. Micro-Perception"
 modality = "multi_image"
 source_platform = "huggingface"
 source_id = "opencampus/chest-xray-pneumonia-3class-balanced"

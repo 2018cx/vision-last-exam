@@ -81,7 +81,7 @@ vision-last-exam/
 └── tasks/                       122 道标准 Harbor 1.4 任务（<domain>-<task>-<nnn>/）
     ├── README.md / README_zh.md 完整技术规格、来源与许可明细表
     └── <domain>-<task>-<nnn>/
-        ├── task.toml            Harbor 1.4 配置（领域、分类、来源 ID 与 license）
+        ├── task.toml            Harbor 1.4 配置（领域、视觉能力、来源 ID 与 license）
         ├── instruction.md       零提示极简题面与 /workspace/answer.json 协议
         ├── environment/         Dockerfile（python:3.11-slim）+ 脱敏资产 -> /workspace/
         ├── solution/solve.sh    Oracle 参考解（全量 122/122 reward = 1）

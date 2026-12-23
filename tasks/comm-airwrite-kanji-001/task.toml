@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/comm-airwrite-kanji-001"
 version = "0.1.0"
 description = "Recover five handwritten Han characters from finger motion in the air"
-keywords = ["vle", "superhuman-vision", "inverse-kinematics", "air-writing", "III-B-1", "comm"]
+keywords = ["vle", "superhuman-vision", "inverse-kinematics", "air-writing", "comm"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D11 Human Communication"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-A-12"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "youtube"
 source_id = "uyAo6Xy2gTA"

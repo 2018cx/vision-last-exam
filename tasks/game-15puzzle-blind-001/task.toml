@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/game-15puzzle-blind-001"
 version = "0.1.0"
 description = "Ultra-high-speed 15-Puzzle blind discrete sliding tile state tracking"
-keywords = ["vle", "superhuman-vision", "identity-tracking", "15-puzzle", "blind-tracking", "II-A-3", "game"]
+keywords = ["vle", "superhuman-vision", "identity-tracking", "15-puzzle", "blind-tracking", "game"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D08 Games & Magic"
-taxonomy_l1 = "II. Hyper-Capacity"
-task_type = "II-A-3"
+capability = "II. Hyper-Capacity"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV16u4y1b7Fp"

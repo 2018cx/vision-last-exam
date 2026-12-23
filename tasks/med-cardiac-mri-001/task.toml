@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/med-cardiac-mri-001"
 version = "0.1.0"
 description = "Blind clinical 5-class cardiac pathology diagnosis across 10 anonymized hospital 4D short-axis Cardiac Cine MRI videos (MICCAI ACDC)"
-keywords = ["vle", "superhuman-vision", "clinical-medicine", "cardiac-mri", "cine-mri", "D02", "II-B-4", "med"]
+keywords = ["vle", "superhuman-vision", "clinical-medicine", "cardiac-mri", "cine-mri", "D02", "med"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D02 Clinical Medicine"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-A-14"
+capability = "I. Micro-Perception"
 modality = "silent_video"
 source_platform = "huggingface"
 source_id = "viennh2012/cardiac_cine_acdc:test"

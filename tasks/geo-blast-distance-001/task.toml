@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/geo-blast-distance-001"
 version = "0.1.0"
 description = "Acoustic-visual propagation ranging (in meters) across 6 real-time distant quarry blast, demolition, and volcanic eruption field recordings"
-keywords = ["vle", "superhuman-vision", "earth-sciences", "acoustic-ranging", "shockwave", "video-audio", "D05", "III-B-20", "geo"]
+keywords = ["vle", "superhuman-vision", "earth-sciences", "acoustic-ranging", "shockwave", "video-audio", "D05", "geo"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-20"
+capability = "III. Super-Decoding"
 modality = "audio_visual"
 source_platform = "youtube"
 source_id = "BUREX8aFbMs,KC7zdZ00eZ4,XEHSwQVfB0k,PJ5kXpO5FMM,8dt5zvSQT-Q,ykpIG37qVTw"

@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/music-guitar-rollingshutter-001"
 version = "0.1.0"
 description = "Silent guitar pitch sequence transcription from rolling-shutter string standing waves"
-keywords = ["vle", "superhuman-vision", "subtle-temporal-modulation", "rolling-shutter", "guitar-transcription", "I-A-1", "music"]
+keywords = ["vle", "superhuman-vision", "subtle-temporal-modulation", "rolling-shutter", "guitar-transcription", "music"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D09 Music & Acoustics"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-A-1"
+capability = "I. Micro-Perception"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV16f4y1q7E3"

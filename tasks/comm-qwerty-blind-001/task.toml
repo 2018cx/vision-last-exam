@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/comm-qwerty-blind-001"
 version = "0.1.0"
 description = "High-speed silent blind QWERTY mechanical keyboard typing decoding"
-keywords = ["vle", "superhuman-vision", "keyboard-decoding", "qwerty", "typing", "III-A-3", "comm"]
+keywords = ["vle", "superhuman-vision", "keyboard-decoding", "qwerty", "typing", "comm"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D11 Human Communication"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-A-3"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV1Lv4y1q7mb"

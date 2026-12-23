@@ -13,8 +13,7 @@ keywords = ["audio-visual", "tap-dance", "rhythm", "cross-modal-sync", "performi
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D10 Arts & Media"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-A-13"
+capability = "III. Super-Decoding"
 modality = "audio_visual"
 source_platform = "huggingface"
 source_id = "harpreetsahota/VGGSound-1000"

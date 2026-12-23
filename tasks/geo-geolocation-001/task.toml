@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/geo-geolocation-001"
 version = "0.1.0"
 description = "Geolocate the camera in a rainy parking area from a silent handheld video"
-keywords = ["vle", "superhuman-vision", "video-geolocation", "spatial-reasoning", "III-B-10", "geo"]
+keywords = ["vle", "superhuman-vision", "video-geolocation", "spatial-reasoning", "geo"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-14"
+capability = "I. Micro-Perception"
 modality = "silent_video"
 source_platform = "youtube"
 source_id = "XfjwWY0CMXg"

@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/music-ripple-song-002"
 version = "0.1.0"
 description = "Identify a song and its excerpt from silent water ripples"
-keywords = ["vle", "superhuman-vision", "subtle-temporal-modulation", "water-ripples", "song-identification", "I-A-10", "music"]
+keywords = ["vle", "superhuman-vision", "subtle-temporal-modulation", "water-ripples", "song-identification", "music"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D09 Music & Acoustics"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-27"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "original_capture"
 source_id = "ripple-song-002"

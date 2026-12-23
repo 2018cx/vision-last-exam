@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/music-polyphonic-av-001"
 version = "0.1.0"
 description = "Multi-instrument polyphonic audio-visual disentanglement and target-player chromatic pitch/rest binding across 10 string-quartet excerpts (48 kHz native mono mix, strict zero-face 2x2 grid)"
-keywords = ["vle", "superhuman-vision", "audio-visual", "cross-modal-synergy", "polyphonic-music", "string-quartet", "pitch-binding", "D09", "III-A-11", "music"]
+keywords = ["vle", "superhuman-vision", "audio-visual", "cross-modal-synergy", "polyphonic-music", "string-quartet", "pitch-binding", "D09", "music"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D09 Music & Acoustics"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-A-11"
+capability = "III. Super-Decoding"
 modality = "audio_visual"
 source_platform = "zenodo"
 source_id = "10.5281/zenodo.5034983"

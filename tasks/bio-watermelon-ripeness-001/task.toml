@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/bio-watermelon-ripeness-001"
 version = "0.1.0"
 description = "Audio-visual ripeness classification of 6 field watermelons from synchronized hand-tap kinematics and acoustic cavity resonance"
-keywords = ["vle", "superhuman-vision", "agri-food", "watermelon", "ripeness", "video-audio", "D03", "III-B-22", "bio"]
+keywords = ["vle", "superhuman-vision", "agri-food", "watermelon", "ripeness", "video-audio", "D03", "bio"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D03 Life Sciences & Agri-Food"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-22"
+capability = "III. Super-Decoding"
 modality = "audio_visual"
 source_platform = "youtube"
 source_id = "jUBu7hhRBtA"

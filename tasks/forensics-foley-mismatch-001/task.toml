@@ -13,8 +13,7 @@ keywords = ["foley", "audio-visual-forensics", "material-acoustics", "cross-moda
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D12 Forensics & Authentication"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-A-12"
+capability = "I. Micro-Perception"
 modality = "audio_visual"
 source_platform = "youtube"
 source_id = "wcZLsdL6LEo"

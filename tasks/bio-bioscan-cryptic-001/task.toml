@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/bio-bioscan-cryptic-001"
 version = "0.1.0"
 description = "Few-shot DNA-barcoded cryptic insect species microscopic ultra-fine-grained discrimination"
-keywords = ["vle", "superhuman-vision", "ultra-fine-grained", "cryptic-species", "microscopy", "I-B-2", "bio"]
+keywords = ["vle", "superhuman-vision", "ultra-fine-grained", "cryptic-species", "microscopy", "bio"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D03 Life Sciences & Agri-Food"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-2"
+capability = "I. Micro-Perception"
 modality = "multi_image"
 source_platform = "huggingface"
 source_id = "bioscan-ml/BIOSCAN-5M"

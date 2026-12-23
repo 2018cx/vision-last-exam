@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/med-dermoscopy-lesion-001"
 version = "0.1.0"
 description = "Blind clinical 6-class dermoscopy skin lesion pathology diagnosis across 12 standardized cases"
-keywords = ["vle", "superhuman-vision", "clinical-medicine", "dermoscopy", "skin-lesion", "I-B-11", "med"]
+keywords = ["vle", "superhuman-vision", "clinical-medicine", "dermoscopy", "skin-lesion", "med"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D02 Clinical Medicine"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-11"
+capability = "I. Micro-Perception"
 modality = "multi_image"
 source_platform = "huggingface"
 source_id = "ahmed-ai/skin-lesions-classification-dataset:test"

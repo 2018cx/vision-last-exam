@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/ind-composite-tap-001"
 version = "0.1.0"
 description = "Spatial-acoustic NDT coin-tap inspection of an aircraft composite wing to classify 8 unmarked surface coordinates as solid bonded vs hollow/delaminated"
-keywords = ["vle", "ndt", "composite", "coin-tap", "audio-visual", "D04", "III-B-23", "ind"]
+keywords = ["vle", "ndt", "composite", "coin-tap", "audio-visual", "D04", "ind"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D04 Industrial Engineering"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-23"
+capability = "III. Super-Decoding"
 modality = "audio_visual"
 source_platform = "youtube"
 source_id = "9w6vVhRcM4U"

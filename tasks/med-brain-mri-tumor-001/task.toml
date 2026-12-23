@@ -13,8 +13,7 @@ keywords = ["medical-imaging", "brain-mri", "radiology", "neuro-oncology", "clin
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D02 Clinical Medicine"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-24"
+capability = "I. Micro-Perception"
 modality = "multi_image"
 source_platform = "huggingface"
 source_id = "sartajbhuvaji/Brain-Tumor-Classification"

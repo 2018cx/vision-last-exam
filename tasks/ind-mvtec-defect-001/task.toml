@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/ind-mvtec-defect-001"
 version = "0.1.0"
 description = "High-resolution 1024x1024 industrial macro inspection and sub-millimeter defect localization on multi-core cables and TO-92 transistors (MVTec AD)"
-keywords = ["vle", "superhuman-vision", "industrial-manufacturing", "mvtec-ad", "defect-localization", "D04", "I-B-7", "ind"]
+keywords = ["vle", "superhuman-vision", "industrial-manufacturing", "mvtec-ad", "defect-localization", "D04", "ind"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D04 Industrial Engineering"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-7"
+capability = "I. Micro-Perception"
 modality = "multi_image"
 source_platform = "huggingface"
 source_id = "foersben/mvtec-ad:cable+transistor/test"

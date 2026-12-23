@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/comm-lipread-ted-en-001"
 version = "0.1.0"
 description = "Silent natural-speed English lip reading from public TED talk"
-keywords = ["vle", "superhuman-vision", "lip-reading", "english", "III-A-1", "comm"]
+keywords = ["vle", "superhuman-vision", "lip-reading", "english", "comm"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D11 Human Communication"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-A-1"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV1Hp4y1S7vf"

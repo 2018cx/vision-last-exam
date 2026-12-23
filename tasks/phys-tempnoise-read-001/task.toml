@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/phys-tempnoise-read-001"
 version = "0.1.0"
 description = "Reading a 6-character alphanumeric code hidden in kinetic-coherence dynamic white noise"
-keywords = ["vle", "superhuman-vision", "sub-perceptual-temporal", "kinetic-noise", "temporal-coherence", "I-A-7", "phys"]
+keywords = ["vle", "superhuman-vision", "sub-perceptual-temporal", "kinetic-noise", "temporal-coherence", "phys"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-A-7"
+capability = "I. Micro-Perception"
 modality = "silent_video"
 source_platform = "synthetic_optics"
 source_id = "temporal_coherence_synthetic_001"

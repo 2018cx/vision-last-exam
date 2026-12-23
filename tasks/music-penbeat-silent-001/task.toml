@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/music-penbeat-silent-001"
 version = "0.1.0"
 description = "Transcribe two-pen percussion from silent video"
-keywords = ["vle", "superhuman-vision", "pen-tapping", "rhythm-transcription", "III-A-9", "music"]
+keywords = ["vle", "superhuman-vision", "pen-tapping", "rhythm-transcription", "music"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D09 Music & Acoustics"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-A-9"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "youtube"
 source_id = "_Xn9Bl5WoIo"

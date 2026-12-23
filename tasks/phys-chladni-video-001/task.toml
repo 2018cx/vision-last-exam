@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/phys-chladni-video-001"
 version = "0.1.0"
 description = "Ordering 8 Full-HD live vibrating copper-plate Chladni standing-wave video clips by strictly ascending resonant excitation frequency (534 Hz to 4828 Hz)"
-keywords = ["vle", "superhuman-vision", "physical-sciences", "chladni-plate", "standing-wave-video", "D01", "III-B-10", "phys"]
+keywords = ["vle", "superhuman-vision", "physical-sciences", "chladni-plate", "standing-wave-video", "D01", "phys"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-10"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV1wU4y1a7Hi"

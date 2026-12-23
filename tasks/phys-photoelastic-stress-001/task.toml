@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/phys-photoelastic-stress-001"
 version = "0.1.0"
 description = "Ordering 8 shuffled crossed-polarizer photoelastic macro samples of a V-notched beam by strictly ascending applied bending load"
-keywords = ["vle", "photoelasticity", "birefringence", "stress-concentration", "physical-sciences", "D01", "I-B-10", "phys"]
+keywords = ["vle", "photoelasticity", "birefringence", "stress-concentration", "physical-sciences", "D01", "phys"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-30"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "youtube"
 source_id = "vDZ5yISiADM"

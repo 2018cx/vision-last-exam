@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/art-origami-crease-001"
 version = "0.1.0"
 description = "Complexity-matched & symmetry-matched single-sheet origami crease pattern to 3D folded sculpture bijective inverse decoding"
-keywords = ["vle", "superhuman-vision", "origami", "crease-pattern", "topological-inverse-decoding", "III-B-2", "art"]
+keywords = ["vle", "superhuman-vision", "origami", "crease-pattern", "topological-inverse-decoding", "art"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D10 Arts & Media"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-2"
+capability = "III. Super-Decoding"
 modality = "multi_image"
 source_platform = "bilibili"
 source_id = "BV1FG411Z74K"

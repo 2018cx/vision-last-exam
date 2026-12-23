@@ -13,8 +13,7 @@ keywords = ["remote-sensing", "satellite", "disaster-assessment", "earth-science
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
-taxonomy_l1 = "I. Micro-Perception"
-task_type = "I-B-20"
+capability = "I. Micro-Perception"
 modality = "multi_image"
 source_platform = "huggingface"
 source_id = "ziruihan/xbd_test"

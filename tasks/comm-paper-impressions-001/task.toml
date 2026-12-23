@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/comm-paper-impressions-001"
 version = "0.1.0"
 description = "Recover the line layout and selected handwriting from impressions on underlying sheets of ruled paper"
-keywords = ["vle", "superhuman-vision", "handwriting-recovery", "paper-impressions", "III-B-1", "comm"]
+keywords = ["vle", "superhuman-vision", "handwriting-recovery", "paper-impressions", "comm"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D11 Human Communication"
-taxonomy_l1 = "III. Super-Decoding"
-task_type = "III-B-1"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "original_capture"
 source_id = "paper-impressions-001"

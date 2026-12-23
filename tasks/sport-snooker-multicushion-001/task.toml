@@ -8,13 +8,12 @@ artifacts = [
 name = "vle/sport-snooker-multicushion-001"
 version = "0.1.0"
 description = "Early-truncated real-match snooker shot outcome prediction (6 pockets + miss)"
-keywords = ["vle", "superhuman-vision", "snooker", "trajectory-prediction", "physics-tracking", "II-B-2", "sport"]
+keywords = ["vle", "superhuman-vision", "snooker", "trajectory-prediction", "physics-tracking", "sport"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D07 Competitive Sports"
-taxonomy_l1 = "II. Hyper-Capacity"
-task_type = "II-B-2"
+capability = "II. Hyper-Capacity"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV1rzmSz1E7d"
