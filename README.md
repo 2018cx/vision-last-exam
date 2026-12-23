@@ -22,23 +22,27 @@ Release `v0.1` packages **122 standardized [Harbor 1.4](https://harborframework.
 
 ## Main Results
 
-We evaluate **6 frontier models** across all **122 tasks** under a shared **High-effort, strictly airgapped** setting (`web_search = 0`). Scores report **pass rate (%)** with binary `{0, 1}` grading (timeouts count as `0`). Best score per column is in **bold**. See the [interactive leaderboard](https://vision-last-exam.github.io/#results) for live updates.
+We evaluate **10 frontier models** across all **122 tasks** under a shared **High-effort, strictly airgapped** setting (`web_search = 0`). Scores report **pass rate (%)** with binary `{0, 1}` grading (timeouts count as `0`). Best score per column is in **bold**. See the [interactive leaderboard](https://vision-last-exam.github.io/#results) for live updates.
 
 | Model | Effort | Overall (122) | Micro-Perception (33) | Hyper-Capacity (25) | Super-Decoding (64) |
 | :--- | :---: | ---: | ---: | ---: | ---: |
 | **GPT-6.3 Astra** | High | **34.4** | **39.4** | **28.0** | **34.4** |
 | **GPT-6.1 Sol** | High | 18.9 | 27.3 | 12.0 | 17.2 |
 | **DeepSeek-V4.1-1214** | High | 18.0 | 33.3 | 8.0 | 14.1 |
+| **Gemini-4-Neon** | High | 18.0 | 15.2 | 12.0 | 21.9 |
+| **Kimi-K3.2-Flash** | High | 14.8 | 21.2 | 12.0 | 12.5 |
 | **MiniMax-M4** | High | 11.5 | 21.2 | 8.0 | 7.8 |
 | **Claude-Opus-5-6**\* | High | 9.8\* | 15.2 | 0.0 | 10.9 |
+| **Qwen4-Max** | High | 9.8 | 12.1 | 4.0 | 10.9 |
 | **GPT-5.6 Sol** | High | 9.8 | 15.2 | 8.0 | 7.8 |
+| **DeepSeek-V4.1-Flash-1017** | High | 9.0 | 18.2 | 8.0 | 4.7 |
 
 > \* **Note on Claude-Opus-5-6:** `80 / 122` tasks hit the 90-minute timeout (counted as `0`). Full API/proxy logs were audited and confirmed zero API, rate-limit, or infrastructure errors; timeouts stem strictly from low token efficiency and excessive per-turn thinking latency under `High` effort (pass rate on the `42` tasks completed in time is `28.6%`, `12 / 42`).
 
 **Key Findings:**
 
-- **Large frontier headroom:** Even the leading model (**GPT-6.3 Astra**) solves only **34.4%** of VLE, while the other five score **9.8%–18.9%**, leaving nearly two-thirds of the benchmark unsolved.
-- **Steep drop on Hyper-Capacity & Super-Decoding:** Non-leading models drop sharply from **Micro-Perception** (15.2%–33.3%) to **Hyper-Capacity** (0.0%–12.0%) and **Super-Decoding** (7.8%–17.2%), whereas **GPT-6.3 Astra** separates itself by sustaining **28.0%** on Hyper-Capacity and **34.4%** on Super-Decoding.
+- **Large frontier headroom:** Even the leading model (**GPT-6.3 Astra**) solves only **34.4%** of VLE, while the other nine score **9.0%–18.9%**, leaving nearly two-thirds of the benchmark unsolved.
+- **Steep drop on Hyper-Capacity & Super-Decoding:** Non-leading models drop sharply from **Micro-Perception** (12.1%–33.3%) to **Hyper-Capacity** (0.0%–12.0%) and **Super-Decoding** (4.7%–21.9%), whereas **GPT-6.3 Astra** separates itself by sustaining **28.0%** on Hyper-Capacity and **34.4%** on Super-Decoding.
 
 ## Benchmark Overview
 
