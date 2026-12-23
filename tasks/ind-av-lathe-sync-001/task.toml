@@ -14,7 +14,6 @@ keywords = ["audio-visual", "machining", "lathe", "cross-modal-sync", "industria
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D04 Industrial Engineering"
 taxonomy_l1 = "III. Super-Decoding"
-taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
 task_type = "III-B-32"
 modality = "audio_visual"
 source_platform = "huggingface"

@@ -14,7 +14,6 @@ keywords = ["vle", "vision", "camera-revisit", "III-B-13", "art"]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D10 Arts & Media"
 taxonomy_l1 = "III. Super-Decoding"
-taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
 task_type = "III-B-13"
 modality = "silent_video"
 source_platform = "tum_rgbd"

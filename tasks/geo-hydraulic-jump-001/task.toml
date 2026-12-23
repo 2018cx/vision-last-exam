@@ -14,7 +14,6 @@ keywords = ["hydraulic-jump", "froude-number", "open-channel-hydraulics", "fluid
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
 taxonomy_l1 = "III. Super-Decoding"
-taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
 task_type = "III-B-25"
 modality = "silent_video"
 source_platform = "youtube"

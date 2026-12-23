@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "jigsaw", "geometric-reconstruction", "I
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D08 Games & Magic"
 taxonomy_l1 = "III. Super-Decoding"
-taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
 task_type = "III-B-11"
 modality = "silent_video"
 source_platform = "youtube"

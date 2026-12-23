@@ -14,7 +14,6 @@ keywords = ["medical-imaging", "brain-mri", "radiology", "neuro-oncology", "clin
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D02 Clinical Medicine"
 taxonomy_l1 = "I. Micro-Perception"
-taxonomy_l2 = "I-B. Subtle Spatial & Optical Cues"
 task_type = "I-B-24"
 modality = "multi_image"
 source_platform = "huggingface"

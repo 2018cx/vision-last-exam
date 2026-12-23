@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "sub-perceptual-temporal", "kinetic-nois
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
 taxonomy_l1 = "I. Micro-Perception"
-taxonomy_l2 = "I-A. Subtle Temporal Modulation"
 task_type = "I-A-7"
 modality = "silent_video"
 source_platform = "synthetic_optics"

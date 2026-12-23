@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "respiratory-rate", "subtle-temporal-mod
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D02 Clinical Medicine"
 taxonomy_l1 = "I. Micro-Perception"
-taxonomy_l2 = "I-A. Subtle Temporal Modulation"
 task_type = "I-A-6"
 modality = "silent_video"
 source_platform = "youtube"

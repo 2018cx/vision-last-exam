@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "clinical-medicine", "cardiac-mri", "cin
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D02 Clinical Medicine"
 taxonomy_l1 = "I. Micro-Perception"
-taxonomy_l2 = "I-A. Subtle Temporal Modulation"
 task_type = "I-A-14"
 modality = "silent_video"
 source_platform = "huggingface"

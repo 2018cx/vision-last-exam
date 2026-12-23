@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "sign-language", "csl", "mandarin", "III
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D11 Human Communication"
 taxonomy_l1 = "III. Super-Decoding"
-taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
 task_type = "III-A-2"
 modality = "silent_video"
 source_platform = "bilibili"

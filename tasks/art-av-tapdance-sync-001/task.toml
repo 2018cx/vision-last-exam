@@ -14,7 +14,6 @@ keywords = ["audio-visual", "tap-dance", "rhythm", "cross-modal-sync", "performi
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D10 Arts & Media"
 taxonomy_l1 = "III. Super-Decoding"
-taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
 task_type = "III-A-13"
 modality = "audio_visual"
 source_platform = "huggingface"

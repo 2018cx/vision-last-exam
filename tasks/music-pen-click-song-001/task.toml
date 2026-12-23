@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "silent-percussion", "song-identificatio
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D09 Music & Acoustics"
 taxonomy_l1 = "III. Super-Decoding"
-taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
 task_type = "III-A-8"
 modality = "silent_video"
 source_platform = "youtube"

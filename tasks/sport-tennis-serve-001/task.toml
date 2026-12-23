@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "competitive-sports", "tennis", "video-a
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D07 Competitive Sports"
 taxonomy_l1 = "II. Hyper-Capacity"
-taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
 task_type = "II-B-5"
 modality = "audio_visual"
 source_platform = "bilibili"

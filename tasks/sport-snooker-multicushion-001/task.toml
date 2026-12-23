@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "snooker", "trajectory-prediction", "phy
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D07 Competitive Sports"
 taxonomy_l1 = "II. Hyper-Capacity"
-taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
 task_type = "II-B-2"
 modality = "silent_video"
 source_platform = "bilibili"

@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "clinical-medicine", "ultrasound", "lesi
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D02 Clinical Medicine"
 taxonomy_l1 = "II. Hyper-Capacity"
-taxonomy_l2 = "II-A. High-Density Discrete Identity Tracking"
 task_type = "II-A-5"
 modality = "silent_video"
 source_platform = "huggingface"

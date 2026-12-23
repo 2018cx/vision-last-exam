@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "dice", "hidden-state", "audio-visual", 
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D08 Games & Magic"
 taxonomy_l1 = "II. Hyper-Capacity"
-taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
 task_type = "II-B-11"
 modality = "audio_visual"
 source_platform = "original_capture"

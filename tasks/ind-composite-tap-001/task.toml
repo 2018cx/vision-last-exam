@@ -14,7 +14,6 @@ keywords = ["vle", "ndt", "composite", "coin-tap", "audio-visual", "D04", "III-B
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D04 Industrial Engineering"
 taxonomy_l1 = "III. Super-Decoding"
-taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
 task_type = "III-B-23"
 modality = "audio_visual"
 source_platform = "youtube"

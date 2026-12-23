@@ -14,7 +14,6 @@ keywords = ["vle", "vision", "shoal-align", "II-B-7", "bio"]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D03 Life Sciences & Agri-Food"
 taxonomy_l1 = "II. Hyper-Capacity"
-taxonomy_l2 = "II-A. High-Density Discrete Identity Tracking"
 task_type = "II-A-8"
 modality = "silent_video"
 source_platform = "huggingface"

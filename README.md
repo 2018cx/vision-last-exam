@@ -42,22 +42,16 @@ We evaluate **6 frontier models** across all **122 tasks** under a shared **High
 
 ## Benchmark Overview
 
-VLE organizes its **122 tasks** along **3 visual capabilities (6 subcategories)** and **12 real-world domains**:
+VLE organizes its **122 tasks** along **3 visual capabilities** and **12 real-world domains**:
 
-### Visual Capabilities (3 L1 × 6 L2)
+### Visual Capabilities
 
-| Capability (L1) | Subcategory (L2) | Tasks | Silent Video | Audio-Visual | Multi-Image |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **I. Micro-Perception** | I-A · Subtle Temporal Modulation | **15** | 9 | 6 | 0 |
-|  | I-B · Subtle Spatial & Optical Cues | **18** | 6 | 0 | 12 |
-| *Subtotal (I)* | | **33** | 15 | 6 | 12 |
-| **II. Hyper-Capacity** | II-A · High-Density Discrete Identity Tracking | **11** | 10 | 1 | 0 |
-|  | II-B · High-Speed Continuous Physical State Tracking | **14** | 8 | 6 | 0 |
-| *Subtotal (II)* | | **25** | 18 | 7 | 0 |
-| **III. Super-Decoding** | III-A · Cross-Modal Action Inverse Decoding | **26** | 23 | 3 | 0 |
-|  | III-B · Geometric & Physical Inverse Decoding | **38** | 21 | 14 | 3 |
-| *Subtotal (III)* | | **64** | 44 | 17 | 3 |
-| **Total** | **6 Subcategories** | **122** | **77** | **30** | **15** |
+| Capability | Tasks | Silent Video | Audio-Visual | Multi-Image |
+| :--- | :---: | :---: | :---: | :---: |
+| **I. Micro-Perception** | **33** | 15 | 6 | 12 |
+| **II. Hyper-Capacity** | **25** | 18 | 7 | 0 |
+| **III. Super-Decoding** | **64** | 44 | 17 | 3 |
+| **Total** | **122** | **77** | **30** | **15** |
 
 ### Domain Coverage (12 Domains · `{domain}-{task}-{nnn}`)
 
@@ -109,51 +103,43 @@ harbor run -p tasks/ -a oracle -n 4
 
 ## Task List (122 Tasks)
 
-Browse by capability subcategory below, or see [tasks/README.md](tasks/README.md) for complete media specs, privacy policies, and provenance.
+Browse by visual capability below, or see [tasks/README.md](tasks/README.md) for complete media specs, privacy policies, and provenance.
 
 <details>
-<summary><strong>I-A · Subtle Temporal Modulation</strong> (15 tasks)</summary>
+<summary><strong>I. Micro-Perception</strong> (33 tasks)</summary>
 
 | Task ID | Domain | Modality | Task Description |
 | :--- | :--- | :---: | :--- |
 | [`art-av-desync-001`](tasks/art-av-desync-001/instruction.md) | Arts & media | Audio-Visual | Sub-second audiovisual desynchronization calibration (exact signed millisecond audio offset) across 6 studio-lit mechanical keystroke clips in a single unified video |
+| [`bio-bioscan-cryptic-001`](tasks/bio-bioscan-cryptic-001/instruction.md) | Biology | Multi-Image | Few-shot DNA-barcoded cryptic insect species microscopic ultra-fine-grained discrimination |
 | [`bio-canine-attack-anticipation-001`](tasks/bio-canine-attack-anticipation-001/instruction.md) | Biology | Silent Video | Predict whether 8 distinct dogs undergoing standardized Assess-a-Hand food-bowl guarding evaluations will snap/bite or remain calm within 0.4-2.0s after early pre-strike truncation (4 attack_snap + 4 no_attack). |
 | [`bio-rhesus-microexpr-001`](tasks/bio-rhesus-microexpr-001/instruction.md) | Biology | Silent Video | Classify 12 silent 2.70s Cayo Santiago rhesus macaque telephoto clips into 4 ethological micro-expression classes (aggressive threat, affiliative lipsmack, submissive fear grimace, neutral/non-social oral hard negatives). |
 | [`forensics-av-forgery-001`](tasks/forensics-av-forgery-001/instruction.md) | Forensics | Audio-Visual | Audio-visual phoneme-viseme forensic authentication across 8 studio clips (4 authentic vs 4 same-speaker studio dubbing forgeries) |
+| [`forensics-ballistics-match-001`](tasks/forensics-ballistics-match-001/instruction.md) | Forensics | Multi-Image | Forensic firearm attribution of 12 randomly rotated, headstamp-masked cartridge case breech-face reflectance microscopy images under ring and oblique side illumination against 4 same-model reference firearms |
 | [`forensics-foley-mismatch-001`](tasks/forensics-foley-mismatch-001/instruction.md) | Forensics | Audio-Visual | Distinguish authentic synchronous object sounds from onset-aligned mismatched-material Foley swaps across 10 studio macro clips. |
+| [`forensics-forensic-splicing-001`](tasks/forensics-forensic-splicing-001/instruction.md) | Forensics | Multi-Image | Superhuman forensic localization of subtle (1.5%-7.2% area) digitally spliced structures and roads across 9 overhead 1024x1024 satellite photographs |
+| [`geo-disaster-damage-001`](tasks/geo-disaster-damage-001/instruction.md) | Earth & architecture | Multi-Image | Assess pre/post-disaster Maxar satellite imagery pairs for 12 target buildings across 4 FEMA ordinal damage severity levels (no-damage, minor-damage, major-damage, destroyed). |
+| [`geo-geoloc-dslr-001`](tasks/geo-geoloc-dslr-001/instruction.md) | Earth & architecture | Multi-Image | Zero-text, zero-landmark global geological and terrain geolocation from 5 EXIF-stripped 2048px original DSLR photographs across 5 continents |
+| [`geo-geolocation-001`](tasks/geo-geolocation-001/instruction.md) | Earth & architecture | Silent Video | Geolocate the camera in a rainy parking area from a silent handheld video |
+| [`geo-petrography-xpl-001`](tasks/geo-petrography-xpl-001/instruction.md) | Earth & architecture | Multi-Image | Cross-polarized (XPL) microscope eyepiece localization and stage-rotation recovery against plane-polarized (PPL) rock thin-section overviews |
 | [`ind-machine-fault-av-001`](tasks/ind-machine-fault-av-001/instruction.md) | Industry | Audio-Visual | Audio-visual mechanical fault diagnosis from open-engine-bay 48 kHz real-camera footage with matched post-repair normal controls |
 | [`ind-mig-welding-001`](tasks/ind-mig-welding-001/instruction.md) | Industry | Audio-Visual | Audio-visual GMAW (MIG) welding arc diagnostics classifying 8 meter-cropped live welds across three instrumented arc-voltage regimes |
+| [`ind-mvtec-defect-001`](tasks/ind-mvtec-defect-001/instruction.md) | Industry | Multi-Image | High-resolution 1024x1024 industrial macro inspection and sub-millimeter defect localization on multi-core cables and TO-92 transistors (MVTec AD) |
+| [`ind-pcb-defect-001`](tasks/ind-pcb-defect-001/instruction.md) | Industry | Multi-Image | Ultra-high-resolution industrial PCB micro-defect classification and pixel localization across 6 factory circuit boards (~6-7 MP macro photography) |
+| [`ind-solder-reflow-001`](tasks/ind-solder-reflow-001/instruction.md) | Industry | Silent Video | High-magnification Keyence VHX-7000 optical microscopy diagnosis of 10 SMT/through-hole micro-soldering & reflow defect clips across gull-wing, QFN, and through-hole packages |
+| [`med-brain-mri-tumor-001`](tasks/med-brain-mri-tumor-001/instruction.md) | Medicine | Multi-Image | Classify 12 multi-plane clinical brain MRI slices across glioma, meningioma, pituitary tumor, and normal controls. |
 | [`med-cardiac-mri-001`](tasks/med-cardiac-mri-001/instruction.md) | Medicine | Silent Video | Blind clinical 5-class cardiac pathology diagnosis across 10 anonymized hospital 4D short-axis Cardiac Cine MRI videos (MICCAI ACDC) |
+| [`med-chest-xray-001`](tasks/med-chest-xray-001/instruction.md) | Medicine | Multi-Image | Classify 12 high-resolution clinical chest radiographs into bacterial pneumonia, viral pneumonia, or normal. |
+| [`med-ctpa-localize-001`](tasks/med-ctpa-localize-001/instruction.md) | Medicine | Silent Video | Localize intravascular filling defects across scrolling CT angiography views |
+| [`med-dermoscopy-lesion-001`](tasks/med-dermoscopy-lesion-001/instruction.md) | Medicine | Multi-Image | Blind clinical 6-class dermoscopy skin lesion pathology diagnosis across 12 standardized cases |
 | [`med-ecg-auscultation-001`](tasks/med-ecg-auscultation-001/instruction.md) | Medicine | Audio-Visual | Joint cardiac rhythm classification and anatomical contraction-to-auscultation heart-sound physiological phase synchronization verification (surface ECG waveform occluded) across 8 clinical simulation clips |
+| [`med-fundus-dr-001`](tasks/med-fundus-dr-001/instruction.md) | Medicine | Multi-Image | Blind clinical 5-grade Diabetic Retinopathy staging across 10 balanced retinal fundus photographs |
 | [`med-respiration-rate-001`](tasks/med-respiration-rate-001/instruction.md) | Medicine | Silent Video | Count visible breaths during one minute of quiet sitting |
 | [`med-rppg-recovery-001`](tasks/med-rppg-recovery-001/instruction.md) | Medicine | Silent Video | Estimate six chest-strap heart rate averages from moving facial video during active recovery |
 | [`med-rppg-seated-001`](tasks/med-rppg-seated-001/instruction.md) | Medicine | Silent Video | Estimate three chest-strap heart rate averages from a seated speaker in motion |
 | [`music-guitar-rollingshutter-001`](tasks/music-guitar-rollingshutter-001/instruction.md) | Music & acoustics | Silent Video | Silent guitar pitch sequence transcription from rolling-shutter string standing waves |
 | [`phys-tempnoise-read-001`](tasks/phys-tempnoise-read-001/instruction.md) | Physical sciences | Silent Video | Reading a 6-character alphanumeric code hidden in kinetic-coherence dynamic white noise |
 | [`sport-tt-spin-001`](tasks/sport-tt-spin-001/instruction.md) | Sports | Silent Video | Deceptive table tennis serve spin prediction (topspin vs backspin) across eight normal-speed serves |
-
-</details>
-
-<details>
-<summary><strong>I-B · Subtle Spatial & Optical Cues</strong> (18 tasks)</summary>
-
-| Task ID | Domain | Modality | Task Description |
-| :--- | :--- | :---: | :--- |
-| [`bio-bioscan-cryptic-001`](tasks/bio-bioscan-cryptic-001/instruction.md) | Biology | Multi-Image | Few-shot DNA-barcoded cryptic insect species microscopic ultra-fine-grained discrimination |
-| [`forensics-ballistics-match-001`](tasks/forensics-ballistics-match-001/instruction.md) | Forensics | Multi-Image | Forensic firearm attribution of 12 randomly rotated, headstamp-masked cartridge case breech-face reflectance microscopy images under ring and oblique side illumination against 4 same-model reference firearms |
-| [`forensics-forensic-splicing-001`](tasks/forensics-forensic-splicing-001/instruction.md) | Forensics | Multi-Image | Superhuman forensic localization of subtle (1.5%-7.2% area) digitally spliced structures and roads across 9 overhead 1024x1024 satellite photographs |
-| [`geo-disaster-damage-001`](tasks/geo-disaster-damage-001/instruction.md) | Earth & architecture | Multi-Image | Assess pre/post-disaster Maxar satellite imagery pairs for 12 target buildings across 4 FEMA ordinal damage severity levels (no-damage, minor-damage, major-damage, destroyed). |
-| [`geo-geoloc-dslr-001`](tasks/geo-geoloc-dslr-001/instruction.md) | Earth & architecture | Multi-Image | Zero-text, zero-landmark global geological and terrain geolocation from 5 EXIF-stripped 2048px original DSLR photographs across 5 continents |
-| [`geo-geolocation-001`](tasks/geo-geolocation-001/instruction.md) | Earth & architecture | Silent Video | Geolocate the camera in a rainy parking area from a silent handheld video |
-| [`geo-petrography-xpl-001`](tasks/geo-petrography-xpl-001/instruction.md) | Earth & architecture | Multi-Image | Cross-polarized (XPL) microscope eyepiece localization and stage-rotation recovery against plane-polarized (PPL) rock thin-section overviews |
-| [`ind-mvtec-defect-001`](tasks/ind-mvtec-defect-001/instruction.md) | Industry | Multi-Image | High-resolution 1024x1024 industrial macro inspection and sub-millimeter defect localization on multi-core cables and TO-92 transistors (MVTec AD) |
-| [`ind-pcb-defect-001`](tasks/ind-pcb-defect-001/instruction.md) | Industry | Multi-Image | Ultra-high-resolution industrial PCB micro-defect classification and pixel localization across 6 factory circuit boards (~6-7 MP macro photography) |
-| [`ind-solder-reflow-001`](tasks/ind-solder-reflow-001/instruction.md) | Industry | Silent Video | High-magnification Keyence VHX-7000 optical microscopy diagnosis of 10 SMT/through-hole micro-soldering & reflow defect clips across gull-wing, QFN, and through-hole packages |
-| [`med-brain-mri-tumor-001`](tasks/med-brain-mri-tumor-001/instruction.md) | Medicine | Multi-Image | Classify 12 multi-plane clinical brain MRI slices across glioma, meningioma, pituitary tumor, and normal controls. |
-| [`med-chest-xray-001`](tasks/med-chest-xray-001/instruction.md) | Medicine | Multi-Image | Classify 12 high-resolution clinical chest radiographs into bacterial pneumonia, viral pneumonia, or normal. |
-| [`med-ctpa-localize-001`](tasks/med-ctpa-localize-001/instruction.md) | Medicine | Silent Video | Localize intravascular filling defects across scrolling CT angiography views |
-| [`med-dermoscopy-lesion-001`](tasks/med-dermoscopy-lesion-001/instruction.md) | Medicine | Multi-Image | Blind clinical 6-class dermoscopy skin lesion pathology diagnosis across 12 standardized cases |
-| [`med-fundus-dr-001`](tasks/med-fundus-dr-001/instruction.md) | Medicine | Multi-Image | Blind clinical 5-grade Diabetic Retinopathy staging across 10 balanced retinal fundus photographs |
 | [`trans-superzoom-text-001`](tasks/trans-superzoom-text-001/instruction.md) | Transport & aerospace | Silent Video | Extreme-distance low-pixel multi-frame super-resolution text recovery |
 | [`trans-superzoom-text-002`](tasks/trans-superzoom-text-002/instruction.md) | Transport & aerospace | Silent Video | Multi-frame registration recovery from a distant light airplane |
 | [`trans-superzoom-text-003`](tasks/trans-superzoom-text-003/instruction.md) | Transport & aerospace | Silent Video | Multi-frame registration recovery from a distant glider |
@@ -161,7 +147,7 @@ Browse by capability subcategory below, or see [tasks/README.md](tasks/README.md
 </details>
 
 <details>
-<summary><strong>II-A · High-Density Discrete Identity Tracking</strong> (11 tasks)</summary>
+<summary><strong>II. Hyper-Capacity</strong> (25 tasks)</summary>
 
 | Task ID | Domain | Modality | Task Description |
 | :--- | :--- | :---: | :--- |
@@ -173,23 +159,15 @@ Browse by capability subcategory below, or see [tasks/README.md](tasks/README.md
 | [`game-card-position-001`](tasks/game-card-position-001/instruction.md) | Games & puzzles | Silent Video | Track a card through the shuffle |
 | [`game-card-position-002`](tasks/game-card-position-002/instruction.md) | Games & puzzles | Silent Video | Track a card through the shuffle |
 | [`game-card-shuffle-001`](tasks/game-card-shuffle-001/instruction.md) | Games & puzzles | Silent Video | Full-deck playing card shuffle identity tracking |
-| [`game-mahjong-shuffle-001`](tasks/game-mahjong-shuffle-001/instruction.md) | Games & puzzles | Silent Video | Full-set 136-tile manual mahjong shuffle identity tracking |
-| [`game-rubik-blind-001`](tasks/game-rubik-blind-001/instruction.md) | Games & puzzles | Silent Video | 3D non-Abelian Rubik's cube blind state tracking with 100% cube-body occlusion (hands-only kinematic tracking) |
-| [`med-ultrasound-lesion-001`](tasks/med-ultrasound-lesion-001/instruction.md) | Medicine | Silent Video | Dynamic uterine fibroid lesion bounding-box tracking across 4 real hospital pelvic ultrasound video sweeps (768x576) |
-
-</details>
-
-<details>
-<summary><strong>II-B · High-Speed Continuous Physical State Tracking</strong> (14 tasks)</summary>
-
-| Task ID | Domain | Modality | Task Description |
-| :--- | :--- | :---: | :--- |
 | [`game-dice-cup-001`](tasks/game-dice-cup-001/instruction.md) | Games & puzzles | Audio-Visual | Predict the final upper face |
 | [`game-dice-cup-002`](tasks/game-dice-cup-002/instruction.md) | Games & puzzles | Audio-Visual | Predict the final upper face |
 | [`game-dice-cup-003`](tasks/game-dice-cup-003/instruction.md) | Games & puzzles | Audio-Visual | Predict the final upper faces |
 | [`game-dice-cup-004`](tasks/game-dice-cup-004/instruction.md) | Games & puzzles | Audio-Visual | Predict the final upper faces by die type |
+| [`game-mahjong-shuffle-001`](tasks/game-mahjong-shuffle-001/instruction.md) | Games & puzzles | Silent Video | Full-set 136-tile manual mahjong shuffle identity tracking |
 | [`game-marble-collision-001`](tasks/game-marble-collision-001/instruction.md) | Games & puzzles | Silent Video | Early-truncated 10-body marble arena collision surviving count prediction |
+| [`game-rubik-blind-001`](tasks/game-rubik-blind-001/instruction.md) | Games & puzzles | Silent Video | 3D non-Abelian Rubik's cube blind state tracking with 100% cube-body occlusion (hands-only kinematic tracking) |
 | [`ind-pulley-phase-001`](tasks/ind-pulley-phase-001/instruction.md) | Industry | Audio-Visual | Audio-visual rotary fault diagnostics to infer rotation direction, clicks-per-revolution harmonic order, lug trigger phase mod 72 deg, and instantaneous RPM across 5 strokes |
+| [`med-ultrasound-lesion-001`](tasks/med-ultrasound-lesion-001/instruction.md) | Medicine | Silent Video | Dynamic uterine fibroid lesion bounding-box tracking across 4 real hospital pelvic ultrasound video sweeps (768x576) |
 | [`sport-cueball-leave-001`](tasks/sport-cueball-leave-001/instruction.md) | Sports | Silent Video | High-speed continuous cue-ball spin positioning and final resting (x, y) prediction from mid-approach truncated pro snooker shots |
 | [`sport-snooker-multicushion-001`](tasks/sport-snooker-multicushion-001/instruction.md) | Sports | Silent Video | Early-truncated real-match snooker shot outcome prediction (6 pockets + miss) |
 | [`sport-tennis-serve-001`](tasks/sport-tennis-serve-001/instruction.md) | Sports | Audio-Visual | Early-truncated Full-HD (1920x980) real indoor tennis serve video + 48kHz native court audio predicting Hawk-Eye far-court bounce coordinates before ball landing |
@@ -202,11 +180,18 @@ Browse by capability subcategory below, or see [tasks/README.md](tasks/README.md
 </details>
 
 <details>
-<summary><strong>III-A · Cross-Modal Action Inverse Decoding</strong> (26 tasks)</summary>
+<summary><strong>III. Super-Decoding</strong> (64 tasks)</summary>
 
 | Task ID | Domain | Modality | Task Description |
 | :--- | :--- | :---: | :--- |
 | [`art-av-tapdance-sync-001`](tasks/art-av-tapdance-sync-001/instruction.md) | Arts & media | Audio-Visual | Match 5 silent real-camera videos from the same visual category to their 5 shuffled native 44.1 kHz audio recordings via temporal event synchronization. |
+| [`art-camera-revisit-001`](tasks/art-camera-revisit-001/instruction.md) | Arts & media | Silent Video | Check which inspection positions a handheld camera revisited on a second pass |
+| [`art-origami-crease-001`](tasks/art-origami-crease-001/instruction.md) | Arts & media | Multi-Image | Complexity-matched & symmetry-matched single-sheet origami crease pattern to 3D folded sculpture bijective inverse decoding |
+| [`art-papercut-count-001`](tasks/art-papercut-count-001/instruction.md) | Arts & media | Silent Video | Predict the number of detached products after two rounds of folding and cutting |
+| [`art-papercut-pattern-001`](tasks/art-papercut-pattern-001/instruction.md) | Arts & media | Silent Video | Reconstruct the repeated motif from folded cuts and a punch |
+| [`art-papercut-pattern-002`](tasks/art-papercut-pattern-002/instruction.md) | Arts & media | Silent Video | Reconstruct the center, border and connections of a folded cutout |
+| [`bio-av-horse-gait-sync-001`](tasks/bio-av-horse-gait-sync-001/instruction.md) | Biology | Audio-Visual | Match 5 silent outdoor equine gait videos to their 5 shuffled native 44.1 kHz hoofbeat audio recordings via cross-modal temporal rhythm synchronization. |
+| [`bio-watermelon-ripeness-001`](tasks/bio-watermelon-ripeness-001/instruction.md) | Biology | Audio-Visual | Audio-visual ripeness classification of 6 field watermelons from synchronized hand-tap kinematics and acoustic cavity resonance |
 | [`comm-airwrite-kanji-001`](tasks/comm-airwrite-kanji-001/instruction.md) | Language & HCI | Silent Video | Recover five handwritten Han characters from finger motion in the air |
 | [`comm-cw-keyer-001`](tasks/comm-cw-keyer-001/instruction.md) | Language & HCI | Silent Video | Silent International Morse Code (CW) message decoding from macro dual-lever iambic paddle finger and contact-arm micro-motion (~19.2 WPM) |
 | [`comm-lipread-address-en-001`](tasks/comm-lipread-address-en-001/instruction.md) | Language & HCI | Silent Video | Silent continuous English lip reading from a public address |
@@ -217,41 +202,17 @@ Browse by capability subcategory below, or see [tasks/README.md](tasks/README.md
 | [`comm-lipread-ted-en-001`](tasks/comm-lipread-ted-en-001/instruction.md) | Language & HCI | Silent Video | Silent natural-speed English lip reading from public TED talk |
 | [`comm-lipread-vertical-zh-001`](tasks/comm-lipread-vertical-zh-001/instruction.md) | Language & HCI | Silent Video | Silent natural-speed Mandarin lip reading from vertical news video |
 | [`comm-morse-paddle-001`](tasks/comm-morse-paddle-001/instruction.md) | Language & HCI | Silent Video | Silent visual decoding of 12 International Morse Code characters keyed via Iambic Mode B dual-paddle squeeze keying from fixed 30fps hand close-ups |
-| [`comm-phone-back-001`](tasks/comm-phone-back-001/instruction.md) | Language & HCI | Silent Video | Recover the phone entry |
-| [`comm-phone-back-002`](tasks/comm-phone-back-002/instruction.md) | Language & HCI | Silent Video | Recover the phone entry |
-| [`comm-qwerty-blind-001`](tasks/comm-qwerty-blind-001/instruction.md) | Language & HCI | Silent Video | High-speed silent blind QWERTY mechanical keyboard typing decoding |
-| [`comm-signlang-news-001`](tasks/comm-signlang-news-001/instruction.md) | Language & HCI | Silent Video | Continuous Chinese Sign Language (CSL) translation from public TV broadcast |
-| [`forensics-keystroke-acoustic-001`](tasks/forensics-keystroke-acoustic-001/instruction.md) | Forensics | Audio-Visual | Recover 15 random English words typed on an occluded mechanical keyboard using a 14-word acoustic calibration segment, 48 kHz keystroke audio, and lower wrist-edge cues. |
-| [`game-hitbox-combo-001`](tasks/game-hitbox-combo-001/instruction.md) | Games & puzzles | Silent Video | Match 8 silent 60fps overhead HitBox all-button fighting-game handcam clips (zero LEDs, uniform 3.60s duration) to 12 candidate combo-trial recipes (8 matches + 4 distractors) |
-| [`music-erhu-silent-001`](tasks/music-erhu-silent-001/instruction.md) | Music & acoustics | Silent Video | Silent fretless erhu visual-to-note transcription |
-| [`music-guitar-tab-001`](tasks/music-guitar-tab-001/instruction.md) | Music & acoustics | Silent Video | Silent guitar tablature across string changes and position shifts |
-| [`music-guitar-tab-002`](tasks/music-guitar-tab-002/instruction.md) | Music & acoustics | Silent Video | Silent classical guitar tablature with independent bass and melody |
-| [`music-pen-click-song-001`](tasks/music-pen-click-song-001/instruction.md) | Music & acoustics | Silent Video | Identify a tune from silent pen-button presses |
-| [`music-penbeat-silent-001`](tasks/music-penbeat-silent-001/instruction.md) | Music & acoustics | Silent Video | Transcribe two-pen percussion from silent video |
-| [`music-piano-silent-001`](tasks/music-piano-silent-001/instruction.md) | Music & acoustics | Silent Video | Silent acoustic piano visual-to-note transcription |
-| [`music-piano-silent-002`](tasks/music-piano-silent-002/instruction.md) | Music & acoustics | Silent Video | Silent two-hand grand piano transcription from an oblique angle |
-| [`music-piano-silent-003`](tasks/music-piano-silent-003/instruction.md) | Music & acoustics | Silent Video | Silent two-hand piano transcription across a change in accompaniment |
-| [`music-polyphonic-av-001`](tasks/music-polyphonic-av-001/instruction.md) | Music & acoustics | Audio-Visual | Multi-instrument polyphonic audio-visual disentanglement and target-player chromatic pitch/rest binding across 10 string-quartet excerpts (48 kHz native mono mix, strict zero-face 2x2 grid) |
-
-</details>
-
-<details>
-<summary><strong>III-B · Geometric & Physical Inverse Decoding</strong> (38 tasks)</summary>
-
-| Task ID | Domain | Modality | Task Description |
-| :--- | :--- | :---: | :--- |
-| [`art-camera-revisit-001`](tasks/art-camera-revisit-001/instruction.md) | Arts & media | Silent Video | Check which inspection positions a handheld camera revisited on a second pass |
-| [`art-origami-crease-001`](tasks/art-origami-crease-001/instruction.md) | Arts & media | Multi-Image | Complexity-matched & symmetry-matched single-sheet origami crease pattern to 3D folded sculpture bijective inverse decoding |
-| [`art-papercut-count-001`](tasks/art-papercut-count-001/instruction.md) | Arts & media | Silent Video | Predict the number of detached products after two rounds of folding and cutting |
-| [`art-papercut-pattern-001`](tasks/art-papercut-pattern-001/instruction.md) | Arts & media | Silent Video | Reconstruct the repeated motif from folded cuts and a punch |
-| [`art-papercut-pattern-002`](tasks/art-papercut-pattern-002/instruction.md) | Arts & media | Silent Video | Reconstruct the center, border and connections of a folded cutout |
-| [`bio-av-horse-gait-sync-001`](tasks/bio-av-horse-gait-sync-001/instruction.md) | Biology | Audio-Visual | Match 5 silent outdoor equine gait videos to their 5 shuffled native 44.1 kHz hoofbeat audio recordings via cross-modal temporal rhythm synchronization. |
-| [`bio-watermelon-ripeness-001`](tasks/bio-watermelon-ripeness-001/instruction.md) | Biology | Audio-Visual | Audio-visual ripeness classification of 6 field watermelons from synchronized hand-tap kinematics and acoustic cavity resonance |
 | [`comm-paper-impressions-001`](tasks/comm-paper-impressions-001/instruction.md) | Language & HCI | Silent Video | Recover the line layout and selected handwriting from impressions on underlying sheets of ruled paper |
 | [`comm-penbarrel-audio-001`](tasks/comm-penbarrel-audio-001/instruction.md) | Language & HCI | Audio-Visual | Recover the handwriting |
 | [`comm-penbarrel-audio-002`](tasks/comm-penbarrel-audio-002/instruction.md) | Language & HCI | Audio-Visual | Recover the handwriting |
 | [`comm-pentail-write-001`](tasks/comm-pentail-write-001/instruction.md) | Language & HCI | Silent Video | Hidden cursive English handwriting recovery solely from lower pen-barrel and hand kinematics |
+| [`comm-phone-back-001`](tasks/comm-phone-back-001/instruction.md) | Language & HCI | Silent Video | Recover the phone entry |
+| [`comm-phone-back-002`](tasks/comm-phone-back-002/instruction.md) | Language & HCI | Silent Video | Recover the phone entry |
+| [`comm-qwerty-blind-001`](tasks/comm-qwerty-blind-001/instruction.md) | Language & HCI | Silent Video | High-speed silent blind QWERTY mechanical keyboard typing decoding |
+| [`comm-signlang-news-001`](tasks/comm-signlang-news-001/instruction.md) | Language & HCI | Silent Video | Continuous Chinese Sign Language (CSL) translation from public TV broadcast |
 | [`forensics-coin-ping-001`](tasks/forensics-coin-ping-001/instruction.md) | Forensics | Audio-Visual | Physical precious-metal coin acoustic ping authentication distinguishing 4 genuine silver coins from 4 counterfeit base-metal replicas |
+| [`forensics-keystroke-acoustic-001`](tasks/forensics-keystroke-acoustic-001/instruction.md) | Forensics | Audio-Visual | Recover 15 random English words typed on an occluded mechanical keyboard using a 14-word acoustic calibration segment, 48 kHz keystroke audio, and lower wrist-edge cues. |
+| [`game-hitbox-combo-001`](tasks/game-hitbox-combo-001/instruction.md) | Games & puzzles | Silent Video | Match 8 silent 60fps overhead HitBox all-button fighting-game handcam clips (zero LEDs, uniform 3.60s duration) to 12 candidate combo-trial recipes (8 matches + 4 distractors) |
 | [`game-jigsaw-reconstruct-001`](tasks/game-jigsaw-reconstruct-001/instruction.md) | Games & puzzles | Silent Video | Recover the final cells and quarter-turns of selected loose physical jigsaw pieces. |
 | [`geo-blast-distance-001`](tasks/geo-blast-distance-001/instruction.md) | Earth & architecture | Audio-Visual | Acoustic-visual propagation ranging (in meters) across 6 real-time distant quarry blast, demolition, and volcanic eruption field recordings |
 | [`geo-floorplan-tour-001`](tasks/geo-floorplan-tour-001/instruction.md) | Earth & architecture | Silent Video | Cross-modal 1-to-1 matching between 8 silent first-person indoor building walkthrough videos and 12 randomly rotated unlabeled architectural floor plans (including 4 near-isomorphic distractors) |
@@ -261,6 +222,15 @@ Browse by capability subcategory below, or see [tasks/README.md](tasks/README.md
 | [`geo-tile-hollow-001`](tasks/geo-tile-hollow-001/instruction.md) | Earth & architecture | Audio-Visual | Tool-conditioned audio-visual classification of 10 ceramic floor/patio tile tapping clips as solid bonded vs hollow debonded |
 | [`ind-av-lathe-sync-001`](tasks/ind-av-lathe-sync-001/instruction.md) | Industry | Audio-Visual | Match 6 silent real-camera industrial lathe/machining workshop videos to their 6 shuffled native 44.1 kHz audio recordings via temporal spindle and tool-contact synchronization. |
 | [`ind-composite-tap-001`](tasks/ind-composite-tap-001/instruction.md) | Industry | Audio-Visual | Spatial-acoustic NDT coin-tap inspection of an aircraft composite wing to classify 8 unmarked surface coordinates as solid bonded vs hollow/delaminated |
+| [`music-erhu-silent-001`](tasks/music-erhu-silent-001/instruction.md) | Music & acoustics | Silent Video | Silent fretless erhu visual-to-note transcription |
+| [`music-guitar-tab-001`](tasks/music-guitar-tab-001/instruction.md) | Music & acoustics | Silent Video | Silent guitar tablature across string changes and position shifts |
+| [`music-guitar-tab-002`](tasks/music-guitar-tab-002/instruction.md) | Music & acoustics | Silent Video | Silent classical guitar tablature with independent bass and melody |
+| [`music-pen-click-song-001`](tasks/music-pen-click-song-001/instruction.md) | Music & acoustics | Silent Video | Identify a tune from silent pen-button presses |
+| [`music-penbeat-silent-001`](tasks/music-penbeat-silent-001/instruction.md) | Music & acoustics | Silent Video | Transcribe two-pen percussion from silent video |
+| [`music-piano-silent-001`](tasks/music-piano-silent-001/instruction.md) | Music & acoustics | Silent Video | Silent acoustic piano visual-to-note transcription |
+| [`music-piano-silent-002`](tasks/music-piano-silent-002/instruction.md) | Music & acoustics | Silent Video | Silent two-hand grand piano transcription from an oblique angle |
+| [`music-piano-silent-003`](tasks/music-piano-silent-003/instruction.md) | Music & acoustics | Silent Video | Silent two-hand piano transcription across a change in accompaniment |
+| [`music-polyphonic-av-001`](tasks/music-polyphonic-av-001/instruction.md) | Music & acoustics | Audio-Visual | Multi-instrument polyphonic audio-visual disentanglement and target-player chromatic pitch/rest binding across 10 string-quartet excerpts (48 kHz native mono mix, strict zero-face 2x2 grid) |
 | [`music-ripple-song-001`](tasks/music-ripple-song-001/instruction.md) | Music & acoustics | Silent Video | Identify a song and its excerpt from silent water ripples |
 | [`music-ripple-song-002`](tasks/music-ripple-song-002/instruction.md) | Music & acoustics | Silent Video | Identify a song and its excerpt from silent water ripples |
 | [`phys-balloon-count-001`](tasks/phys-balloon-count-001/instruction.md) | Physical sciences | Audio-Visual | Count the objects |

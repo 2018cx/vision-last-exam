@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "penbarrel", "III-B-1", "comm"]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D11 Human Communication"
 taxonomy_l1 = "III. Super-Decoding"
-taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
 task_type = "III-B-1"
 modality = "audio_visual"
 source_platform = "original_capture"

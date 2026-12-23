@@ -14,7 +14,6 @@ keywords = ["vle", "superhuman-vision", "identity-tracking", "mahjong-shuffle", 
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D08 Games & Magic"
 taxonomy_l1 = "II. Hyper-Capacity"
-taxonomy_l2 = "II-A. High-Density Discrete Identity Tracking"
 task_type = "II-A-2"
 modality = "silent_video"
 source_platform = "bilibili"

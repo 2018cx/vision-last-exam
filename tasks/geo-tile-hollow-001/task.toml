@@ -14,7 +14,6 @@ keywords = ["vle", "civil-engineering", "hollow-tile", "ndt", "audio-visual", "D
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
 taxonomy_l1 = "III. Super-Decoding"
-taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
 task_type = "III-B-21"
 modality = "audio_visual"
 source_platform = "youtube"

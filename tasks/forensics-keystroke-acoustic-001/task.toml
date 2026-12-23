@@ -14,7 +14,6 @@ keywords = ["forensics", "acoustic-side-channel", "keystroke-recovery", "audio-v
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D12 Forensics & Authentication"
 taxonomy_l1 = "III. Super-Decoding"
-taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
 task_type = "III-A-10"
 modality = "audio_visual"
 source_platform = "youtube"
