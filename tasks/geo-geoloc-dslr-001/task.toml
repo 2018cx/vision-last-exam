@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "geospatial", "earth-science", "geolocat
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
-capability = "I. Micro-Perception"
+capability = "III. Super-Decoding"
 modality = "multi_image"
 source_platform = "wikimedia_commons"
 source_id = "wikimedia_commons_exif_gps_5regions"

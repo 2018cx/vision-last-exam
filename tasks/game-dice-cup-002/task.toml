@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "dice", "hidden-state", "audio-visual", 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D08 Games & Magic"
-capability = "II. Hyper-Capacity"
+capability = "III. Super-Decoding"
 modality = "audio_visual"
 source_platform = "original_capture"
 source_id = "dice-cup-002"

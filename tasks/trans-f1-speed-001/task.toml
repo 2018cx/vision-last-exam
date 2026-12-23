@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "visual-odometry", "speed-estimation", "
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D06 Transportation & Aerospace"
-capability = "II. Hyper-Capacity"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV1Mz4y1n7Kt"

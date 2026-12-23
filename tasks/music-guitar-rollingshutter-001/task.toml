@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "subtle-temporal-modulation", "rolling-s
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D09 Music & Acoustics"
-capability = "I. Micro-Perception"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV16f4y1q7E3"

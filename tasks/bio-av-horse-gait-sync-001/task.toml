@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "audio-visual", "equine-gait", "cross-mo
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D03 Life Sciences & Agri-Food"
-capability = "III. Super-Decoding"
+capability = "I. Micro-Perception"
 modality = "audio_visual"
 source_platform = "huggingface"
 source_id = "harpreetsahota/VGGSound-1000"

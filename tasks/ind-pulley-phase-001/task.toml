@@ -13,7 +13,7 @@ keywords = ["vle", "rotary-diagnostics", "mechanical-fault", "phase-locking", "a
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D04 Industrial Engineering"
-capability = "II. Hyper-Capacity"
+capability = "III. Super-Decoding"
 modality = "audio_visual"
 source_platform = "youtube"
 source_id = "bwSFZ1rbzC0"

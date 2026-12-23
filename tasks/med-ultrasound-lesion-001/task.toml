@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "clinical-medicine", "ultrasound", "lesi
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D02 Clinical Medicine"
-capability = "II. Hyper-Capacity"
+capability = "I. Micro-Perception"
 modality = "silent_video"
 source_platform = "huggingface"
 source_id = "harshith123e/uterine_fibroid_ultrasound_video_segmentation"

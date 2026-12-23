@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "handwriting-recovery", "paper-impressio
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D11 Human Communication"
-capability = "III. Super-Decoding"
+capability = "I. Micro-Perception"
 modality = "silent_video"
 source_platform = "original_capture"
 source_id = "paper-impressions-001"

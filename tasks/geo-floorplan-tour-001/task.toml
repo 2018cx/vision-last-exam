@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "architecture", "spatial-reasoning", "fl
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
-capability = "III. Super-Decoding"
+capability = "II. Hyper-Capacity"
 modality = "silent_video"
 source_platform = "github"
 source_id = "Chenkehan21/FloorPlan-VLN"

@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "audio-visual", "industrial-engineering"
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D04 Industrial Engineering"
-capability = "I. Micro-Perception"
+capability = "III. Super-Decoding"
 modality = "audio_visual"
 source_platform = "youtube"
 source_id = "Qxk_0cg5aQw,Nl4UZhdDubQ,DJpH3n8ruy0,qHoQ_dlHpYQ,wM_NzwqGUtw,LEBiRsWUsUk,KGuwa4_xUDs"

@@ -13,7 +13,7 @@ keywords = ["vle", "vision", "camera-revisit", "art"]
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D10 Arts & Media"
-capability = "III. Super-Decoding"
+capability = "II. Hyper-Capacity"
 modality = "silent_video"
 source_platform = "tum_rgbd"
 source_id = "rgbd_dataset_freiburg1_desk"

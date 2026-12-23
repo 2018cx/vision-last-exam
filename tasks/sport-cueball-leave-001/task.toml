@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "snooker", "cue-ball-spin", "trajectory-
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D07 Competitive Sports"
-capability = "II. Hyper-Capacity"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "bilibili"
 source_id = "BV12F4m1u7Bg"

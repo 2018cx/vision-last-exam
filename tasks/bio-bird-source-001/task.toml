@@ -13,7 +13,7 @@ keywords = ["bioacoustics", "audio-visual-binding", "multi-target", "birds", "bi
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D03 Life Sciences & Agri-Food"
-capability = "II. Hyper-Capacity"
+capability = "I. Micro-Perception"
 modality = "audio_visual"
 source_platform = "youtube"
 source_id = "ik0huEfq3Bo"

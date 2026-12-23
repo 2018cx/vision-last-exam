@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "multi-camera", "camera-localization", "
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
-capability = "III. Super-Decoding"
+capability = "II. Hyper-Capacity"
 modality = "multi_image"
 source_platform = "eth3d"
 source_id = "ETH3D/office"

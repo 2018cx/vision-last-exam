@@ -13,7 +13,7 @@ keywords = ["vle", "industrial-engineering", "mig-welding", "arc-diagnostics", "
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D04 Industrial Engineering"
-capability = "I. Micro-Perception"
+capability = "III. Super-Decoding"
 modality = "audio_visual"
 source_platform = "youtube"
 source_id = "kmcO0lFfn1k"
