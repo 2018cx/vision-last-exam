@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/music-piano-silent-003"
+version = "0.1.0"
+description = "Silent two-hand piano transcription across a change in accompaniment"
+keywords = ["vle", "superhuman-vision", "silent-piano", "music-transcription", "III-A-4", "music"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D09 Music & Acoustics"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
+task_type = "III-A-4"
+modality = "silent_video"
+source_platform = "youtube"
+source_id = "qxKOkDnRQkY"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1920x436"
+video_fps = 30
+video_duration_sec = 18.6
+reward_rule = "1 iff every onset group in the full clip matches in order after pitch normalization. Otherwise 0. Chord order and enharmonic spelling are ignored. Group edit counts and normalized group similarity are diagnostic only."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

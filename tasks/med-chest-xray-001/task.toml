@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/med-chest-xray-001"
+version = "0.1.0"
+description = "Classify 12 high-resolution clinical chest radiographs into bacterial pneumonia, viral pneumonia, or normal."
+keywords = ["radiology", "chest-xray", "pneumonia", "medical-imaging", "clinical", "med"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D02 Clinical Medicine"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-B. Subtle Spatial & Optical Cues"
+task_type = "I-B-34"
+modality = "multi_image"
+source_platform = "huggingface"
+source_id = "opencampus/chest-xray-pneumonia-3class-balanced"
+source_license = "HuggingFace-Dataset-License"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 12
+image_resolution = "768x640"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 12 of 12 chest radiographs match exact triage class"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

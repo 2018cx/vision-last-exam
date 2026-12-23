@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-pour-volume-001"
+version = "0.1.0"
+description = "Silent visual liquid flow-rate integration and hidden poured water mass estimation"
+keywords = ["vle", "superhuman-vision", "fluid-mechanics", "flow-rate-integration", "mass-estimation", "III-B-4", "phys"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-4"
+modality = "silent_video"
+source_platform = "bilibili"
+source_id = "BV1CA4y1Q7ww,BV1rT4y1f7mQ,BV16Z4y1Q7wa,BV1vP4y1j7fo"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1280x360"
+video_fps = 30
+video_duration_sec = 82.5
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 6 predicted pour masses are within <= 15% relative error and mean relative error <= 10% (continuous_score, mean_rel_error, max_rel_error, and per_pour logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

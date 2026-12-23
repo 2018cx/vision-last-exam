@@ -1,0 +1,11 @@
+{
+  "timestamps_sec": [8, 11, 15, 18, 26],
+  "heading_changes_deg": {
+    "8": 58.0,
+    "11": 114.0,
+    "15": 196.0,
+    "18": 158.0,
+    "26": 133.0
+  },
+  "source": "bilibili:BV1CGRhYqErP (t=00:00:40..00:01:08, INAV 7.0 onboard compass bar transitions cross-verified with 1-deg HomeDir)"
+}

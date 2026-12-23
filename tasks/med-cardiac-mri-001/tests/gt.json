@@ -1,0 +1,106 @@
+{
+  "diagnoses": {
+    "case_01": "DCM",
+    "case_02": "NOR",
+    "case_03": "RV",
+    "case_04": "MINF",
+    "case_05": "HCM",
+    "case_06": "NOR",
+    "case_07": "RV",
+    "case_08": "DCM",
+    "case_09": "MINF",
+    "case_10": "HCM"
+  },
+  "clinical_metadata": [
+    {
+      "case": "case_01",
+      "source_pid": "patient101",
+      "pathology": "DCM",
+      "lv_ef": 29.83,
+      "rv_ef": 46.21,
+      "ed_frame": 1,
+      "es_frame": 14
+    },
+    {
+      "case": "case_02",
+      "source_pid": "patient102",
+      "pathology": "NOR",
+      "lv_ef": 70.87,
+      "rv_ef": 50.41,
+      "ed_frame": 1,
+      "es_frame": 13
+    },
+    {
+      "case": "case_03",
+      "source_pid": "patient109",
+      "pathology": "RV",
+      "lv_ef": 52.22,
+      "rv_ef": 33.62,
+      "ed_frame": 1,
+      "es_frame": 10
+    },
+    {
+      "case": "case_04",
+      "source_pid": "patient103",
+      "pathology": "MINF",
+      "lv_ef": 26.23,
+      "rv_ef": 61.8,
+      "ed_frame": 1,
+      "es_frame": 11
+    },
+    {
+      "case": "case_05",
+      "source_pid": "patient104",
+      "pathology": "HCM",
+      "lv_ef": 84.59,
+      "rv_ef": 65.5,
+      "ed_frame": 1,
+      "es_frame": 11
+    },
+    {
+      "case": "case_06",
+      "source_pid": "patient107",
+      "pathology": "NOR",
+      "lv_ef": 61.23,
+      "rv_ef": 40.19,
+      "ed_frame": 1,
+      "es_frame": 10
+    },
+    {
+      "case": "case_07",
+      "source_pid": "patient121",
+      "pathology": "RV",
+      "lv_ef": 65.64,
+      "rv_ef": 41.87,
+      "ed_frame": 1,
+      "es_frame": 10
+    },
+    {
+      "case": "case_08",
+      "source_pid": "patient106",
+      "pathology": "DCM",
+      "lv_ef": 7.56,
+      "rv_ef": 11.57,
+      "ed_frame": 1,
+      "es_frame": 13
+    },
+    {
+      "case": "case_09",
+      "source_pid": "patient112",
+      "pathology": "MINF",
+      "lv_ef": 45.05,
+      "rv_ef": 64.94,
+      "ed_frame": 1,
+      "es_frame": 12
+    },
+    {
+      "case": "case_10",
+      "source_pid": "patient105",
+      "pathology": "HCM",
+      "lv_ef": 79.69,
+      "rv_ef": 60.23,
+      "ed_frame": 1,
+      "es_frame": 10
+    }
+  ]
+}

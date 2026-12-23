@@ -1,0 +1,18 @@
+{
+  "task": "vle/sport-tt-spin-001",
+  "valid_labels": ["topspin", "backspin"],
+  "scoring": {
+    "chance_baseline_correct": 4,
+    "formula": "max(0.0, (matched - 4) / 4.0)"
+  },
+  "serves": {
+    "1": "topspin",
+    "2": "backspin",
+    "3": "topspin",
+    "4": "backspin",
+    "5": "backspin",
+    "6": "backspin",
+    "7": "topspin",
+    "8": "topspin"
+  }
+}

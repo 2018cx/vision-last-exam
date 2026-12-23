@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/geo-hydraulic-jump-001"
+version = "0.1.0"
+description = "Order 7 laboratory open-channel hydraulic jumps by inflow Froude number (Fr1 = 2.71-10.0) and invert conjugate depth ratios via Belanger's equation."
+keywords = ["hydraulic-jump", "froude-number", "open-channel-hydraulics", "fluid-mechanics", "geo"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D05 Civil & Earth Sciences"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-25"
+modality = "silent_video"
+source_platform = "youtube"
+source_id = "6y547tpdETw,OZCehVW7jMM,sT4zHE94qko,CPb7BqlDIY0,ZpbaIE0SSzQ,1I4BDpg5FuY,S3-wOwGyh3I"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "640x480"
+video_fps = 25
+video_duration_sec = 32.2
+reward_rule = "binary pass/fail {0, 1}: 1 iff exact 7/7 ascending Fr1 order (Kendall tau = 1.0) and median relative error <= 25% on both Fr1 and Belanger y2/y1"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

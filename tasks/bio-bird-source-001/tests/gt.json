@@ -1,0 +1,118 @@
+{
+  "task_id": "bio-bird-source-001",
+  "source_video_id": "ik0huEfq3Bo",
+  "clip_window_sec": [
+    33.0,
+    63.0
+  ],
+  "calls": [
+    {
+      "call_id": 1,
+      "timestamp_sec": 1.0,
+      "window_sec": [
+        0.65,
+        1.35
+      ],
+      "caller": "right"
+    },
+    {
+      "call_id": 2,
+      "timestamp_sec": 3.29,
+      "window_sec": [
+        2.94,
+        3.64
+      ],
+      "caller": "right"
+    },
+    {
+      "call_id": 3,
+      "timestamp_sec": 5.28,
+      "window_sec": [
+        4.93,
+        5.63
+      ],
+      "caller": "right"
+    },
+    {
+      "call_id": 4,
+      "timestamp_sec": 8.38,
+      "window_sec": [
+        8.03,
+        8.73
+      ],
+      "caller": "right"
+    },
+    {
+      "call_id": 5,
+      "timestamp_sec": 10.07,
+      "window_sec": [
+        9.72,
+        10.42
+      ],
+      "caller": "left"
+    },
+    {
+      "call_id": 6,
+      "timestamp_sec": 11.16,
+      "window_sec": [
+        10.81,
+        11.51
+      ],
+      "caller": "right"
+    },
+    {
+      "call_id": 7,
+      "timestamp_sec": 13.83,
+      "window_sec": [
+        13.48,
+        14.18
+      ],
+      "caller": "left"
+    },
+    {
+      "call_id": 8,
+      "timestamp_sec": 17.04,
+      "window_sec": [
+        16.69,
+        17.39
+      ],
+      "caller": "left"
+    },
+    {
+      "call_id": 9,
+      "timestamp_sec": 19.31,
+      "window_sec": [
+        18.96,
+        19.66
+      ],
+      "caller": "left"
+    },
+    {
+      "call_id": 10,
+      "timestamp_sec": 20.13,
+      "window_sec": [
+        19.78,
+        20.48
+      ],
+      "caller": "left"
+    },
+    {
+      "call_id": 11,
+      "timestamp_sec": 22.35,
+      "window_sec": [
+        22.0,
+        22.7
+      ],
+      "caller": "left"
+    },
+    {
+      "call_id": 12,
+      "timestamp_sec": 26.41,
+      "window_sec": [
+        26.06,
+        26.76
+      ],
+      "caller": "right"
+    }
+  ]
+}

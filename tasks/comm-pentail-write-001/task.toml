@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/comm-pentail-write-001"
+version = "0.1.0"
+description = "Hidden cursive English handwriting recovery solely from lower pen-barrel and hand kinematics"
+keywords = ["vle", "superhuman-vision", "inverse-kinematics", "handwriting-recovery", "pen-tail", "III-B-1", "comm"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-1"
+modality = "silent_video"
+source_platform = "bilibili"
+source_id = "BV1h4411i7KB"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1920x384"
+video_fps = 30
+video_duration_sec = 26.7
+reward_rule = "binary pass/fail {0, 1}: 1 iff normalized English word sequence (lowercased, punctuation/whitespace normalized) exactly matches ground truth (continuous 0.5*(1-WER)+0.5*(1-CER) logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

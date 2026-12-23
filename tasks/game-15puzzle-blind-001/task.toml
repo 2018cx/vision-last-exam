@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/game-15puzzle-blind-001"
+version = "0.1.0"
+description = "Ultra-high-speed 15-Puzzle blind discrete sliding tile state tracking"
+keywords = ["vle", "superhuman-vision", "identity-tracking", "15-puzzle", "blind-tracking", "II-A-3", "game"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D08 Games & Magic"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-A. High-Density Discrete Identity Tracking"
+task_type = "II-A-3"
+modality = "silent_video"
+source_platform = "bilibili"
+source_id = "BV16u4y1b7Fp"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "540x400"
+video_fps = 30
+video_duration_sec = 4.733
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 16 cells of the 4x4 grid exactly match ground truth (continuous matched_cells/16 logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

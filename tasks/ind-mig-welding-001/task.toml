@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/ind-mig-welding-001"
+version = "0.1.0"
+description = "Audio-visual GMAW (MIG) welding arc diagnostics classifying 8 meter-cropped live welds across three instrumented arc-voltage regimes"
+keywords = ["vle", "industrial-engineering", "mig-welding", "arc-diagnostics", "audio-visual", "D04", "I-A-13", "ind"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D04 Industrial Engineering"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-A. Subtle Temporal Modulation"
+task_type = "I-A-13"
+modality = "audio_visual"
+source_platform = "youtube"
+source_id = "kmcO0lFfn1k"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "760x400"
+video_fps = 30
+video_duration_sec = 24.307
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 8 MIG welding arc clips are accurately classified into too_high_voltage, optimal_voltage, or too_low_voltage (exact 8/8)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

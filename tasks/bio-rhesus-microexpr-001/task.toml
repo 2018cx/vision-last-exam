@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/bio-rhesus-microexpr-001"
+version = "0.1.0"
+description = "Classify 12 silent 2.70s Cayo Santiago rhesus macaque telephoto clips into 4 ethological micro-expression classes (aggressive threat, affiliative lipsmack, submissive fear grimace, neutral/non-social oral hard negatives)."
+keywords = ["animal-ethology", "primate-microexpression", "rhesus-macaque", "behavioral-biology", "video-perception", "bio"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D03 Life Sciences & Agri-Food"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
+task_type = "III-A-14"
+modality = "silent_video"
+source_platform = "youtube"
+source_id = "Rhesus-Video-Cayo-Santiago-12clips"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "960x540"
+video_fps = 25
+video_duration_sec = 42.12
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 12/12 clips match exact ground-truth ethological expression class"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

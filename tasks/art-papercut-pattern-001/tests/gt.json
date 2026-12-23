@@ -1,0 +1,215 @@
+{
+  "task": "vle/art-papercut-pattern-001",
+  "answer": {
+    "motif": "reindeer head",
+    "copies": 6,
+    "layout": "radial",
+    "inward": "nose",
+    "outward": "antlers",
+    "center": "solid",
+    "joined_at_center": true,
+    "pieces": 1,
+    "round_holes": 12,
+    "oval_holes": 6,
+    "crescent_holes": 6,
+    "punch_feature": "eyes",
+    "fold_feature": "nose",
+    "branch_feature": "antlers"
+  },
+  "aliases": {
+    "motif": [
+      "deer head",
+      "deer face",
+      "reindeer face",
+      "reindeer heads",
+      "deer heads",
+      "deer faces",
+      "reindeer faces",
+      "stag head",
+      "鹿头",
+      "驯鹿头",
+      "驯鹿脸",
+      "鹿脸",
+      "馴鹿頭",
+      "鹿頭"
+    ],
+    "layout": [
+      "ring",
+      "circular",
+      "放射状",
+      "环形"
+    ],
+    "inward": [
+      "noses",
+      "snout",
+      "muzzle",
+      "muzzles",
+      "mouth",
+      "nose and mouth",
+      "mouth and nose",
+      "口鼻",
+      "鼻子",
+      "鹿鼻"
+    ],
+    "outward": [
+      "antler",
+      "branched antlers",
+      "deer antlers",
+      "鹿角"
+    ],
+    "center": [
+      "filled",
+      "实心"
+    ],
+    "punch_feature": [
+      "eye",
+      "eye holes",
+      "eyes of the deer",
+      "眼睛",
+      "眼孔"
+    ],
+    "fold_feature": [
+      "noses",
+      "mouth",
+      "smile",
+      "smiling mouth",
+      "mouths",
+      "smiles",
+      "鼻子",
+      "嘴",
+      "笑口"
+    ],
+    "branch_feature": [
+      "antler",
+      "branched antlers",
+      "deer antlers",
+      "鹿角"
+    ]
+  },
+  "rubric": [
+    {
+      "points": 20,
+      "criterion": "Subject",
+      "fields": [
+        "motif"
+      ]
+    },
+    {
+      "points": 15,
+      "criterion": "Repetition and layout",
+      "fields": [
+        "copies",
+        "layout"
+      ]
+    },
+    {
+      "points": 15,
+      "criterion": "Orientation",
+      "fields": [
+        "inward",
+        "outward"
+      ]
+    },
+    {
+      "points": 15,
+      "criterion": "Central connection",
+      "fields": [
+        "center",
+        "joined_at_center",
+        "pieces"
+      ]
+    },
+    {
+      "points": 5,
+      "criterion": "Round openings",
+      "fields": [
+        "round_holes"
+      ]
+    },
+    {
+      "points": 5,
+      "criterion": "Oval openings",
+      "fields": [
+        "oval_holes"
+      ]
+    },
+    {
+      "points": 5,
+      "criterion": "Curved openings",
+      "fields": [
+        "crescent_holes"
+      ]
+    },
+    {
+      "points": 8,
+      "criterion": "Punch correspondence",
+      "fields": [
+        "punch_feature"
+      ]
+    },
+    {
+      "points": 6,
+      "criterion": "Fold correspondence",
+      "fields": [
+        "fold_feature"
+      ]
+    },
+    {
+      "points": 6,
+      "criterion": "Outer cuts",
+      "fields": [
+        "branch_feature"
+      ]
+    }
+  ],
+  "reasoning": "The punch repeats in mirrored pairs. The fold cuts form the nose and smile. The outer cuts form antlers. The six faces share a central paper hub.",
+  "evidence": {
+    "channel": "Paper Snowflake Art",
+    "title": "Reindeer Snowflake - How to Cut a Reindeer Paper Snowflake - Paper Snowflake Pattern",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97002997002997,
+    "ranges_zero_based_end_exclusive": [
+      [
+        330,
+        2547
+      ]
+    ],
+    "reveal_frame": 3177,
+    "reveal_seconds": 106,
+    "reference_points": {
+      "reference_image": "answer.png",
+      "image_dimensions": [
+        1920,
+        1080
+      ],
+      "legend": "每个编号表示一个鹿头。",
+      "points_xy_from_top_left": [
+        [
+          971,
+          130
+        ],
+        [
+          1244,
+          371
+        ],
+        [
+          1248,
+          692
+        ],
+        [
+          973,
+          892
+        ],
+        [
+          704,
+          692
+        ],
+        [
+          708,
+          363
+        ]
+      ]
+    }
+  }
+}

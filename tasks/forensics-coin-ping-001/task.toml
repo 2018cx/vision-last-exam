@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/forensics-coin-ping-001"
+version = "0.1.0"
+description = "Physical precious-metal coin acoustic ping authentication distinguishing 4 genuine silver coins from 4 counterfeit base-metal replicas"
+keywords = ["vle", "forensics", "material-authentication", "coin-ping", "audio-visual", "D12", "III-B-26"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D12 Forensics & Authentication"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-26"
+modality = "audio_visual"
+source_platform = "youtube"
+source_id = "GajK6Vrh2Rs"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "854x480"
+video_fps = 30
+video_duration_sec = 19.5
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 8 round silver coin ping tests are accurately classified as authentic or counterfeit (exact 8/8)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

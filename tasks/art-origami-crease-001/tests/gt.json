@@ -1,0 +1,106 @@
+{
+  "task": "vle/art-origami-crease-001",
+  "version": "v0.1.1",
+  "source_id": "BV1FG411Z74K",
+  "designer": "Kota Imai",
+  "matches": {
+    "1": "G",
+    "2": "A",
+    "3": "E",
+    "4": "H",
+    "5": "F",
+    "6": "C",
+    "7": "D",
+    "8": "B"
+  },
+  "details": {
+    "1": {
+      "model_letter": "G",
+      "name": "Yellow Crab",
+      "model_segment": 13,
+      "model_timestamp": "39.0-42.0s (frame 41.0s)",
+      "cp_segment": 14,
+      "cp_timestamp": "42.0-45.0s (frame 44.0s)",
+      "d4_symmetry": "rot270_flip_h",
+      "grid_est": 40,
+      "crease_density_pct": 25.07
+    },
+    "2": {
+      "model_letter": "A",
+      "name": "White Prawn / Shrimp",
+      "model_segment": 7,
+      "model_timestamp": "21.0-24.0s (frame 23.0s)",
+      "cp_segment": 8,
+      "cp_timestamp": "24.0-27.0s (frame 26.0s)",
+      "d4_symmetry": "rot90",
+      "grid_est": 64,
+      "crease_density_pct": 37.24
+    },
+    "3": {
+      "model_letter": "E",
+      "name": "Vinegaroon (Whip Scorpion)",
+      "model_segment": 35,
+      "model_timestamp": "105.0-108.0s (frame 107.0s)",
+      "cp_segment": 36,
+      "cp_timestamp": "108.0-111.0s (frame 109.0s)",
+      "d4_symmetry": "rot90_flip_h",
+      "grid_est": 48,
+      "crease_density_pct": 30.95
+    },
+    "4": {
+      "model_letter": "H",
+      "name": "Atlas Three-Horned Beetle",
+      "model_segment": 25,
+      "model_timestamp": "75.0-78.0s (frame 77.0s)",
+      "cp_segment": 26,
+      "cp_timestamp": "78.0-81.0s (frame 79.0s)",
+      "d4_symmetry": "flip_h",
+      "grid_est": 44,
+      "crease_density_pct": 30.6
+    },
+    "5": {
+      "model_letter": "F",
+      "name": "Scorpion",
+      "model_segment": 143,
+      "model_timestamp": "429.0-432.0s (frame 431.0s)",
+      "cp_segment": 144,
+      "cp_timestamp": "432.0-435.0s (frame 434.0s)",
+      "d4_symmetry": "rot180_flip_h",
+      "grid_est": 64,
+      "crease_density_pct": 32.8
+    },
+    "6": {
+      "model_letter": "C",
+      "name": "Praying Mantis v2",
+      "model_segment": 110,
+      "model_timestamp": "330.0-333.0s (frame 332.0s)",
+      "cp_segment": 111,
+      "cp_timestamp": "333.0-336.0s (frame 334.0s)",
+      "d4_symmetry": "flip_v",
+      "grid_est": 48,
+      "crease_density_pct": 31.95
+    },
+    "7": {
+      "model_letter": "D",
+      "name": "Flying Locust",
+      "model_segment": 139,
+      "model_timestamp": "417.0-420.0s (frame 419.0s)",
+      "cp_segment": 140,
+      "cp_timestamp": "420.0-423.0s (frame 422.0s)",
+      "d4_symmetry": "rot270",
+      "grid_est": 64,
+      "crease_density_pct": 29.89
+    },
+    "8": {
+      "model_letter": "B",
+      "name": "Long-Armed Scarab (Cheirotonus)",
+      "model_segment": 135,
+      "model_timestamp": "405.0-408.0s (frame 407.0s)",
+      "cp_segment": 136,
+      "cp_timestamp": "408.0-411.0s (frame 409.0s)",
+      "d4_symmetry": "rot180",
+      "grid_est": 48,
+      "crease_density_pct": 37.84
+    }
+  }
+}

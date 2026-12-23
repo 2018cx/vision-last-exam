@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/forensics-ballistics-match-001"
+version = "0.1.0"
+description = "Forensic firearm attribution of 12 randomly rotated, headstamp-masked cartridge case breech-face reflectance microscopy images under ring and oblique side illumination against 4 same-model reference firearms"
+keywords = ["vle", "superhuman-vision", "forensics", "ballistics", "breech-face", "toolmark", "microscopy", "nist-nbtrd", "D12", "I-B-8"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D12 Forensics & Authentication"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-B. Subtle Spatial & Optical Cues"
+task_type = "I-B-8"
+modality = "multi_image"
+source_platform = "nist"
+source_id = "NIST-NBTRD-DeKinder-Tulleners-9mm"
+source_license = "Public-Domain-US-Government"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 20
+image_resolution = "768x768"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 12/12 randomly rotated blind cartridge cases are attributed to their exact source firearm"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

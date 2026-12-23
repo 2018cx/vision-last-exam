@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/sport-badminton-tension-001"
+version = "0.1.0"
+description = "Ordering 7 live indoor badminton smash audiovisual clips by strictly ascending racket string tension (11 lbs to 31 lbs)"
+keywords = ["vle", "superhuman-vision", "competitive-sports", "badminton", "string-tension", "video-audio", "D07", "III-B-24", "sport"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-24"
+modality = "audio_visual"
+source_platform = "youtube"
+source_id = "Q-k8F2DOx08"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "608x600"
+video_fps = 30
+video_duration_sec = 10.733
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 7 badminton smash clips are ordered in exact ascending string tension (Kendall concordance logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

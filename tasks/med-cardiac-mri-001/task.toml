@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/med-cardiac-mri-001"
+version = "0.1.0"
+description = "Blind clinical 5-class cardiac pathology diagnosis across 10 anonymized hospital 4D short-axis Cardiac Cine MRI videos (MICCAI ACDC)"
+keywords = ["vle", "superhuman-vision", "clinical-medicine", "cardiac-mri", "cine-mri", "D02", "II-B-4", "med"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D02 Clinical Medicine"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
+task_type = "II-B-4"
+modality = "silent_video"
+source_platform = "huggingface"
+source_id = "viennh2012/cardiac_cine_acdc:test"
+source_license = "HuggingFace-Dataset-License"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1280x720"
+video_fps = 20
+video_duration_sec = 35
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 10 cardiac Cine MRI cases are diagnosed with the exact clinical pathology class (NOR, MINF, DCM, HCM, RV)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

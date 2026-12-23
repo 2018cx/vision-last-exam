@@ -1,0 +1,72 @@
+{
+  "task_id": "phys-photoelastic-stress-001",
+  "source_video_id": "vDZ5yISiADM",
+  "ascending_load_order": [
+    4,
+    2,
+    6,
+    8,
+    1,
+    5,
+    7,
+    3
+  ],
+  "samples": [
+    {
+      "sample_id": 1,
+      "start_sec": 0.8,
+      "end_sec": 1.7,
+      "true_load_rank": 5,
+      "src_t_sec": 109.5
+    },
+    {
+      "sample_id": 2,
+      "start_sec": 2.5,
+      "end_sec": 3.4,
+      "true_load_rank": 2,
+      "src_t_sec": 100.5
+    },
+    {
+      "sample_id": 3,
+      "start_sec": 4.2,
+      "end_sec": 5.1,
+      "true_load_rank": 8,
+      "src_t_sec": 120.8
+    },
+    {
+      "sample_id": 4,
+      "start_sec": 5.9,
+      "end_sec": 6.8,
+      "true_load_rank": 1,
+      "src_t_sec": 96.5
+    },
+    {
+      "sample_id": 5,
+      "start_sec": 7.6,
+      "end_sec": 8.5,
+      "true_load_rank": 6,
+      "src_t_sec": 113.0
+    },
+    {
+      "sample_id": 6,
+      "start_sec": 9.3,
+      "end_sec": 10.2,
+      "true_load_rank": 3,
+      "src_t_sec": 103.5
+    },
+    {
+      "sample_id": 7,
+      "start_sec": 11.0,
+      "end_sec": 11.9,
+      "true_load_rank": 7,
+      "src_t_sec": 117.5
+    },
+    {
+      "sample_id": 8,
+      "start_sec": 12.7,
+      "end_sec": 13.6,
+      "true_load_rank": 4,
+      "src_t_sec": 106.5
+    }
+  ]
+}

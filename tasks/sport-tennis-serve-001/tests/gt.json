@@ -1,0 +1,66 @@
+{
+  "serves": {
+    "serve_1": {
+      "bounce_xy": [
+        1317,
+        442
+      ],
+      "target_box": "far_right"
+    },
+    "serve_2": {
+      "bounce_xy": [
+        805,
+        478
+      ],
+      "target_box": "far_left"
+    },
+    "serve_3": {
+      "bounce_xy": [
+        1019,
+        430
+      ],
+      "target_box": "far_right"
+    },
+    "serve_4": {
+      "bounce_xy": [
+        959,
+        407
+      ],
+      "target_box": "far_right"
+    },
+    "serve_5": {
+      "bounce_xy": [
+        918,
+        457
+      ],
+      "target_box": "far_left"
+    },
+    "serve_6": {
+      "bounce_xy": [
+        1276,
+        418
+      ],
+      "target_box": "far_right"
+    },
+    "serve_7": {
+      "bounce_xy": [
+        718,
+        459
+      ],
+      "target_box": "far_left"
+    },
+    "serve_8": {
+      "bounce_xy": [
+        1150,
+        455
+      ],
+      "target_box": "far_right"
+    }
+  },
+  "tol_px": 40.0,
+  "min_correct": 8,
+  "resolution": [
+    1920,
+    980
+  ]
+}

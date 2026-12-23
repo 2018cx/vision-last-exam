@@ -1,0 +1,19 @@
+{
+  "convention": "Each circular XPL eyepiece view (256x256 px) is captured from one PPL overview slide at (center_x, center_y) in overview pixel coordinates (origin top-left, +x right, +y down), rotated counter-clockwise by rotation_deg in [0, 360) around (center_x, center_y) (equivalent to cv2.getRotationMatrix2D((center_x, center_y), rotation_deg, magnification)), at an eyepiece magnification in [1.35x, 1.85x] relative to the PPL overview slide.",
+  "references": {
+    "ref_01.png": {
+      "slide": "slide_01.png",
+      "center_x": 1253.0,
+      "center_y": 786.0,
+      "rotation_deg": 60.6,
+      "magnification": 1.737
+    },
+    "ref_02.png": {
+      "slide": "slide_03.png",
+      "center_x": 296.0,
+      "center_y": 300.0,
+      "rotation_deg": 134.7,
+      "magnification": 1.351
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "grid": [
+    [
+      1,
+      8,
+      2,
+      4
+    ],
+    [
+      5,
+      12,
+      0,
+      10
+    ],
+    [
+      9,
+      6,
+      3,
+      11
+    ],
+    [
+      13,
+      14,
+      15,
+      7
+    ]
+  ],
+  "initial_grid": [
+    [
+      1,
+      12,
+      8,
+      4
+    ],
+    [
+      6,
+      13,
+      2,
+      11
+    ],
+    [
+      9,
+      5,
+      15,
+      3
+    ],
+    [
+      14,
+      0,
+      10,
+      7
+    ]
+  ],
+  "source_frame_range": [
+    0,
+    206
+  ],
+  "truncation_frame": 206,
+  "truncation_timestamp_sec": 3.436767,
+  "initial_hold_frames": 48,
+  "source_platform": "youtube",
+  "source_id": "MCKKXld2HCM"
+}

@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/forensics-forensic-splicing-001"
+version = "0.1.0"
+description = "Superhuman forensic localization of subtle (1.5%-7.2% area) digitally spliced structures and roads across 9 overhead 1024x1024 satellite photographs"
+keywords = ["vle", "superhuman-vision", "forensics", "satellite-imagery", "splicing-localization", "D12", "I-B-8"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D12 Forensics & Authentication"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-B. Subtle Spatial & Optical Cues"
+task_type = "I-B-8"
+modality = "multi_image"
+source_platform = "huggingface"
+source_id = "RyuMasamichi/Image_Forgery_Localization_Datasets:test_satellite_splicing"
+source_license = "HuggingFace-Dataset-License"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 9
+image_resolution = "1024x1024"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 9 of 9 high-resolution 1024x1024 overhead satellite photographs pinpoint a pixel inside the pixel-exact digitally spliced forgery mask (dilated 12px)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

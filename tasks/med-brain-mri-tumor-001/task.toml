@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/med-brain-mri-tumor-001"
+version = "0.1.0"
+description = "Classify 12 multi-plane clinical brain MRI slices across glioma, meningioma, pituitary tumor, and normal controls."
+keywords = ["medical-imaging", "brain-mri", "radiology", "neuro-oncology", "clinical", "med"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D02 Clinical Medicine"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-B. Subtle Spatial & Optical Cues"
+task_type = "I-B-24"
+modality = "multi_image"
+source_platform = "huggingface"
+source_id = "sartajbhuvaji/Brain-Tumor-Classification"
+source_license = "HuggingFace-Dataset-License"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 12
+image_resolution = "512x512"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 12 of 12 clinical brain MRI slices match exact tumor subtype"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

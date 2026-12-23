@@ -1,0 +1,32 @@
+{
+  "task_id": "forensics-keystroke-acoustic-001",
+  "calibration_text": "these should open still leave against must also use life large day since say",
+  "words": [
+    "the",
+    "with",
+    "face",
+    "turn",
+    "small",
+    "for",
+    "life",
+    "now",
+    "leave",
+    "other",
+    "old",
+    "same",
+    "change",
+    "to",
+    "back"
+  ],
+  "text": "the with face turn small for life now leave other old same change to back",
+  "min_exact_words": 15,
+  "source_video_id": "uGNUzoJk6IQ",
+  "calibration_window_sec": [
+    17.52,
+    23.09
+  ],
+  "target_window_sec": [
+    23.09,
+    28.66
+  ]
+}

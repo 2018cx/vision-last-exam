@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/sport-cueball-leave-001"
+version = "0.1.0"
+description = "High-speed continuous cue-ball spin positioning and final resting (x, y) prediction from mid-approach truncated pro snooker shots"
+keywords = ["vle", "superhuman-vision", "snooker", "cue-ball-spin", "trajectory-prediction", "physics-tracking", "II-B-2", "sport"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
+task_type = "II-B-2"
+modality = "silent_video"
+source_platform = "bilibili"
+source_id = "BV12F4m1u7Bg"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1840x930"
+video_fps = 30
+video_duration_sec = 16.7
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 8 shots have valid normalized [x, y] in [0, 1]^2 with mean Euclidean distance <= 0.08 and max distance <= 0.15 (continuous_score and per-shot distances logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

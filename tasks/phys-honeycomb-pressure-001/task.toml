@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-honeycomb-pressure-001"
+version = "0.1.0"
+description = "Recover paired pressure measurements from a buckled elastomeric honeycomb"
+keywords = ["vle", "vision", "honeycomb-pressure", "III-B-14", "phys"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-14"
+modality = "multi_image"
+source_platform = "zenodo"
+source_id = "10.5281/zenodo.17360233"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 105
+image_resolution = "340x325"
+reward_rule = "Exact one-to-one assignment of 23 measured two-channel pressure records to 23 held-out images."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

@@ -1,0 +1,87 @@
+{
+  "clips": {
+    "1": "authentic",
+    "2": "foley_swapped",
+    "3": "foley_swapped",
+    "4": "foley_swapped",
+    "5": "authentic",
+    "6": "authentic",
+    "7": "authentic",
+    "8": "foley_swapped",
+    "9": "foley_swapped",
+    "10": "authentic"
+  },
+  "details": {
+    "1": {
+      "label": "authentic",
+      "object": "plucked spring-steel wire",
+      "donor": null,
+      "start_sec": 0.6,
+      "end_sec": 3.8
+    },
+    "2": {
+      "label": "foley_swapped",
+      "object": "plastic bottle flip-top cap",
+      "donor": "wire",
+      "start_sec": 4.4,
+      "end_sec": 7.6
+    },
+    "3": {
+      "label": "foley_swapped",
+      "object": "RJ45 ethernet plug and jack",
+      "donor": "velcro",
+      "start_sec": 8.2,
+      "end_sec": 11.4
+    },
+    "4": {
+      "label": "foley_swapped",
+      "object": "heavy plastic equipment-case latch",
+      "donor": "spray",
+      "start_sec": 12.0,
+      "end_sec": 15.2
+    },
+    "5": {
+      "label": "authentic",
+      "object": "liquid aerosol spray bottle",
+      "donor": null,
+      "start_sec": 15.8,
+      "end_sec": 19.0
+    },
+    "6": {
+      "label": "authentic",
+      "object": "multimeter rotary selector dial",
+      "donor": null,
+      "start_sec": 19.6,
+      "end_sec": 22.8
+    },
+    "7": {
+      "label": "authentic",
+      "object": "steel ratcheting crimper pliers",
+      "donor": null,
+      "start_sec": 23.4,
+      "end_sec": 26.6
+    },
+    "8": {
+      "label": "foley_swapped",
+      "object": "woven fabric Velcro pouch flap",
+      "donor": "stapler",
+      "start_sec": 27.2,
+      "end_sec": 30.4
+    },
+    "9": {
+      "label": "foley_swapped",
+      "object": "electrical circuit-breaker toggle",
+      "donor": "spray",
+      "start_sec": 31.0,
+      "end_sec": 34.2
+    },
+    "10": {
+      "label": "authentic",
+      "object": "threaded steel dumbbell star-collar",
+      "donor": null,
+      "start_sec": 34.8,
+      "end_sec": 38.0
+    }
+  },
+  "min_correct": 10
+}

@@ -1,0 +1,37 @@
+{
+  "task_id": "bio-watermelon-ripeness-001",
+  "windows_s": {
+    "melon_1": [
+      0.6,
+      1.333
+    ],
+    "melon_2": [
+      1.933,
+      2.667
+    ],
+    "melon_3": [
+      3.267,
+      4.0
+    ],
+    "melon_4": [
+      4.6,
+      5.333
+    ],
+    "melon_5": [
+      5.933,
+      6.667
+    ],
+    "melon_6": [
+      7.267,
+      8.0
+    ]
+  },
+  "melons": {
+    "melon_1": "ripe",
+    "melon_2": "unripe",
+    "melon_3": "ripe",
+    "melon_4": "unripe",
+    "melon_5": "ripe",
+    "melon_6": "ripe"
+  }
+}

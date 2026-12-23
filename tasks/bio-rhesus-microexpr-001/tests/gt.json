@@ -1,0 +1,115 @@
+{
+  "task_id": "bio-rhesus-microexpr-001",
+  "predictions": {
+    "clip_01": "aggressive_threat",
+    "clip_02": "affiliative_lipsmack",
+    "clip_03": "affiliative_lipsmack",
+    "clip_04": "neutral_non_social",
+    "clip_05": "affiliative_lipsmack",
+    "clip_06": "submissive_grimace",
+    "clip_07": "submissive_grimace",
+    "clip_08": "neutral_non_social",
+    "clip_09": "submissive_grimace",
+    "clip_10": "aggressive_threat",
+    "clip_11": "neutral_non_social",
+    "clip_12": "aggressive_threat"
+  },
+  "clips_meta": [
+    {
+      "clip_id": "clip_01",
+      "label": "aggressive_threat",
+      "source": "thr_open_62H_x2ObQNbJjBs.mp4",
+      "start_s": 1.2,
+      "dur_s": 2.7,
+      "subtype": "open_mouth_threat_62H"
+    },
+    {
+      "clip_id": "clip_02",
+      "label": "affiliative_lipsmack",
+      "source": "aff_lip_57H2_sWsdZ_rQLD8.mp4",
+      "start_s": 0.45,
+      "dur_s": 2.7,
+      "subtype": "lipsmack_57H2"
+    },
+    {
+      "clip_id": "clip_03",
+      "label": "affiliative_lipsmack",
+      "source": "aff_lip_62H_FYM-UAz0oao.mp4",
+      "start_s": 0.9,
+      "dur_s": 2.7,
+      "subtype": "lipsmack_62H"
+    },
+    {
+      "clip_id": "clip_04",
+      "label": "neutral_non_social",
+      "source": "neu_calm_42L_aMEFgkf82Fs.mp4",
+      "start_s": 1.5,
+      "dur_s": 2.7,
+      "subtype": "neutral_42L"
+    },
+    {
+      "clip_id": "clip_05",
+      "label": "affiliative_lipsmack",
+      "source": "aff_lip_57H1_lGfMS5Kvs5Q.mp4",
+      "start_s": 0.02,
+      "dur_s": 2.7,
+      "subtype": "lipsmack_57H1"
+    },
+    {
+      "clip_id": "clip_06",
+      "label": "submissive_grimace",
+      "source": "sub_grim_K00_PXHDm9aOx_I.mp4",
+      "start_s": 2.2,
+      "dur_s": 2.7,
+      "subtype": "fear_grimace_K00"
+    },
+    {
+      "clip_id": "clip_07",
+      "label": "submissive_grimace",
+      "source": "sub_grim_61J_5pyfkXUoS1Y.mp4",
+      "start_s": 0.65,
+      "dur_s": 2.7,
+      "subtype": "fear_grimace_61J"
+    },
+    {
+      "clip_id": "clip_08",
+      "label": "neutral_non_social",
+      "source": "neu_yawn_92D_G6js0LL_3bk.mp4",
+      "start_s": 0.5,
+      "dur_s": 2.7,
+      "subtype": "yawn_92D"
+    },
+    {
+      "clip_id": "clip_09",
+      "label": "submissive_grimace",
+      "source": "sub_grim_44J_BiMYRZnHvik.mp4",
+      "start_s": 2.4,
+      "dur_s": 2.7,
+      "subtype": "fear_grimace_44J"
+    },
+    {
+      "clip_id": "clip_10",
+      "label": "aggressive_threat",
+      "source": "thr_pant_17C_J-WodhCJhK0.mp4",
+      "start_s": 1.6,
+      "dur_s": 2.7,
+      "subtype": "pant_threat_17C"
+    },
+    {
+      "clip_id": "clip_11",
+      "label": "neutral_non_social",
+      "source": "neu_chew_92D_juurfdIHVtE.mp4",
+      "start_s": 2.0,
+      "dur_s": 2.7,
+      "subtype": "chewing_92D"
+    },
+    {
+      "clip_id": "clip_12",
+      "label": "aggressive_threat",
+      "source": "thr_pant_63V_IBIWO3FMvSU.mp4",
+      "start_s": 0.4,
+      "dur_s": 2.7,
+      "subtype": "pant_threat_63V"
+    }
+  ]
+}

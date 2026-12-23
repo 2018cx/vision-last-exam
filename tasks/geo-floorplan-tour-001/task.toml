@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/geo-floorplan-tour-001"
+version = "0.1.0"
+description = "Cross-modal 1-to-1 matching between 8 silent first-person indoor building walkthrough videos and 12 randomly rotated unlabeled architectural floor plans (including 4 near-isomorphic distractors)"
+keywords = ["vle", "superhuman-vision", "architecture", "spatial-reasoning", "floorplan", "indoor-navigation", "3d-to-2d", "D05", "II-B-4", "geo"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D05 Civil & Earth Sciences"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
+task_type = "II-B-4"
+modality = "silent_video"
+source_platform = "github"
+source_id = "Chenkehan21/FloorPlan-VLN"
+source_license = "Apache-2.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "448x448"
+video_fps = 1
+video_duration_sec = 280
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 8/8 silent indoor walkthrough videos are uniquely matched to their exact unlabeled randomly-rotated architectural floor plans out of 12 candidate floor plans (4 distractors)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

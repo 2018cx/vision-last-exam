@@ -1,0 +1,47 @@
+{
+  "task_id": "forensics-av-forgery-001",
+  "windows_s": {
+    "clip_1": [
+      0.6,
+      2.8
+    ],
+    "clip_2": [
+      3.4,
+      5.6
+    ],
+    "clip_3": [
+      6.2,
+      8.4
+    ],
+    "clip_4": [
+      9.0,
+      11.2
+    ],
+    "clip_5": [
+      11.8,
+      14.0
+    ],
+    "clip_6": [
+      14.6,
+      16.8
+    ],
+    "clip_7": [
+      17.4,
+      19.6
+    ],
+    "clip_8": [
+      20.2,
+      22.4
+    ]
+  },
+  "clips": {
+    "clip_1": "forged",
+    "clip_2": "authentic",
+    "clip_3": "forged",
+    "clip_4": "forged",
+    "clip_5": "authentic",
+    "clip_6": "authentic",
+    "clip_7": "authentic",
+    "clip_8": "forged"
+  }
+}

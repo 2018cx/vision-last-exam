@@ -1,0 +1,102 @@
+{
+  "task_id": "med-ecg-auscultation-001",
+  "valid_rhythms": [
+    "normal_sinus_rhythm",
+    "atrial_fibrillation",
+    "sinus_bradycardia",
+    "first_degree_av_block",
+    "mobitz_type_1",
+    "mobitz_type_2",
+    "complete_heart_block",
+    "premature_ventricular_contraction"
+  ],
+  "valid_sync": [
+    "aligned",
+    "early",
+    "late"
+  ],
+  "windows_s": {
+    "clip_1": [
+      0.7,
+      5.5
+    ],
+    "clip_2": [
+      6.2,
+      11.0
+    ],
+    "clip_3": [
+      11.7,
+      16.5
+    ],
+    "clip_4": [
+      17.2,
+      22.0
+    ],
+    "clip_5": [
+      22.7,
+      27.5
+    ],
+    "clip_6": [
+      28.2,
+      33.0
+    ],
+    "clip_7": [
+      33.7,
+      38.5
+    ],
+    "clip_8": [
+      39.2,
+      44.0
+    ]
+  },
+  "clips": {
+    "clip_1": {
+      "rhythm": "mobitz_type_1",
+      "audio_sync": "aligned",
+      "applied_shift_ms": 0,
+      "source_t0_s": 30.25
+    },
+    "clip_2": {
+      "rhythm": "normal_sinus_rhythm",
+      "audio_sync": "early",
+      "applied_shift_ms": -220,
+      "source_t0_s": 2.15
+    },
+    "clip_3": {
+      "rhythm": "complete_heart_block",
+      "audio_sync": "aligned",
+      "applied_shift_ms": 0,
+      "source_t0_s": 44.25
+    },
+    "clip_4": {
+      "rhythm": "sinus_bradycardia",
+      "audio_sync": "late",
+      "applied_shift_ms": 240,
+      "source_t0_s": 16.15
+    },
+    "clip_5": {
+      "rhythm": "premature_ventricular_contraction",
+      "audio_sync": "aligned",
+      "applied_shift_ms": 0,
+      "source_t0_s": 51.25
+    },
+    "clip_6": {
+      "rhythm": "atrial_fibrillation",
+      "audio_sync": "aligned",
+      "applied_shift_ms": 0,
+      "source_t0_s": 9.15
+    },
+    "clip_7": {
+      "rhythm": "mobitz_type_2",
+      "audio_sync": "early",
+      "applied_shift_ms": -220,
+      "source_t0_s": 37.25
+    },
+    "clip_8": {
+      "rhythm": "first_degree_av_block",
+      "audio_sync": "aligned",
+      "applied_shift_ms": 0,
+      "source_t0_s": 23.15
+    }
+  }
+}

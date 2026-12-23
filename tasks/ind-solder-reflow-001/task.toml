@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/ind-solder-reflow-001"
+version = "0.1.0"
+description = "High-magnification Keyence VHX-7000 optical microscopy diagnosis of 10 SMT/through-hole micro-soldering & reflow defect clips across gull-wing, QFN, and through-hole packages"
+keywords = ["vle", "superhuman-vision", "soldering", "smt-reflow", "ipc-a-610", "microscopy", "industrial-qa", "D23", "II-C-2", "ind"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D04 Industrial Engineering"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
+task_type = "II-C-2"
+modality = "silent_video"
+source_platform = "youtube"
+source_id = "m3Ny3j5nH0U"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "640x360"
+video_fps = 30
+video_duration_sec = 25
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 10 of 10 macro soldering clips match both the exact component package type and IPC micro-soldering defect category"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

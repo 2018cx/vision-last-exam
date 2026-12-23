@@ -1,0 +1,70 @@
+{
+  "task_id": "ind-mig-welding-001",
+  "source_video_id": "kmcO0lFfn1k",
+  "welds": [
+    {
+      "weld_id": 1,
+      "start_sec": 0.85,
+      "end_sec": 3.05,
+      "volts": 16.7,
+      "amps": 173,
+      "regime": "too_low_voltage"
+    },
+    {
+      "weld_id": 2,
+      "start_sec": 3.9,
+      "end_sec": 6.1,
+      "volts": 25.5,
+      "amps": 178,
+      "regime": "too_high_voltage"
+    },
+    {
+      "weld_id": 3,
+      "start_sec": 6.95,
+      "end_sec": 9.15,
+      "volts": 21.0,
+      "amps": 173,
+      "regime": "optimal_voltage"
+    },
+    {
+      "weld_id": 4,
+      "start_sec": 10.0,
+      "end_sec": 12.2,
+      "volts": 16.7,
+      "amps": 176,
+      "regime": "too_low_voltage"
+    },
+    {
+      "weld_id": 5,
+      "start_sec": 13.05,
+      "end_sec": 15.25,
+      "volts": 25.2,
+      "amps": 178,
+      "regime": "too_high_voltage"
+    },
+    {
+      "weld_id": 6,
+      "start_sec": 16.1,
+      "end_sec": 18.3,
+      "volts": 21.0,
+      "amps": 172,
+      "regime": "optimal_voltage"
+    },
+    {
+      "weld_id": 7,
+      "start_sec": 19.15,
+      "end_sec": 21.35,
+      "volts": 25.2,
+      "amps": 178,
+      "regime": "too_high_voltage"
+    },
+    {
+      "weld_id": 8,
+      "start_sec": 22.2,
+      "end_sec": 24.4,
+      "volts": 16.7,
+      "amps": 180,
+      "regime": "too_low_voltage"
+    }
+  ]
+}

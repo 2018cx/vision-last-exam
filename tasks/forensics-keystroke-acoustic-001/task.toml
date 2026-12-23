@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/forensics-keystroke-acoustic-001"
+version = "0.1.0"
+description = "Recover 15 random English words typed on an occluded mechanical keyboard using a 14-word acoustic calibration segment, 48 kHz keystroke audio, and lower wrist-edge cues."
+keywords = ["forensics", "acoustic-side-channel", "keystroke-recovery", "audio-visual"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D12 Forensics & Authentication"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
+task_type = "III-A-10"
+modality = "audio_visual"
+source_platform = "youtube"
+source_id = "uGNUzoJk6IQ"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "960x260"
+video_fps = 30
+video_duration_sec = 14.167
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 15/15 target words match exact ground truth in order"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

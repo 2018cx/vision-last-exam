@@ -1,0 +1,178 @@
+{
+  "task": "vle/art-papercut-pattern-002",
+  "answer": {
+    "inner_motif": "flower",
+    "outer_motif": "butterfly",
+    "inner_lobes": 6,
+    "outer_count": 6,
+    "alignment": "between",
+    "join": "wings",
+    "pieces": 1,
+    "wide_end": "wings",
+    "inner_arc": "petals"
+  },
+  "aliases": {
+    "inner_motif": [
+      "blossom",
+      "flower blossom",
+      "six petal flower",
+      "six petaled flower",
+      "six petalled flower",
+      "floral rosette",
+      "花",
+      "花朵",
+      "六瓣花"
+    ],
+    "outer_motif": [
+      "butterflies",
+      "蝴蝶",
+      "蝶"
+    ],
+    "alignment": [
+      "staggered",
+      "offset",
+      "交错",
+      "交錯"
+    ],
+    "join": [
+      "wing",
+      "butterfly wings",
+      "wing tips",
+      "wings to petals",
+      "翅膀",
+      "蝶翼"
+    ],
+    "wide_end": [
+      "wing",
+      "butterfly wings",
+      "butterfly wing",
+      "outer wings",
+      "翅膀",
+      "蝶翼"
+    ],
+    "inner_arc": [
+      "petal",
+      "flower petals",
+      "flower petal",
+      "petal outline",
+      "petal outlines",
+      "花瓣",
+      "花瓣轮廓"
+    ]
+  },
+  "rubric": [
+    {
+      "points": 10,
+      "criterion": "Central subject",
+      "fields": [
+        "inner_motif"
+      ]
+    },
+    {
+      "points": 10,
+      "criterion": "Rim subject",
+      "fields": [
+        "outer_motif"
+      ]
+    },
+    {
+      "points": 10,
+      "criterion": "Main lobes",
+      "fields": [
+        "inner_lobes"
+      ]
+    },
+    {
+      "points": 10,
+      "criterion": "Outer repetitions",
+      "fields": [
+        "outer_count"
+      ]
+    },
+    {
+      "points": 20,
+      "criterion": "Angular offset",
+      "fields": [
+        "alignment"
+      ]
+    },
+    {
+      "points": 10,
+      "criterion": "Contact feature",
+      "fields": [
+        "join"
+      ]
+    },
+    {
+      "points": 10,
+      "criterion": "Physical connectivity",
+      "fields": [
+        "pieces"
+      ]
+    },
+    {
+      "points": 10,
+      "criterion": "Wide end mapping",
+      "fields": [
+        "wide_end"
+      ]
+    },
+    {
+      "points": 10,
+      "criterion": "Inner arc mapping",
+      "fields": [
+        "inner_arc"
+      ]
+    }
+  ],
+  "reasoning": "The six butterflies are offset from the six main petals by half a sector. Their wings connect to the neighboring petals. The wide-end profile mirrors into wings and the interior arcs outline petals.",
+  "evidence": {
+    "channel": "做手工的李姥姥",
+    "title": "原創窗花剪紙《蝴蝶与花》剪紙教學Original paper-cut",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "ranges_zero_based_end_exclusive": [
+      [
+        150,
+        1275
+      ]
+    ],
+    "reveal_frame": 1710,
+    "reveal_seconds": 57,
+    "reference_points": {
+      "reference_image": "answer.png",
+      "image_dimensions": [
+        1920,
+        1080
+      ],
+      "legend": "每个编号表示外圈的一只蝴蝶。",
+      "points_xy_from_top_left": [
+        [
+          749,
+          213
+        ],
+        [
+          1133,
+          205
+        ],
+        [
+          1342,
+          549
+        ],
+        [
+          1131,
+          890
+        ],
+        [
+          747,
+          901
+        ],
+        [
+          538,
+          561
+        ]
+      ]
+    }
+  }
+}

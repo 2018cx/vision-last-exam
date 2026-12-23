@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-pour-volume-002"
+version = "0.1.0"
+description = "Estimate the volume of water poured into a cup from a silent video"
+keywords = ["vle", "superhuman-vision", "fluid-mechanics", "flow-rate-integration", "volume-estimation", "III-B-4", "phys"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-4"
+modality = "silent_video"
+source_platform = "original_capture"
+source_id = "water-pour-001"
+source_license = "Original-Capture-CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1080x1880"
+video_fps = 29.969
+video_duration_sec = 11.512
+reward_rule = "Binary pass if the absolute volume error is at most 10 mL, inclusive."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

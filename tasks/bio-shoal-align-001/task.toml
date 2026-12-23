@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/bio-shoal-align-001"
+version = "0.1.0"
+description = "Align a moving shoal across two unsynchronized edits of a dual-camera recording"
+keywords = ["vle", "vision", "shoal-align", "II-B-7", "bio"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D03 Life Sciences & Agri-Food"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
+task_type = "II-B-7"
+modality = "silent_video"
+source_platform = "huggingface"
+source_id = "vapaau/3D-ZeF/ZebraFish-08"
+source_license = "MIT"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1152x896"
+video_fps = 8
+video_duration_sec = 38
+reward_rule = "All eight front clips and all eight local start frames must match the synchronized camera indices exactly."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

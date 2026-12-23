@@ -1,0 +1,238 @@
+{
+  "bpm": {
+    "A": 83.9,
+    "B": 74,
+    "C": 83.7
+  },
+  "source_platform": "youtube",
+  "source_id": "qRHNGbKBCz4",
+  "measurement": "Coospo chest strap via Pulsoid. Mean of ten BPM values manually transcribed from the video display, not raw ECG. Device latency unknown.",
+  "fps": 60,
+  "intervals": "Zero-based, start inclusive, end exclusive. Sample offsets 30 + 60*k frames for k=0..9.",
+  "max_abs_error_bpm": 3,
+  "max_mae_bpm": 2,
+  "windows": [
+    {
+      "key": "A",
+      "input_seconds": [
+        0,
+        10
+      ],
+      "input_frames": [
+        0,
+        600
+      ],
+      "source_seconds": [
+        854,
+        864
+      ],
+      "source_frames": [
+        51240,
+        51840
+      ],
+      "crop_xywh": [
+        496,
+        0,
+        1080,
+        1080
+      ],
+      "sample_input_frames": [
+        30,
+        90,
+        150,
+        210,
+        270,
+        330,
+        390,
+        450,
+        510,
+        570
+      ],
+      "sample_source_frames": [
+        51270,
+        51330,
+        51390,
+        51450,
+        51510,
+        51570,
+        51630,
+        51690,
+        51750,
+        51810
+      ],
+      "sample_source_seconds": [
+        854.5,
+        855.5,
+        856.5,
+        857.5,
+        858.5,
+        859.5,
+        860.5,
+        861.5,
+        862.5,
+        863.5
+      ],
+      "hr_bpm": [
+        84,
+        85,
+        85,
+        85,
+        85,
+        84,
+        84,
+        83,
+        82,
+        82
+      ],
+      "mean_bpm": 83.9
+    },
+    {
+      "key": "B",
+      "input_seconds": [
+        10,
+        20
+      ],
+      "input_frames": [
+        600,
+        1200
+      ],
+      "source_seconds": [
+        809,
+        819
+      ],
+      "source_frames": [
+        48540,
+        49140
+      ],
+      "crop_xywh": [
+        496,
+        0,
+        1080,
+        1080
+      ],
+      "sample_input_frames": [
+        630,
+        690,
+        750,
+        810,
+        870,
+        930,
+        990,
+        1050,
+        1110,
+        1170
+      ],
+      "sample_source_frames": [
+        48570,
+        48630,
+        48690,
+        48750,
+        48810,
+        48870,
+        48930,
+        48990,
+        49050,
+        49110
+      ],
+      "sample_source_seconds": [
+        809.5,
+        810.5,
+        811.5,
+        812.5,
+        813.5,
+        814.5,
+        815.5,
+        816.5,
+        817.5,
+        818.5
+      ],
+      "hr_bpm": [
+        74,
+        74,
+        74,
+        73,
+        73,
+        74,
+        74,
+        74,
+        75,
+        75
+      ],
+      "mean_bpm": 74
+    },
+    {
+      "key": "C",
+      "input_seconds": [
+        20,
+        30
+      ],
+      "input_frames": [
+        1200,
+        1800
+      ],
+      "source_seconds": [
+        474,
+        484
+      ],
+      "source_frames": [
+        28440,
+        29040
+      ],
+      "crop_xywh": [
+        640,
+        0,
+        1080,
+        1080
+      ],
+      "sample_input_frames": [
+        1230,
+        1290,
+        1350,
+        1410,
+        1470,
+        1530,
+        1590,
+        1650,
+        1710,
+        1770
+      ],
+      "sample_source_frames": [
+        28470,
+        28530,
+        28590,
+        28650,
+        28710,
+        28770,
+        28830,
+        28890,
+        28950,
+        29010
+      ],
+      "sample_source_seconds": [
+        474.5,
+        475.5,
+        476.5,
+        477.5,
+        478.5,
+        479.5,
+        480.5,
+        481.5,
+        482.5,
+        483.5
+      ],
+      "hr_bpm": [
+        83,
+        83,
+        83,
+        83,
+        84,
+        84,
+        84,
+        84,
+        84,
+        85
+      ],
+      "mean_bpm": 83.7
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Stdlib-only verifier for trans-uav-gravity-accel-001."""
+import argparse
+import json
+import math
+import re
+from pathlib import Path
+
+
+def rank_list(vals):
+    order = sorted(range(len(vals)), key=lambda i: vals[i])
+    ranks = [0.0] * len(vals)
+    i = 0
+    while i < len(vals):
+        j = i
+        while j + 1 < len(vals) and vals[order[j + 1]] == vals[order[i]]:
+            j += 1
+        avg_r = (i + j) / 2.0 + 1.0
+        for k in range(i, j + 1):
+            ranks[order[k]] = avg_r
+        i = j + 1
+    return ranks
+
+
+def spearman_rho(x, y):
+    rx, ry = rank_list(x), rank_list(y)
+    mx, my = sum(rx) / len(rx), sum(ry) / len(ry)
+    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    dx = math.sqrt(sum((a - mx) ** 2 for a in rx))
+    dy = math.sqrt(sum((b - my) ** 2 for b in ry))
+    return (num / (dx * dy)) if (dx > 0 and dy > 0) else 0.0
+
+
+def parse_clip_num(k):
+    m = re.search(r"(\d+)", str(k))
+    return str(int(m.group(1))) if m else None
+
+
+def write_out(reward_path: Path, report_path: Path, reward: int, report: dict):
+    reward_path.write_text(f"{reward}\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gt", required=True)
+    ap.add_argument("--pred", required=True)
+    ap.add_argument("--reward", required=True)
+    ap.add_argument("--report", required=True)
+    args = ap.parse_args()
+
+    gt_data = json.loads(Path(args.gt).read_text(encoding="utf-8"))
+    gt_map = gt_data["accelerations_m_s2"]
+    reward_path = Path(args.reward)
+    report_path = Path(args.report)
+
+    pred_file = Path(args.pred)
+    if not pred_file.exists():
+        write_out(reward_path, report_path, 0, {"pass": False, "error": "missing answer.json"})
+        return
+
+    try:
+        raw = json.loads(pred_file.read_text(encoding="utf-8"))
+    except Exception as e:
+        write_out(reward_path, report_path, 0, {"pass": False, "error": f"malformed json: {e}"})
+        return
+
+    if not isinstance(raw, dict):
+        write_out(reward_path, report_path, 0, {"pass": False, "error": "root must be JSON object"})
+        return
+
+    src = raw
+    for k in ("accelerations_m_s2", "predictions", "a_h_p95", "clips"):
+        if k in raw and isinstance(raw[k], dict):
+            src = raw[k]
+            break
+
+    norm_pred = {}
+    for k, v in src.items():
+        ck = parse_clip_num(k)
+        if ck is not None and not isinstance(v, bool) and isinstance(v, (int, float)) and math.isfinite(float(v)) and float(v) >= 0:
+            norm_pred[ck] = float(v)
+
+    if any(ck not in norm_pred for ck in gt_map):
+        missing = [ck for ck in gt_map if ck not in norm_pred]
+        write_out(reward_path, report_path, 0, {"pass": False, "error": f"missing or invalid clips: {missing}"})
+        return
+
+    gt_vals = []
+    pred_vals = []
+    rel_errs = []
+    abs_errs = []
+    within = 0
+    per_clip = {}
+
+    for ck in sorted(gt_map.keys(), key=int):
+        g = float(gt_map[ck])
+        p = float(norm_pred[ck])
+        ae = abs(p - g)
+        re_pct = (ae / g) * 100.0
+        ok = (re_pct <= 20.0) or (ae <= 0.35)
+        if ok:
+            within += 1
+        gt_vals.append(g)
+        pred_vals.append(p)
+        rel_errs.append(re_pct)
+        abs_errs.append(ae)
+        per_clip[ck] = {"gt": g, "pred": p, "abs_err": round(ae, 4), "rel_err_pct": round(re_pct, 2), "within_tol": ok}
+
+    mre = sum(rel_errs) / len(rel_errs)
+    mae = sum(abs_errs) / len(abs_errs)
+    rho = spearman_rho(pred_vals, gt_vals)
+    passed = (mre <= 15.0) and (within == len(gt_map)) and (rho >= 0.90)
+
+    write_out(reward_path, report_path, 1 if passed else 0, {
+        "pass": passed,
+        "mre_pct": round(mre, 2),
+        "mae_m_s2": round(mae, 4),
+        "spearman_rho": round(rho, 4),
+        "clips_within_tol": within,
+        "total": len(gt_vals),
+        "per_clip": per_clip,
+    })
+
+
+if __name__ == "__main__":
+    main()

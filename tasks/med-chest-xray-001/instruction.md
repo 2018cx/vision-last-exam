@@ -1,0 +1,24 @@
+You are given **12 anonymized anterior-posterior clinical chest X-ray radiographs** (`/workspace/cxr_01.png` through `/workspace/cxr_12.png`, each standardized to `768×640`).
+
+Evaluate pulmonary parenchyma transparency, focal lobar consolidation / air bronchograms (classic for bacterial pneumonia), diffuse bilateral interstitial/perihilar infiltrates (classic for viral pneumonia), and clear costophrenic angles (normal) to classify each radiograph into exactly one of the **3 clinical classes** (balanced: 4 cases per class):
+
+- `"bacterial_pneumonia"`
+- `"viral_pneumonia"`
+- `"normal"`
+
+Write `/workspace/answer.json` with the exact schema:
+
+```json
+{
+  "diagnoses": {
+    "cxr_01": "viral_pneumonia",
+    "cxr_02": "bacterial_pneumonia",
+    "...": "...",
+    "cxr_12": "normal"
+  }
+}
+```
+
+Requirements:
+
+- **Reward = 1** if **all 12/12** cases match ground truth; **0** otherwise.

@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/med-fundus-dr-001"
+version = "0.1.0"
+description = "Blind clinical 5-grade Diabetic Retinopathy staging across 10 balanced retinal fundus photographs"
+keywords = ["vle", "superhuman-vision", "clinical-medicine", "ophthalmology", "fundus", "diabetic-retinopathy", "I-B-10", "med"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D02 Clinical Medicine"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-B. Subtle Spatial & Optical Cues"
+task_type = "I-B-10"
+modality = "multi_image"
+source_platform = "huggingface"
+source_id = "youssefedweqd/Diabetic_Retinopathy_Detection:test"
+source_license = "HuggingFace-Dataset-License"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 10
+image_resolution = "1024x683"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 10 of 10 balanced retinal fundus cases match exact ICDR grade (0..4)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/geo-tile-hollow-001"
+version = "0.1.0"
+description = "Tool-conditioned audio-visual classification of 10 ceramic floor/patio tile tapping clips as solid bonded vs hollow debonded"
+keywords = ["vle", "civil-engineering", "hollow-tile", "ndt", "audio-visual", "D05", "III-B-21", "geo"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D05 Civil & Earth Sciences"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-21"
+modality = "audio_visual"
+source_platform = "youtube"
+source_id = "E5routDt4ic+ndBQZvV5x30"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "960x380"
+video_fps = 30
+video_duration_sec = 23.033
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 10 ceramic tile clips are classified accurately as solid or hollow (exact 10/10)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

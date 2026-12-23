@@ -1,0 +1,35 @@
+{
+  "speeds_kmh": {
+    "4": 170,
+    "9": 129,
+    "16": 182,
+    "21": 198,
+    "24": 152
+  },
+  "timestamps_sec": [
+    4,
+    9,
+    16,
+    21,
+    24
+  ],
+  "source_timestamps_sec": [
+    30,
+    35,
+    71,
+    76,
+    79
+  ],
+  "source_frame_ranges_half_open": [
+    [
+      650,
+      975
+    ],
+    [
+      1700,
+      1988
+    ]
+  ],
+  "source_platform": "youtube",
+  "source_id": "zE7Z-NVP91w"
+}

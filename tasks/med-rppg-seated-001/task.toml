@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/med-rppg-seated-001"
+version = "0.1.0"
+description = "Estimate three chest-strap heart rate averages from a seated speaker in motion"
+keywords = ["vle", "superhuman-vision", "subtle-temporal-modulation", "rppg", "I-A-5", "med"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D02 Clinical Medicine"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-A. Subtle Temporal Modulation"
+task_type = "I-A-5"
+modality = "silent_video"
+source_platform = "youtube"
+source_id = "qRHNGbKBCz4"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "face_required_physiological"
+audio_removed = true
+video_resolution = "1080x1080"
+video_fps = 60
+video_duration_sec = 30
+reward_rule = "Binary 1 iff all three absolute errors <= 3 BPM and MAE <= 2 BPM. Otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

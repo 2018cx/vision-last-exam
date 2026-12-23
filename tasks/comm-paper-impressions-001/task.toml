@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/comm-paper-impressions-001"
+version = "0.1.0"
+description = "Recover the line layout and selected handwriting from impressions on underlying sheets of ruled paper"
+keywords = ["vle", "superhuman-vision", "handwriting-recovery", "paper-impressions", "III-B-1", "comm"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-1"
+modality = "silent_video"
+source_platform = "original_capture"
+source_id = "paper-impressions-001"
+source_license = "Original-Capture-CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1080x1920"
+video_fps = 26.38
+video_duration_sec = 100.98
+reward_rule = "Exact match in all four ordered arrays after transcription normalization. Word pairs are scored jointly per line. No partial reward."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

@@ -1,0 +1,1497 @@
+{
+  "task": "vle/med-ctpa-localize-001",
+  "width": 1440,
+  "height": 1920,
+  "frame_count": 574,
+  "fps": 60,
+  "source": "ciCYQWm0VTE",
+  "crop_xywh": [
+    120,
+    36,
+    1440,
+    1920
+  ],
+  "status": "draft_partial_labels_not_clinically_validated",
+  "frame_convention": "Zero-based, inclusive. First/last are task frames. Source endpoints follow presentation order, including the first reversed scroll.",
+  "notes": "All frames of a repeated display share the same reference. Lecture = educator arrow mapped to the unmarked view. Draft = visual extension on nearby planes, pending expert review. Boundary = ignored. Unmarked = no annotation, not confirmed negative. Groups are spans for review, not counts of independent lesions.",
+  "lecture_evidence": [
+    {
+      "frame": 186,
+      "source_frame": 15022,
+      "source_slice": 109,
+      "reference_start": 18184,
+      "reference_end": 18565,
+      "reference_frame": 18374,
+      "points": [
+        [
+          1180,
+          942
+        ]
+      ],
+      "radius_px": 32,
+      "meaning": "右上叶近端，箭头所指的管腔内低亮区"
+    },
+    {
+      "frame": 200,
+      "source_frame": 15036,
+      "source_slice": 112,
+      "reference_start": 18565,
+      "reference_end": 18826,
+      "reference_frame": 18695,
+      "points": [
+        [
+          1124,
+          729
+        ],
+        [
+          1125,
+          805
+        ],
+        [
+          1143,
+          913
+        ]
+      ],
+      "radius_px": 22,
+      "meaning": "右上叶前方分支，三支箭头沿同一段异常排列，任取段内一点"
+    },
+    {
+      "frame": 334,
+      "source_frame": 10511,
+      "source_slice": 155,
+      "reference_start": 18826,
+      "reference_end": 18930,
+      "reference_frame": 18878,
+      "points": [
+        [
+          1035,
+          1087
+        ]
+      ],
+      "radius_px": 24,
+      "meaning": "右下叶近端，亮血管内的暗区"
+    },
+    {
+      "frame": 366,
+      "source_frame": 10543,
+      "source_slice": 172,
+      "reference_start": 18930,
+      "reference_end": 19113,
+      "reference_frame": 19021,
+      "points": [
+        [
+          993,
+          1135
+        ]
+      ],
+      "radius_px": 24,
+      "meaning": "右下叶较远分支，箭头上方的局部低亮区"
+    },
+    {
+      "frame": 551,
+      "source_frame": 17550,
+      "source_slice": 210,
+      "reference_start": 19113,
+      "reference_end": 19273,
+      "reference_frame": 19193,
+      "points": [
+        [
+          1016,
+          1313
+        ]
+      ],
+      "radius_px": 22,
+      "meaning": "更靠下的右下叶细分支，亮边包围的低亮区"
+    }
+  ],
+  "planes": [
+    {
+      "slice": 90,
+      "first": 0,
+      "source_first": 14994,
+      "last": 11,
+      "source_last": 14983,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 91,
+      "first": 12,
+      "source_first": 14982,
+      "last": 22,
+      "source_last": 14972,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 92,
+      "first": 23,
+      "source_first": 14971,
+      "last": 33,
+      "source_last": 14961,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 93,
+      "first": 34,
+      "source_first": 14960,
+      "last": 53,
+      "source_last": 14941,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 94,
+      "first": 54,
+      "source_first": 14940,
+      "last": 63,
+      "source_last": 14931,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 95,
+      "first": 64,
+      "source_first": 14930,
+      "last": 71,
+      "source_last": 14923,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 96,
+      "first": 72,
+      "source_first": 14922,
+      "last": 89,
+      "source_last": 14905,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 97,
+      "first": 90,
+      "source_first": 14904,
+      "last": 93,
+      "source_last": 14901,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 98,
+      "first": 94,
+      "source_first": 14900,
+      "last": 126,
+      "source_last": 14868,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 99,
+      "first": 127,
+      "source_first": 14867,
+      "last": 145,
+      "source_last": 14849,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 100,
+      "first": 146,
+      "source_first": 14848,
+      "last": 154,
+      "source_last": 14840,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 101,
+      "first": 155,
+      "source_first": 14839,
+      "last": 162,
+      "source_last": 14832,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 102,
+      "first": 163,
+      "source_first": 14831,
+      "last": 167,
+      "source_last": 14827,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 103,
+      "first": 168,
+      "source_first": 14826,
+      "last": 170,
+      "source_last": 14824,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 104,
+      "first": 171,
+      "source_first": 14823,
+      "last": 174,
+      "source_last": 14820,
+      "basis": "boundary"
+    },
+    {
+      "slice": 105,
+      "first": 175,
+      "source_first": 14819,
+      "last": 176,
+      "source_last": 14818,
+      "basis": "draft",
+      "points": [
+        [
+          1190,
+          954
+        ]
+      ],
+      "radius_px": 30
+    },
+    {
+      "slice": 106,
+      "first": 177,
+      "source_first": 15013,
+      "last": 178,
+      "source_last": 15014,
+      "basis": "draft",
+      "points": [
+        [
+          1190,
+          956
+        ]
+      ],
+      "radius_px": 30
+    },
+    {
+      "slice": 107,
+      "first": 179,
+      "source_first": 15015,
+      "last": 182,
+      "source_last": 15018,
+      "basis": "draft",
+      "points": [
+        [
+          1190,
+          952
+        ]
+      ],
+      "radius_px": 30
+    },
+    {
+      "slice": 108,
+      "first": 183,
+      "source_first": 15019,
+      "last": 184,
+      "source_last": 15020,
+      "basis": "draft",
+      "points": [
+        [
+          1187,
+          952
+        ]
+      ],
+      "radius_px": 30
+    },
+    {
+      "slice": 109,
+      "first": 185,
+      "source_first": 15021,
+      "last": 187,
+      "source_last": 15023,
+      "basis": "lecture",
+      "points": [
+        [
+          1180,
+          942
+        ]
+      ],
+      "radius_px": 32
+    },
+    {
+      "slice": 110,
+      "first": 188,
+      "source_first": 15024,
+      "last": 191,
+      "source_last": 15027,
+      "basis": "draft",
+      "points": [
+        [
+          1180,
+          942
+        ],
+        [
+          1159,
+          939
+        ],
+        [
+          1142,
+          914
+        ]
+      ],
+      "radius_px": 30
+    },
+    {
+      "slice": 111,
+      "first": 192,
+      "source_first": 15028,
+      "last": 195,
+      "source_last": 15031,
+      "basis": "draft",
+      "points": [
+        [
+          1128,
+          748
+        ],
+        [
+          1127,
+          806
+        ],
+        [
+          1149,
+          885
+        ],
+        [
+          1160,
+          925
+        ]
+      ],
+      "radius_px": 30
+    },
+    {
+      "slice": 112,
+      "first": 196,
+      "source_first": 15032,
+      "last": 206,
+      "source_last": 15042,
+      "basis": "lecture",
+      "points": [
+        [
+          1124,
+          729
+        ],
+        [
+          1125,
+          805
+        ],
+        [
+          1143,
+          913
+        ]
+      ],
+      "radius_px": 22
+    },
+    {
+      "slice": 113,
+      "first": 207,
+      "source_first": 15043,
+      "last": 216,
+      "source_last": 15052,
+      "basis": "draft",
+      "points": [
+        [
+          1129,
+          697
+        ],
+        [
+          1126,
+          750
+        ],
+        [
+          1125,
+          796
+        ]
+      ],
+      "radius_px": 30
+    },
+    {
+      "slice": 114,
+      "first": 217,
+      "source_first": 15053,
+      "last": 224,
+      "source_last": 15060,
+      "basis": "draft",
+      "points": [
+        [
+          1128,
+          689
+        ],
+        [
+          1129,
+          722
+        ]
+      ],
+      "radius_px": 30
+    },
+    {
+      "slice": 115,
+      "first": 225,
+      "source_first": 15061,
+      "last": 232,
+      "source_last": 15068,
+      "basis": "boundary"
+    },
+    {
+      "slice": 116,
+      "first": 233,
+      "source_first": 15069,
+      "last": 244,
+      "source_last": 15080,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 117,
+      "first": 245,
+      "source_first": 15081,
+      "last": 249,
+      "source_last": 15085,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 118,
+      "first": 250,
+      "source_first": 15086,
+      "last": 252,
+      "source_last": 15088,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 119,
+      "first": 253,
+      "source_first": 15089,
+      "last": 254,
+      "source_last": 15090,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 120,
+      "first": 255,
+      "source_first": 15091,
+      "last": 258,
+      "source_last": 15094,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 121,
+      "first": 259,
+      "source_first": 15095,
+      "last": 262,
+      "source_last": 15098,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 122,
+      "first": 263,
+      "source_first": 15099,
+      "last": 265,
+      "source_last": 15101,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 123,
+      "first": 266,
+      "source_first": 15102,
+      "last": 272,
+      "source_last": 15108,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 124,
+      "first": 273,
+      "source_first": 15109,
+      "last": 284,
+      "source_last": 15120,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 125,
+      "first": 285,
+      "source_first": 15121,
+      "last": 298,
+      "source_last": 15134,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 126,
+      "first": 299,
+      "source_first": 10476,
+      "last": 299,
+      "source_last": 10476,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 127,
+      "first": 300,
+      "source_first": 10477,
+      "last": 300,
+      "source_last": 10477,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 128,
+      "first": 301,
+      "source_first": 10478,
+      "last": 301,
+      "source_last": 10478,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 129,
+      "first": 302,
+      "source_first": 10479,
+      "last": 302,
+      "source_last": 10479,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 130,
+      "first": 303,
+      "source_first": 10480,
+      "last": 304,
+      "source_last": 10481,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 131,
+      "first": 305,
+      "source_first": 10482,
+      "last": 305,
+      "source_last": 10482,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 132,
+      "first": 306,
+      "source_first": 10483,
+      "last": 306,
+      "source_last": 10483,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 133,
+      "first": 307,
+      "source_first": 10484,
+      "last": 307,
+      "source_last": 10484,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 134,
+      "first": 308,
+      "source_first": 10485,
+      "last": 308,
+      "source_last": 10485,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 135,
+      "first": 309,
+      "source_first": 10486,
+      "last": 309,
+      "source_last": 10486,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 136,
+      "first": 310,
+      "source_first": 10487,
+      "last": 310,
+      "source_last": 10487,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 137,
+      "first": 311,
+      "source_first": 10488,
+      "last": 311,
+      "source_last": 10488,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 138,
+      "first": 312,
+      "source_first": 10489,
+      "last": 312,
+      "source_last": 10489,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 139,
+      "first": 313,
+      "source_first": 10490,
+      "last": 313,
+      "source_last": 10490,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 140,
+      "first": 314,
+      "source_first": 10491,
+      "last": 314,
+      "source_last": 10491,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 141,
+      "first": 315,
+      "source_first": 10492,
+      "last": 315,
+      "source_last": 10492,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 142,
+      "first": 316,
+      "source_first": 10493,
+      "last": 316,
+      "source_last": 10493,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 143,
+      "first": 317,
+      "source_first": 10494,
+      "last": 317,
+      "source_last": 10494,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 144,
+      "first": 318,
+      "source_first": 10495,
+      "last": 318,
+      "source_last": 10495,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 145,
+      "first": 319,
+      "source_first": 10496,
+      "last": 320,
+      "source_last": 10497,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 146,
+      "first": 321,
+      "source_first": 10498,
+      "last": 322,
+      "source_last": 10499,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 147,
+      "first": 323,
+      "source_first": 10500,
+      "last": 323,
+      "source_last": 10500,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 148,
+      "first": 324,
+      "source_first": 10501,
+      "last": 324,
+      "source_last": 10501,
+      "basis": "boundary"
+    },
+    {
+      "slice": 149,
+      "first": 325,
+      "source_first": 10502,
+      "last": 326,
+      "source_last": 10503,
+      "basis": "draft",
+      "points": [
+        [
+          1034,
+          1051
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 150,
+      "first": 327,
+      "source_first": 10504,
+      "last": 328,
+      "source_last": 10505,
+      "basis": "draft",
+      "points": [
+        [
+          1034,
+          1055
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 151,
+      "first": 329,
+      "source_first": 10506,
+      "last": 329,
+      "source_last": 10506,
+      "basis": "draft",
+      "points": [
+        [
+          1034,
+          1060
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 152,
+      "first": 330,
+      "source_first": 10507,
+      "last": 331,
+      "source_last": 10508,
+      "basis": "draft",
+      "points": [
+        [
+          1033,
+          1065
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 153,
+      "first": 332,
+      "source_first": 10509,
+      "last": 332,
+      "source_last": 10509,
+      "basis": "draft",
+      "points": [
+        [
+          1033,
+          1074
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 154,
+      "first": 333,
+      "source_first": 10510,
+      "last": 333,
+      "source_last": 10510,
+      "basis": "draft",
+      "points": [
+        [
+          1035,
+          1081
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 155,
+      "first": 334,
+      "source_first": 10511,
+      "last": 335,
+      "source_last": 10512,
+      "basis": "lecture",
+      "points": [
+        [
+          1035,
+          1087
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 156,
+      "first": 336,
+      "source_first": 10513,
+      "last": 338,
+      "source_last": 10515,
+      "basis": "draft",
+      "points": [
+        [
+          1036,
+          1092
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 157,
+      "first": 339,
+      "source_first": 10516,
+      "last": 339,
+      "source_last": 10516,
+      "basis": "draft",
+      "points": [
+        [
+          1035,
+          1098
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 158,
+      "first": 340,
+      "source_first": 10517,
+      "last": 341,
+      "source_last": 10518,
+      "basis": "draft",
+      "points": [
+        [
+          1035,
+          1102
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 159,
+      "first": 342,
+      "source_first": 10519,
+      "last": 342,
+      "source_last": 10519,
+      "basis": "draft",
+      "points": [
+        [
+          1034,
+          1107
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 160,
+      "first": 343,
+      "source_first": 10520,
+      "last": 344,
+      "source_last": 10521,
+      "basis": "draft",
+      "points": [
+        [
+          1034,
+          1110
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 161,
+      "first": 345,
+      "source_first": 10522,
+      "last": 346,
+      "source_last": 10523,
+      "basis": "draft",
+      "points": [
+        [
+          1034,
+          1116
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 162,
+      "first": 347,
+      "source_first": 10524,
+      "last": 348,
+      "source_last": 10525,
+      "basis": "draft",
+      "points": [
+        [
+          1030,
+          1118
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 163,
+      "first": 349,
+      "source_first": 10526,
+      "last": 350,
+      "source_last": 10527,
+      "basis": "draft",
+      "points": [
+        [
+          1025,
+          1120
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 164,
+      "first": 351,
+      "source_first": 10528,
+      "last": 352,
+      "source_last": 10529,
+      "basis": "draft",
+      "points": [
+        [
+          1018,
+          1122
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 165,
+      "first": 353,
+      "source_first": 10530,
+      "last": 355,
+      "source_last": 10532,
+      "basis": "draft",
+      "points": [
+        [
+          1014,
+          1123
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 166,
+      "first": 356,
+      "source_first": 10533,
+      "last": 356,
+      "source_last": 10533,
+      "basis": "draft",
+      "points": [
+        [
+          1010,
+          1125
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 167,
+      "first": 357,
+      "source_first": 10534,
+      "last": 358,
+      "source_last": 10535,
+      "basis": "draft",
+      "points": [
+        [
+          1008,
+          1124
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 168,
+      "first": 359,
+      "source_first": 10536,
+      "last": 359,
+      "source_last": 10536,
+      "basis": "draft",
+      "points": [
+        [
+          1007,
+          1124
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 169,
+      "first": 360,
+      "source_first": 10537,
+      "last": 361,
+      "source_last": 10538,
+      "basis": "draft",
+      "points": [
+        [
+          1003,
+          1126
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 170,
+      "first": 362,
+      "source_first": 10539,
+      "last": 363,
+      "source_last": 10540,
+      "basis": "draft",
+      "points": [
+        [
+          1000,
+          1129
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 171,
+      "first": 364,
+      "source_first": 10541,
+      "last": 365,
+      "source_last": 10542,
+      "basis": "draft",
+      "points": [
+        [
+          996,
+          1132
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 172,
+      "first": 366,
+      "source_first": 10543,
+      "last": 367,
+      "source_last": 10544,
+      "basis": "lecture",
+      "points": [
+        [
+          993,
+          1135
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 173,
+      "first": 368,
+      "source_first": 10545,
+      "last": 368,
+      "source_last": 10545,
+      "basis": "draft",
+      "points": [
+        [
+          990,
+          1134
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 174,
+      "first": 369,
+      "source_first": 10546,
+      "last": 372,
+      "source_last": 10549,
+      "basis": "boundary"
+    },
+    {
+      "slice": 175,
+      "first": 373,
+      "source_first": 10550,
+      "last": 373,
+      "source_last": 10550,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 176,
+      "first": 374,
+      "source_first": 10551,
+      "last": 374,
+      "source_last": 10551,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 177,
+      "first": 375,
+      "source_first": 10552,
+      "last": 375,
+      "source_last": 10552,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 178,
+      "first": 376,
+      "source_first": 10553,
+      "last": 377,
+      "source_last": 10554,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 179,
+      "first": 378,
+      "source_first": 10555,
+      "last": 378,
+      "source_last": 10555,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 180,
+      "first": 379,
+      "source_first": 10556,
+      "last": 380,
+      "source_last": 10557,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 181,
+      "first": 381,
+      "source_first": 10558,
+      "last": 381,
+      "source_last": 10558,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 182,
+      "first": 382,
+      "source_first": 10559,
+      "last": 383,
+      "source_last": 10560,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 183,
+      "first": 384,
+      "source_first": 10561,
+      "last": 385,
+      "source_last": 10562,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 184,
+      "first": 386,
+      "source_first": 10563,
+      "last": 387,
+      "source_last": 10564,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 185,
+      "first": 388,
+      "source_first": 10565,
+      "last": 389,
+      "source_last": 10566,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 186,
+      "first": 390,
+      "source_first": 10567,
+      "last": 391,
+      "source_last": 10568,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 187,
+      "first": 392,
+      "source_first": 10569,
+      "last": 393,
+      "source_last": 10570,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 188,
+      "first": 394,
+      "source_first": 10571,
+      "last": 395,
+      "source_last": 10572,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 189,
+      "first": 396,
+      "source_first": 10573,
+      "last": 397,
+      "source_last": 10574,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 190,
+      "first": 398,
+      "source_first": 10575,
+      "last": 399,
+      "source_last": 10576,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 191,
+      "first": 400,
+      "source_first": 10577,
+      "last": 402,
+      "source_last": 10579,
+      "basis": "unmarked"
+    },
+    {
+      "slice": 192,
+      "first": 403,
+      "source_first": 10580,
+      "last": 404,
+      "source_last": 10581,
+      "basis": "boundary"
+    },
+    {
+      "slice": 193,
+      "first": 405,
+      "source_first": 10582,
+      "last": 407,
+      "source_last": 10584,
+      "basis": "draft",
+      "points": [
+        [
+          1037,
+          1251
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 194,
+      "first": 408,
+      "source_first": 17407,
+      "last": 416,
+      "source_last": 17415,
+      "basis": "draft",
+      "points": [
+        [
+          1037,
+          1256
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 195,
+      "first": 417,
+      "source_first": 17416,
+      "last": 423,
+      "source_last": 17422,
+      "basis": "draft",
+      "points": [
+        [
+          1037,
+          1262
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 196,
+      "first": 424,
+      "source_first": 17423,
+      "last": 439,
+      "source_last": 17438,
+      "basis": "draft",
+      "points": [
+        [
+          1037,
+          1269
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 197,
+      "first": 440,
+      "source_first": 17439,
+      "last": 445,
+      "source_last": 17444,
+      "basis": "draft",
+      "points": [
+        [
+          1034,
+          1274
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 198,
+      "first": 446,
+      "source_first": 17445,
+      "last": 451,
+      "source_last": 17450,
+      "basis": "draft",
+      "points": [
+        [
+          1033,
+          1280
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 199,
+      "first": 452,
+      "source_first": 17451,
+      "last": 456,
+      "source_last": 17455,
+      "basis": "draft",
+      "points": [
+        [
+          1030,
+          1285
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 200,
+      "first": 457,
+      "source_first": 17456,
+      "last": 464,
+      "source_last": 17463,
+      "basis": "draft",
+      "points": [
+        [
+          1029,
+          1288
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 201,
+      "first": 465,
+      "source_first": 17464,
+      "last": 474,
+      "source_last": 17473,
+      "basis": "draft",
+      "points": [
+        [
+          1030,
+          1292
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 202,
+      "first": 475,
+      "source_first": 17474,
+      "last": 481,
+      "source_last": 17480,
+      "basis": "draft",
+      "points": [
+        [
+          1030,
+          1297
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 203,
+      "first": 482,
+      "source_first": 17481,
+      "last": 488,
+      "source_last": 17487,
+      "basis": "draft",
+      "points": [
+        [
+          1030,
+          1300
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 204,
+      "first": 489,
+      "source_first": 17488,
+      "last": 493,
+      "source_last": 17492,
+      "basis": "draft",
+      "points": [
+        [
+          1030,
+          1304
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 205,
+      "first": 494,
+      "source_first": 17493,
+      "last": 502,
+      "source_last": 17501,
+      "basis": "draft",
+      "points": [
+        [
+          1030,
+          1308
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 206,
+      "first": 503,
+      "source_first": 17502,
+      "last": 507,
+      "source_last": 17506,
+      "basis": "draft",
+      "points": [
+        [
+          1028,
+          1312
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 207,
+      "first": 508,
+      "source_first": 17507,
+      "last": 534,
+      "source_last": 17533,
+      "basis": "draft",
+      "points": [
+        [
+          1027,
+          1314
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 208,
+      "first": 535,
+      "source_first": 17534,
+      "last": 540,
+      "source_last": 17539,
+      "basis": "draft",
+      "points": [
+        [
+          1027,
+          1316
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 209,
+      "first": 541,
+      "source_first": 17540,
+      "last": 547,
+      "source_last": 17546,
+      "basis": "draft",
+      "points": [
+        [
+          1022,
+          1315
+        ]
+      ],
+      "radius_px": 24
+    },
+    {
+      "slice": 210,
+      "first": 548,
+      "source_first": 17547,
+      "last": 557,
+      "source_last": 17556,
+      "basis": "lecture",
+      "points": [
+        [
+          1016,
+          1313
+        ]
+      ],
+      "radius_px": 22
+    },
+    {
+      "slice": 211,
+      "first": 558,
+      "source_first": 17557,
+      "last": 573,
+      "source_last": 17572,
+      "basis": "boundary"
+    }
+  ],
+  "provisional_min_f1": 0.8
+}

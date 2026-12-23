@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-photoelastic-stress-001"
+version = "0.1.0"
+description = "Ordering 8 shuffled crossed-polarizer photoelastic macro samples of a V-notched beam by strictly ascending applied bending load"
+keywords = ["vle", "photoelasticity", "birefringence", "stress-concentration", "physical-sciences", "D01", "I-B-10", "phys"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-B. Subtle Spatial & Optical Cues"
+task_type = "I-B-10"
+modality = "silent_video"
+source_platform = "youtube"
+source_id = "vDZ5yISiADM"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "800x360"
+video_fps = 30
+video_duration_sec = 13.7
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 8 photoelastic stress samples are ordered in exact ascending load (Kendall tau logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

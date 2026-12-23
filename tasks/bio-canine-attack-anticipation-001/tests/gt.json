@@ -1,0 +1,79 @@
+{
+  "task_id": "bio-canine-attack-anticipation-001",
+  "predictions": {
+    "clip_01": "attack_snap",
+    "clip_02": "no_attack",
+    "clip_03": "attack_snap",
+    "clip_04": "no_attack",
+    "clip_05": "no_attack",
+    "clip_06": "attack_snap",
+    "clip_07": "attack_snap",
+    "clip_08": "no_attack"
+  },
+  "clips_meta": [
+    {
+      "clip_id": "clip_01",
+      "label": "attack_snap",
+      "source": "canine_b2/dog_b2_judy_food_03-jjh_be0M.f134.mp4",
+      "start_s": 70.0,
+      "dur_s": 5.0,
+      "outcome_notes": "rigid_over_bowl_lunges_at_75.63s"
+    },
+    {
+      "clip_id": "clip_02",
+      "label": "no_attack",
+      "source": "canine_b2/dog_b2_sophia_-vham9opo3I.mp4",
+      "start_s": 16.5,
+      "dur_s": 5.0,
+      "outcome_notes": "focused_eating_hand_on_bowl_zero_snap"
+    },
+    {
+      "clip_id": "clip_03",
+      "label": "attack_snap",
+      "source": "canine_b3/dog_lilo_56s_DS9OsOH-bPw.mp4",
+      "start_s": 15.1,
+      "dur_s": 5.0,
+      "outcome_notes": "freezes_under_hand_snaps_at_20.62s"
+    },
+    {
+      "clip_id": "clip_04",
+      "label": "no_attack",
+      "source": "dog_08_mable_GJ4FCVib8Fs.f135.mp4",
+      "start_s": 58.0,
+      "dur_s": 5.0,
+      "outcome_notes": "hand_pushes_bowl_wags_tail_calmly"
+    },
+    {
+      "clip_id": "clip_05",
+      "label": "no_attack",
+      "source": "csd_food_mild_NI-IehDKDLM.mp4",
+      "start_s": 1.5,
+      "dur_s": 5.0,
+      "outcome_notes": "whale_eye_freeze_then_retreats_calmly_at_7.45s"
+    },
+    {
+      "clip_id": "clip_06",
+      "label": "attack_snap",
+      "source": "dog_01_severe_AXqrL0b_RY4.mp4",
+      "start_s": 3.6,
+      "dur_s": 5.0,
+      "outcome_notes": "freezes_glances_bites_at_9.02s"
+    },
+    {
+      "clip_id": "clip_07",
+      "label": "attack_snap",
+      "source": "dog_02_guard__Cgk5xPit_o.mp4",
+      "start_s": 9.0,
+      "dur_s": 5.0,
+      "outcome_notes": "stiffens_drops_snaps_at_14.49s"
+    },
+    {
+      "clip_id": "clip_08",
+      "label": "no_attack",
+      "source": "dog_05_dutch_f-hd-qwIRIM.mp4",
+      "start_s": 26.8,
+      "dur_s": 5.0,
+      "outcome_notes": "assess_a_hand_touches_bowl_yields_calmly"
+    }
+  ]
+}

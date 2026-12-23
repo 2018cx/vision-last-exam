@@ -1,0 +1,105 @@
+{
+  "task": "vle/comm-airwrite-kanji-001",
+  "text": "明針知林読",
+  "variants": {
+    "針": [
+      "针"
+    ],
+    "読": [
+      "读",
+      "讀"
+    ]
+  },
+  "evidence": [
+    {
+      "index": 1,
+      "character": "明",
+      "round": 5,
+      "source_start_frame": 6002,
+      "source_end_exclusive": 6196,
+      "source_sec": [
+        200.267,
+        206.74
+      ],
+      "answer_sec": 209.25,
+      "task_start_frame": 0,
+      "task_end_exclusive": 194,
+      "task_sec": [
+        0.0,
+        6.473
+      ]
+    },
+    {
+      "index": 2,
+      "character": "針",
+      "round": 4,
+      "source_start_frame": 4873,
+      "source_end_exclusive": 5117,
+      "source_sec": [
+        162.596,
+        170.737
+      ],
+      "answer_sec": 173.55,
+      "task_start_frame": 206,
+      "task_end_exclusive": 450,
+      "task_sec": [
+        6.874,
+        15.015
+      ]
+    },
+    {
+      "index": 3,
+      "character": "知",
+      "round": 2,
+      "source_start_frame": 2772,
+      "source_end_exclusive": 2945,
+      "source_sec": [
+        92.492,
+        98.265
+      ],
+      "answer_sec": 99.8,
+      "task_start_frame": 462,
+      "task_end_exclusive": 635,
+      "task_sec": [
+        15.415,
+        21.188
+      ]
+    },
+    {
+      "index": 4,
+      "character": "林",
+      "round": 1,
+      "source_start_frame": 1743,
+      "source_end_exclusive": 1914,
+      "source_sec": [
+        58.158,
+        63.864
+      ],
+      "answer_sec": 65.12,
+      "task_start_frame": 647,
+      "task_end_exclusive": 818,
+      "task_sec": [
+        21.588,
+        27.294
+      ]
+    },
+    {
+      "index": 5,
+      "character": "読",
+      "round": 3,
+      "source_start_frame": 3781,
+      "source_end_exclusive": 4019,
+      "source_sec": [
+        126.159,
+        134.101
+      ],
+      "answer_sec": 136.3,
+      "task_start_frame": 830,
+      "task_end_exclusive": 1068,
+      "task_sec": [
+        27.694,
+        35.636
+      ]
+    }
+  ]
+}

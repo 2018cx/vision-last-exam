@@ -1,0 +1,55 @@
+{
+  "speeds_kmh": {
+    "12": 71,
+    "17": 26,
+    "22": 107,
+    "27": 62,
+    "32": 54
+  },
+  "timestamps_sec": [
+    12,
+    17,
+    22,
+    27,
+    32
+  ],
+  "source_timestamps_sec": [
+    511.745,
+    556.506,
+    207.657,
+    592.992,
+    481.748
+  ],
+  "source_frame_ranges_half_open": [
+    [
+      30555,
+      30855
+    ],
+    [
+      33239,
+      33539
+    ],
+    [
+      12329,
+      12629
+    ],
+    [
+      35426,
+      35726
+    ],
+    [
+      28758,
+      29058
+    ]
+  ],
+  "source_frames_zero_based": [
+    30674,
+    33357,
+    12447,
+    35544,
+    28876
+  ],
+  "source_platform": "youtube",
+  "source_id": "p532u9M8jFM",
+  "measurement": "Recorded radar display in km/h at the designated video frame."
+}

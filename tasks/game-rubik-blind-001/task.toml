@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/game-rubik-blind-001"
+version = "0.1.0"
+description = "3D non-Abelian Rubik's cube blind state tracking with 100% cube-body occlusion (hands-only kinematic tracking)"
+keywords = ["vle", "superhuman-vision", "identity-tracking", "rubiks-cube", "3d-state-tracking", "blind-tracking", "hands-only", "II-A-4", "game"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D08 Games & Magic"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-A. High-Density Discrete Identity Tracking"
+task_type = "II-A-4"
+modality = "silent_video"
+source_platform = "bilibili"
+source_id = "BV1U1421R7fW"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "480x360"
+video_fps = 30
+video_duration_sec = 23.9
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 9 cells of the 3x3 bottom (D) face grid exactly match ground truth (continuous matched_cells/9 logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

@@ -1,0 +1,162 @@
+{
+  "task": "vle/art-papercut-count-001",
+  "answer": {
+    "layers": 16,
+    "layers_per_shape": 2,
+    "first_round": 8,
+    "products_per_shape": 2,
+    "solid": 8,
+    "frames": 8,
+    "total": 16
+  },
+  "aliases": {},
+  "rubric": [
+    {
+      "points": 20,
+      "criterion": "First round",
+      "fields": [
+        "first_round"
+      ]
+    },
+    {
+      "points": 10,
+      "criterion": "Layer count",
+      "fields": [
+        "layers"
+      ]
+    },
+    {
+      "points": 10,
+      "criterion": "Fold pairing",
+      "fields": [
+        "layers_per_shape"
+      ]
+    },
+    {
+      "points": 15,
+      "criterion": "Solid pieces",
+      "fields": [
+        "solid"
+      ]
+    },
+    {
+      "points": 15,
+      "criterion": "Hollow frames",
+      "fields": [
+        "frames"
+      ]
+    },
+    {
+      "points": 20,
+      "criterion": "Final count and consistency",
+      "fields": [
+        "total"
+      ],
+      "sum_of": [
+        "solid",
+        "frames"
+      ]
+    },
+    {
+      "points": 10,
+      "criterion": "Products per intermediate shape",
+      "fields": [
+        "products_per_shape"
+      ]
+    }
+  ],
+  "reasoning": "Four halvings give 16 layers. Fold-connected pairs yield 8 shapes. Each produces a solid center and a frame. The source at 106 s shows only seven distinguishable outlines and cannot certify stack continuity. This task uses the explicit no-loss assumption. The final display independently shows eight centers and eight frames.",
+  "evidence": {
+    "channel": "My Cosy Cottage By The Sea",
+    "title": "Make Paper Heart Confetti, the Fastest Way! 💕💕💕Easy Papercraft Valentine or Wedding Project",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "ranges_zero_based_end_exclusive": [
+      [
+        0,
+        2235
+      ],
+      [
+        3681,
+        4192
+      ]
+    ],
+    "reveal_frame": 6660,
+    "reveal_seconds": 222,
+    "reference_points": {
+      "reference_image": "answer.png",
+      "image_dimensions": [
+        1920,
+        1080
+      ],
+      "legend": "1–8 是实心，9–16 是空心框。数字落在框中心的留空处。",
+      "points_xy_from_top_left": [
+        [
+          885,
+          192
+        ],
+        [
+          493,
+          344
+        ],
+        [
+          879,
+          352
+        ],
+        [
+          471,
+          493
+        ],
+        [
+          555,
+          649
+        ],
+        [
+          1079,
+          585
+        ],
+        [
+          572,
+          756
+        ],
+        [
+          1252,
+          777
+        ],
+        [
+          666,
+          254
+        ],
+        [
+          1060,
+          243
+        ],
+        [
+          1203,
+          429
+        ],
+        [
+          670,
+          478
+        ],
+        [
+          911,
+          499
+        ],
+        [
+          1299,
+          617
+        ],
+        [
+          759,
+          726
+        ],
+        [
+          1001,
+          749
+        ]
+      ]
+    }
+  }
+}

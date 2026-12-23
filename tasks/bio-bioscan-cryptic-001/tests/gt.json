@@ -1,0 +1,41 @@
+{
+  "predictions": {
+    "q_01": "C",
+    "q_02": "A",
+    "q_03": "B",
+    "q_04": "A",
+    "q_05": "C",
+    "q_06": "B",
+    "q_07": "B",
+    "q_08": "C",
+    "q_09": "A"
+  },
+  "groups": {
+    "A": {"species": "Dinotrema Malaise4777", "dna_bin": "BOLD:ACT4777"},
+    "B": {"species": "Dinotrema Malaise4203", "dna_bin": "BOLD:ACT4203"},
+    "C": {"species": "Dinotrema Malaise6952", "dna_bin": "BOLD:AER6952"}
+  },
+  "source_processids": {
+    "A_1": "CRBAD1691-23",
+    "A_2": "CRBAA9815-22",
+    "A_3": "CRBAA10451-22",
+    "A_4": "CRBLA20174-22",
+    "B_1": "CRPEA36089-21",
+    "B_2": "CRBLA244-22",
+    "B_3": "CRPEB7568-21",
+    "B_4": "CRPEA25802-21",
+    "C_1": "CRQUA16270-22",
+    "C_2": "CRQUA14632-22",
+    "C_3": "CRQUA11297-22",
+    "C_4": "CRQUC2309-23",
+    "q_01": "CRQUA4228-22",
+    "q_02": "CRBAA13369-22",
+    "q_03": "CRPEA13624-21",
+    "q_04": "CRBLA31564-22",
+    "q_05": "CRQUA8629-22",
+    "q_06": "CRCEA23523-22",
+    "q_07": "CRPEA43915-21",
+    "q_08": "CRQUA3940-22",
+    "q_09": "CRBLA20028-22"
+  }
+}

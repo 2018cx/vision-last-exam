@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/sport-tennis-serve-001"
+version = "0.1.0"
+description = "Early-truncated Full-HD (1920x980) real indoor tennis serve video + 48kHz native court audio predicting Hawk-Eye far-court bounce coordinates before ball landing"
+keywords = ["vle", "superhuman-vision", "competitive-sports", "tennis", "video-audio", "hawk-eye", "D07", "II-B-5", "sport"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
+task_type = "II-B-5"
+modality = "audio_visual"
+source_platform = "bilibili"
+source_id = "BV16R4y1s7kH"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "1920x980"
+video_fps = 30
+video_duration_sec = 17.63
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 8 of 8 early-truncated indoor tennis serves predict the exact far-court bounce pixel [x, y] within 40.0 px Euclidean distance"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-windtunnel-wake-001"
+version = "0.1.0"
+description = "Inverting hidden upstream airfoil aerodynamic configuration and stall state from occluded wind-tunnel downstream smoke wakes"
+keywords = ["vle", "superhuman-vision", "inverse-physics", "aerodynamics", "wind-tunnel-wake", "III-B-3", "phys"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-3"
+modality = "silent_video"
+source_platform = "bilibili"
+source_id = "BV1ps411G74s"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "480x360"
+video_fps = 20
+video_duration_sec = 24
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 6 masked wind-tunnel wake cases exactly match ground truth (continuous matched/6 logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

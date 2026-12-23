@@ -1,0 +1,33 @@
+{
+  "cases": {
+    "1": "high_lift_flap",
+    "2": "stalled_plain",
+    "3": "zero_lift_flap",
+    "4": "attached_lift_plain",
+    "5": "stalled_plain",
+    "6": "zero_lift_plain"
+  },
+  "valid_labels": [
+    "zero_lift_plain",
+    "zero_lift_flap",
+    "attached_lift_plain",
+    "high_lift_flap",
+    "stalled_plain"
+  ],
+  "clip_sources": {
+    "1": { "label": "high_lift_flap", "source_start_sec": 295.5, "source_end_sec": 298.5, "naca_card": "The flap increases the lift for a given angle." },
+    "2": { "label": "stalled_plain", "source_start_sec": 218.0, "source_end_sec": 221.0, "naca_card": "As the angle of attack is increased above the stall the flow separates from the upper surface of the airfoil and becomes similar to that about a plate." },
+    "3": { "label": "zero_lift_flap", "source_start_sec": 403.0, "source_end_sec": 406.0, "naca_card": "The attitude of the airfoil for zero lift is considerably changed when the flap is deflected." },
+    "4": { "label": "attached_lift_plain", "source_start_sec": 204.0, "source_end_sec": 207.0, "naca_card": "Plain airfoil at moderate positive angle of attack before stall." },
+    "5": { "label": "stalled_plain", "source_start_sec": 224.0, "source_end_sec": 227.0, "naca_card": "As the angle of attack is increased above the stall the flow separates from the upper surface of the airfoil and becomes similar to that about a plate." },
+    "6": { "label": "zero_lift_plain", "source_start_sec": 276.0, "source_end_sec": 279.0, "naca_card": "Plain airfoil at zero-lift attitude." }
+  },
+  "transforms": {
+    "hflip": true,
+    "mask_left_px": 320,
+    "frame_size": [480, 360],
+    "contrast_normalized": true
+  },
+  "source_platform": "bilibili",
+  "source_id": "BV1ps411G74s"
+}

@@ -1,0 +1,86 @@
+{
+  "task_id": "geo-shaketable-drift-001",
+  "source_video_id": "LV_UuzEznHs",
+  "ascending_frequency_order": [
+    6,
+    2,
+    4,
+    7,
+    1,
+    5,
+    3
+  ],
+  "run_frequencies_hz": {
+    "1": 6.89,
+    "2": 3.87,
+    "3": 12.2,
+    "4": 4.13,
+    "5": 8.6,
+    "6": 3.36,
+    "7": 6.23
+  },
+  "resonance_runs": {
+    "medium_center": 1,
+    "short_left": 3,
+    "tall_right": 4
+  },
+  "freq_tol_hz": 0.2,
+  "runs": [
+    {
+      "run_id": 1,
+      "start_sec": 0.8,
+      "end_sec": 4.8,
+      "true_freq_rank": 5,
+      "excitation_hz": 6.89,
+      "resonant_building": "medium_center"
+    },
+    {
+      "run_id": 2,
+      "start_sec": 5.6,
+      "end_sec": 9.6,
+      "true_freq_rank": 2,
+      "excitation_hz": 3.87,
+      "resonant_building": "none"
+    },
+    {
+      "run_id": 3,
+      "start_sec": 10.4,
+      "end_sec": 14.4,
+      "true_freq_rank": 7,
+      "excitation_hz": 12.2,
+      "resonant_building": "short_left"
+    },
+    {
+      "run_id": 4,
+      "start_sec": 15.2,
+      "end_sec": 19.2,
+      "true_freq_rank": 3,
+      "excitation_hz": 4.13,
+      "resonant_building": "tall_right"
+    },
+    {
+      "run_id": 5,
+      "start_sec": 20.0,
+      "end_sec": 24.0,
+      "true_freq_rank": 6,
+      "excitation_hz": 8.6,
+      "resonant_building": "none"
+    },
+    {
+      "run_id": 6,
+      "start_sec": 24.8,
+      "end_sec": 28.8,
+      "true_freq_rank": 1,
+      "excitation_hz": 3.36,
+      "resonant_building": "none"
+    },
+    {
+      "run_id": 7,
+      "start_sec": 29.6,
+      "end_sec": 33.6,
+      "true_freq_rank": 4,
+      "excitation_hz": 6.23,
+      "resonant_building": "none"
+    }
+  ]
+}

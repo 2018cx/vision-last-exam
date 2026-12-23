@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/music-penbeat-silent-001"
+version = "0.1.0"
+description = "Transcribe two-pen percussion from silent video"
+keywords = ["vle", "superhuman-vision", "pen-tapping", "rhythm-transcription", "III-A-9", "music"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D09 Music & Acoustics"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
+task_type = "III-A-9"
+modality = "silent_video"
+source_platform = "youtube"
+source_id = "_Xn9Bl5WoIo"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1280x720"
+video_fps = 50
+video_duration_sec = 9
+reward_rule = "All strikes in order, each within one frame, with correct screen side and an accepted contact class. Binary reward."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

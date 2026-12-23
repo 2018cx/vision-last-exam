@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/bio-cell-tracking-001"
+version = "0.1.0"
+description = "Continuous live-cell migration tracking of 6 deforming U373 glioblastoma cells across 115 phase-contrast microscopy frames"
+keywords = ["vle", "superhuman-vision", "biology", "microscopy", "cell-tracking", "D03", "II-A-6", "bio"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D03 Life Sciences & Agri-Food"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-A. High-Density Discrete Identity Tracking"
+task_type = "II-A-6"
+modality = "silent_video"
+source_platform = "huggingface"
+source_id = "mralbu/cell-tracking-challenge-2d:PhC-C2DH-U373/silver_truth/seq01"
+source_license = "HuggingFace-Dataset-License"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "696x520"
+video_fps = 10
+video_duration_sec = 11.5
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 12 of 12 cell-frame predictions (6 migrating live glioblastoma cells at frames 57 and 114) fall inside each cell's pixel-exact ground-truth instance mask (dilated 10px)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

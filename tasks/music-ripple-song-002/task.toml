@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/music-ripple-song-002"
+version = "0.1.0"
+description = "Identify a song and its excerpt from silent water ripples"
+keywords = ["vle", "superhuman-vision", "subtle-temporal-modulation", "water-ripples", "song-identification", "I-A-10", "music"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D09 Music & Acoustics"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-A. Subtle Temporal Modulation"
+task_type = "I-A-10"
+modality = "silent_video"
+source_platform = "original_capture"
+source_id = "ripple-song-002"
+source_license = "Original-Capture-CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "720x1280"
+video_fps = 29
+video_duration_sec = 10
+reward_rule = "The title must match and the absolute error at each song endpoint must be at most 0.5 s."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

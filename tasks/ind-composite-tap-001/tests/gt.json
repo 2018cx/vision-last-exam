@@ -1,0 +1,160 @@
+{
+  "task_id": "ind-composite-tap-001",
+  "source_video_id": "9w6vVhRcM4U",
+  "resolution": [
+    520,
+    720
+  ],
+  "sweeps": [
+    {
+      "clip_id": 1,
+      "video_start_sec": 1.2,
+      "video_end_sec": 7.5,
+      "queries": [
+        {
+          "point_id": "C1-P1",
+          "clip_id": 1,
+          "x_px": 219,
+          "y_px": 308,
+          "state": "hollow_delaminated",
+          "approx_tap_sec": 6.73
+        },
+        {
+          "point_id": "C1-P2",
+          "clip_id": 1,
+          "x_px": 271,
+          "y_px": 303,
+          "state": "solid_bonded",
+          "approx_tap_sec": 3.74
+        }
+      ]
+    },
+    {
+      "clip_id": 2,
+      "video_start_sec": 8.7,
+      "video_end_sec": 12.4,
+      "queries": [
+        {
+          "point_id": "C2-P1",
+          "clip_id": 2,
+          "x_px": 282,
+          "y_px": 295,
+          "state": "solid_bonded",
+          "approx_tap_sec": 9.12
+        },
+        {
+          "point_id": "C2-P2",
+          "clip_id": 2,
+          "x_px": 349,
+          "y_px": 295,
+          "state": "hollow_delaminated",
+          "approx_tap_sec": 11.15
+        }
+      ]
+    },
+    {
+      "clip_id": 3,
+      "video_start_sec": 13.6,
+      "video_end_sec": 18.7,
+      "queries": [
+        {
+          "point_id": "C3-P1",
+          "clip_id": 3,
+          "x_px": 334,
+          "y_px": 267,
+          "state": "hollow_delaminated",
+          "approx_tap_sec": 17.26
+        },
+        {
+          "point_id": "C3-P2",
+          "clip_id": 3,
+          "x_px": 294,
+          "y_px": 265,
+          "state": "solid_bonded",
+          "approx_tap_sec": 15.91
+        }
+      ]
+    },
+    {
+      "clip_id": 4,
+      "video_start_sec": 19.9,
+      "video_end_sec": 21.38,
+      "queries": [
+        {
+          "point_id": "C4-P1",
+          "clip_id": 4,
+          "x_px": 290,
+          "y_px": 330,
+          "state": "solid_bonded",
+          "approx_tap_sec": 20.05
+        },
+        {
+          "point_id": "C4-P2",
+          "clip_id": 4,
+          "x_px": 227,
+          "y_px": 327,
+          "state": "hollow_delaminated",
+          "approx_tap_sec": 20.95
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "point_id": "C1-P1",
+      "clip_id": 1,
+      "x_px": 219,
+      "y_px": 308,
+      "state": "hollow_delaminated"
+    },
+    {
+      "point_id": "C1-P2",
+      "clip_id": 1,
+      "x_px": 271,
+      "y_px": 303,
+      "state": "solid_bonded"
+    },
+    {
+      "point_id": "C2-P1",
+      "clip_id": 2,
+      "x_px": 282,
+      "y_px": 295,
+      "state": "solid_bonded"
+    },
+    {
+      "point_id": "C2-P2",
+      "clip_id": 2,
+      "x_px": 349,
+      "y_px": 295,
+      "state": "hollow_delaminated"
+    },
+    {
+      "point_id": "C3-P1",
+      "clip_id": 3,
+      "x_px": 334,
+      "y_px": 267,
+      "state": "hollow_delaminated"
+    },
+    {
+      "point_id": "C3-P2",
+      "clip_id": 3,
+      "x_px": 294,
+      "y_px": 265,
+      "state": "solid_bonded"
+    },
+    {
+      "point_id": "C4-P1",
+      "clip_id": 4,
+      "x_px": 290,
+      "y_px": 330,
+      "state": "solid_bonded"
+    },
+    {
+      "point_id": "C4-P2",
+      "clip_id": 4,
+      "x_px": 227,
+      "y_px": 327,
+      "state": "hollow_delaminated"
+    }
+  ]
+}

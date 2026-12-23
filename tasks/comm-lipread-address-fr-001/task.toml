@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/comm-lipread-address-fr-001"
+version = "0.1.0"
+description = "Silent continuous French lip reading from a public address"
+keywords = ["vle", "superhuman-vision", "lip-reading", "french", "III-A-1", "comm"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
+task_type = "III-A-1"
+modality = "silent_video"
+source_platform = "youtube"
+source_id = "iCOcSBK15G0"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "public_speech_exception"
+audio_removed = true
+video_resolution = "334x192"
+video_fps = 30
+video_duration_sec = 10.8
+reward_rule = "binary pass/fail {0, 1}: 1 iff NFC-normalized French word sequence (lowercased, punctuation/whitespace normalized) exactly matches ground truth (continuous 1-WER logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

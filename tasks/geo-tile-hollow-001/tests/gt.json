@@ -1,0 +1,79 @@
+{
+  "task_id": "geo-tile-hollow-001",
+  "source_video_ids": [
+    "E5routDt4ic",
+    "ndBQZvV5x30"
+  ],
+  "clips": [
+    {
+      "clip_id": 1,
+      "start_sec": 0.9,
+      "end_sec": 2.3,
+      "tool": "coin",
+      "condition": "hollow"
+    },
+    {
+      "clip_id": 2,
+      "start_sec": 3.2,
+      "end_sec": 4.6,
+      "tool": "stone",
+      "condition": "solid"
+    },
+    {
+      "clip_id": 3,
+      "start_sec": 5.5,
+      "end_sec": 6.9,
+      "tool": "knuckle",
+      "condition": "solid"
+    },
+    {
+      "clip_id": 4,
+      "start_sec": 7.8,
+      "end_sec": 9.2,
+      "tool": "coin",
+      "condition": "solid"
+    },
+    {
+      "clip_id": 5,
+      "start_sec": 10.1,
+      "end_sec": 11.5,
+      "tool": "stone",
+      "condition": "hollow"
+    },
+    {
+      "clip_id": 6,
+      "start_sec": 12.4,
+      "end_sec": 13.8,
+      "tool": "knuckle",
+      "condition": "hollow"
+    },
+    {
+      "clip_id": 7,
+      "start_sec": 14.7,
+      "end_sec": 16.1,
+      "tool": "stone",
+      "condition": "solid"
+    },
+    {
+      "clip_id": 8,
+      "start_sec": 17.0,
+      "end_sec": 18.4,
+      "tool": "coin",
+      "condition": "hollow"
+    },
+    {
+      "clip_id": 9,
+      "start_sec": 19.3,
+      "end_sec": 20.7,
+      "tool": "stone",
+      "condition": "hollow"
+    },
+    {
+      "clip_id": 10,
+      "start_sec": 21.6,
+      "end_sec": 23.0,
+      "tool": "coin",
+      "condition": "solid"
+    }
+  ]
+}

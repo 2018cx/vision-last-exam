@@ -1,0 +1,104 @@
+{
+  "items": {
+    "item_01": {
+      "category": "cable",
+      "status": "defective",
+      "defect_type": "poke_insulation",
+      "mask_file": "item_01_mask.png",
+      "area_px": 8620,
+      "oracle_point": [
+        472,
+        792
+      ]
+    },
+    "item_02": {
+      "category": "transistor",
+      "status": "good",
+      "defect_type": "none"
+    },
+    "item_03": {
+      "category": "cable",
+      "status": "defective",
+      "defect_type": "bent_wire",
+      "mask_file": "item_03_mask.png",
+      "area_px": 15206,
+      "oracle_point": [
+        453,
+        630
+      ]
+    },
+    "item_04": {
+      "category": "transistor",
+      "status": "defective",
+      "defect_type": "bent_lead",
+      "mask_file": "item_04_mask.png",
+      "area_px": 2346,
+      "oracle_point": [
+        722,
+        864
+      ]
+    },
+    "item_05": {
+      "category": "cable",
+      "status": "good",
+      "defect_type": "none"
+    },
+    "item_06": {
+      "category": "transistor",
+      "status": "defective",
+      "defect_type": "cut_lead",
+      "mask_file": "item_06_mask.png",
+      "area_px": 11797,
+      "oracle_point": [
+        298,
+        864
+      ]
+    },
+    "item_07": {
+      "category": "cable",
+      "status": "defective",
+      "defect_type": "cut_inner_insulation",
+      "mask_file": "item_07_mask.png",
+      "area_px": 33306,
+      "oracle_point": [
+        640,
+        622
+      ]
+    },
+    "item_08": {
+      "category": "transistor",
+      "status": "defective",
+      "defect_type": "damaged_case",
+      "mask_file": "item_08_mask.png",
+      "area_px": 15585,
+      "oracle_point": [
+        547,
+        207
+      ]
+    },
+    "item_09": {
+      "category": "cable",
+      "status": "defective",
+      "defect_type": "cable_swap",
+      "mask_file": "item_09_mask.png",
+      "area_px": 67133,
+      "oracle_point": [
+        690,
+        632
+      ]
+    },
+    "item_10": {
+      "category": "cable",
+      "status": "defective",
+      "defect_type": "missing_wire",
+      "mask_file": "item_10_mask.png",
+      "area_px": 24951,
+      "oracle_point": [
+        347,
+        586
+      ]
+    }
+  },
+  "dilate_px": 16,
+  "min_correct": 10
+}

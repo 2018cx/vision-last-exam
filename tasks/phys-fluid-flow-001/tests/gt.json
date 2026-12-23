@@ -1,0 +1,20 @@
+{
+  "ascending_temperature_order": [
+    "Clip 4",
+    "Clip 2",
+    "Clip 6",
+    "Clip 5",
+    "Clip 1",
+    "Clip 3"
+  ],
+  "clips": {
+    "Clip 1": {"rank": 5, "Tw_C": 143.29, "TC1_C": 145.93, "heat_flux_W_cm2": 22.23, "regime": "post_chf_transition", "window_sec": [0.6, 6.6]},
+    "Clip 2": {"rank": 2, "Tw_C": 108.60, "TC1_C": 109.18, "heat_flux_W_cm2": 5.45, "regime": "pre_chf_nucleate_moderate", "window_sec": [7.2, 13.2]},
+    "Clip 3": {"rank": 6, "Tw_C": 172.76, "TC1_C": 176.76, "heat_flux_W_cm2": 25.23, "regime": "post_chf_leidenfrost_film", "window_sec": [13.8, 19.8]},
+    "Clip 4": {"rank": 1, "Tw_C": 100.70, "TC1_C": 103.06, "heat_flux_W_cm2": 14.43, "regime": "pre_chf_incipient_onb", "window_sec": [20.4, 26.4]},
+    "Clip 5": {"rank": 4, "Tw_C": 116.95, "TC1_C": 127.56, "heat_flux_W_cm2": 86.37, "regime": "pre_chf_near_chf_mushroom", "window_sec": [27.0, 33.0]},
+    "Clip 6": {"rank": 3, "Tw_C": 112.98, "TC1_C": 115.47, "heat_flux_W_cm2": 23.59, "regime": "pre_chf_coalescing_columns", "window_sec": [33.6, 39.6]}
+  },
+  "dataset": "BoilingBench-Multimodal (BoilingBench-4, Applied Thermal Engineering 262, 125259, 2025, CC-BY-4.0)",
+  "source_doi": "10.5281/zenodo.22131859"
+}

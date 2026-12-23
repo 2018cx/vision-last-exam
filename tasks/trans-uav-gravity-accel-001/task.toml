@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/trans-uav-gravity-accel-001"
+version = "0.1.0"
+description = "Monocular uncalibrated UAV gravity-anchored 3D metric horizontal acceleration inversion across 10 indoor flight clips (EuRoC MAV Vicon + IMU ground truth)"
+keywords = ["vle", "superhuman-vision", "uav", "monocular-3d", "gravity-tilt", "flight-dynamics", "inverse-problem", "D06", "III-B-8", "trans"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D06 Transportation & Aerospace"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-8"
+modality = "silent_video"
+source_platform = "huggingface"
+source_id = "GlowBond/EuRoC_MAV_Dataset"
+source_license = "HuggingFace-Dataset-License"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "720x448"
+video_fps = 20
+video_duration_sec = 45
+reward_rule = "binary pass/fail {0, 1}: 1 iff MRE <= 15% AND all 10/10 clips satisfy (rel_err <= 20% OR abs_err <= 0.35 m/s^2) AND Spearman rho >= 0.90 (MRE, MAE, Spearman rho, and per-clip errors logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

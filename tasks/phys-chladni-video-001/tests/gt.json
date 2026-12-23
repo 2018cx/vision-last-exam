@@ -1,0 +1,54 @@
+{
+  "ascending_order": [
+    5,
+    2,
+    4,
+    7,
+    8,
+    1,
+    6,
+    3
+  ],
+  "clips": [
+    {
+      "clip": 1,
+      "raw_start_s": 396.5,
+      "freq_hz": 2114.2
+    },
+    {
+      "clip": 2,
+      "raw_start_s": 255.5,
+      "freq_hz": 676.5
+    },
+    {
+      "clip": 3,
+      "raw_start_s": 522.5,
+      "freq_hz": 4827.5
+    },
+    {
+      "clip": 4,
+      "raw_start_s": 306.5,
+      "freq_hz": 1215.7
+    },
+    {
+      "clip": 5,
+      "raw_start_s": 230.5,
+      "freq_hz": 533.9
+    },
+    {
+      "clip": 6,
+      "raw_start_s": 454.5,
+      "freq_hz": 2838.0
+    },
+    {
+      "clip": 7,
+      "raw_start_s": 336.5,
+      "freq_hz": 1444.3
+    },
+    {
+      "clip": 8,
+      "raw_start_s": 364.5,
+      "freq_hz": 1711.6
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "rounds": [
+    {"left": 3, "right": 5},
+    {"left": 5, "right": 4},
+    {"left": 2, "right": 4},
+    {"left": 4, "right": 3},
+    {"left": 4, "right": 4},
+    {"left": 1, "right": 3},
+    {"left": 4, "right": 3},
+    {"left": 3, "right": 4}
+  ],
+  "source": "bilibili:BV1HT4y1g7zE (Jelle's Marble Runs Last Marble Standing Event 4 Collision; official final scores for M5, M6, M1, M9, M4, M3, M2, M8)"
+}

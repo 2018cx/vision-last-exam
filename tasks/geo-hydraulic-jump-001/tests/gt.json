@@ -1,0 +1,102 @@
+{
+  "froude_ascending_order": [
+    7,
+    3,
+    5,
+    1,
+    2,
+    6,
+    4
+  ],
+  "estimates": {
+    "1": {
+      "froude_number": 3.83,
+      "conjugate_depth_ratio": 4.939
+    },
+    "2": {
+      "froude_number": 5.1,
+      "conjugate_depth_ratio": 6.73
+    },
+    "3": {
+      "froude_number": 3.1,
+      "conjugate_depth_ratio": 3.912
+    },
+    "4": {
+      "froude_number": 10.0,
+      "conjugate_depth_ratio": 13.651
+    },
+    "5": {
+      "froude_number": 3.34,
+      "conjugate_depth_ratio": 4.25
+    },
+    "6": {
+      "froude_number": 8.5,
+      "conjugate_depth_ratio": 11.531
+    },
+    "7": {
+      "froude_number": 2.71,
+      "conjugate_depth_ratio": 3.365
+    }
+  },
+  "details": {
+    "1": {
+      "froude_number": 3.83,
+      "conjugate_depth_ratio": 4.939,
+      "source_id": "CPb7BqlDIY0",
+      "lab": "IAHR #5 (Q=0.1, h1=0.017m)",
+      "start_sec": 0.6,
+      "end_sec": 4.6
+    },
+    "2": {
+      "froude_number": 5.1,
+      "conjugate_depth_ratio": 6.73,
+      "source_id": "ZpbaIE0SSzQ",
+      "lab": "UQ Chanson (Fr1=5.1)",
+      "start_sec": 5.2,
+      "end_sec": 9.2
+    },
+    "3": {
+      "froude_number": 3.1,
+      "conjugate_depth_ratio": 3.912,
+      "source_id": "OZCehVW7jMM",
+      "lab": "UQ Chanson (Fr1=3.1)",
+      "start_sec": 9.8,
+      "end_sec": 13.8
+    },
+    "4": {
+      "froude_number": 10.0,
+      "conjugate_depth_ratio": 13.651,
+      "source_id": "S3-wOwGyh3I",
+      "lab": "UQ Chanson (Fr1=10.0)",
+      "start_sec": 14.4,
+      "end_sec": 18.4
+    },
+    "5": {
+      "froude_number": 3.34,
+      "conjugate_depth_ratio": 4.25,
+      "source_id": "sT4zHE94qko",
+      "lab": "IAHR #4 (Q=0.1, h1=0.019m)",
+      "start_sec": 19.0,
+      "end_sec": 23.0
+    },
+    "6": {
+      "froude_number": 8.5,
+      "conjugate_depth_ratio": 11.531,
+      "source_id": "1I4BDpg5FuY",
+      "lab": "UQ Chanson (Fr1=8.5)",
+      "start_sec": 23.6,
+      "end_sec": 27.6
+    },
+    "7": {
+      "froude_number": 2.71,
+      "conjugate_depth_ratio": 3.365,
+      "source_id": "6y547tpdETw",
+      "lab": "IAHR #2 (Q=0.1, h1=0.024m)",
+      "start_sec": 28.2,
+      "end_sec": 32.2
+    }
+  },
+  "min_kendall_tau": 1.0,
+  "max_median_rel_err_froude": 0.25,
+  "max_median_rel_err_ratio": 0.25
+}

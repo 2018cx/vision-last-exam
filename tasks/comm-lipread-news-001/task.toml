@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/comm-lipread-news-001"
+version = "0.1.0"
+description = "Silent Mandarin Chinese lip reading from public broadcast"
+keywords = ["vle", "superhuman-vision", "lip-reading", "mandarin", "III-A-1", "comm"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
+task_type = "III-A-1"
+modality = "silent_video"
+source_platform = "bilibili"
+source_id = "BV1avm2zQEcG"
+source_license = "Bilibili-Academic-Research"
+face_policy = "public_broadcast_exception"
+audio_removed = true
+video_resolution = "448x544"
+video_fps = 25
+video_duration_sec = 18.04
+reward_rule = "binary pass/fail {0, 1}: 1 iff normalized Chinese text (punctuation/whitespace removed, Traditional-to-Simplified normalized) exactly matches ground truth (continuous 1-CER logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

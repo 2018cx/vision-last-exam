@@ -1,0 +1,8 @@
+{
+  "measurements_cm": {
+    "sky_blue_cm": 8.2,
+    "dark_blue_cm": 14,
+    "purple_cm": 20.2
+  },
+  "tolerance_cm": 0.3
+}

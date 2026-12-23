@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/trans-rail-speed-001"
+version = "0.1.0"
+description = "Estimate five trackside radar speed readings from passing trains with known gauge and two reference passes"
+keywords = ["vle", "superhuman-vision", "trackside-radar", "speed-estimation", "II-B-1", "trans"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D06 Transportation & Aerospace"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
+task_type = "II-B-1"
+modality = "silent_video"
+source_platform = "youtube"
+source_id = "p532u9M8jFM"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1920x1080"
+video_fps = 59.94
+video_duration_sec = 35.035
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 5 predicted speeds are within <= 5% relative error of the recorded radar readings (continuous_score and per-timestamp errors logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

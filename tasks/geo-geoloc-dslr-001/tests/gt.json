@@ -1,0 +1,35 @@
+{
+  "locations": {
+    "photo_1": {
+      "lat": 64.76622,
+      "lon": -18.03114,
+      "region": "Iceland",
+      "source_title": "File:Hofsjökull in summer 2009 (3).jpg"
+    },
+    "photo_2": {
+      "lat": -41.64938,
+      "lon": 145.94496,
+      "region": "Tasmania",
+      "source_title": "File:Hiking path - Cradle Mountain - Flickr - brewbooks (2).jpg"
+    },
+    "photo_3": {
+      "lat": -24.73285,
+      "lon": 15.28866,
+      "region": "Namibia",
+      "source_title": "File:Sossusvlei Busch.jpg"
+    },
+    "photo_4": {
+      "lat": -44.20613,
+      "lon": 170.09815,
+      "region": "NZ",
+      "source_title": "File:Lake Poaka, New Zealand.jpg"
+    },
+    "photo_5": {
+      "lat": -50.94139,
+      "lon": -72.94836,
+      "region": "Patagonia",
+      "source_title": "File:Chile 2015-11-14 (23941772322).jpg"
+    }
+  },
+  "max_km": 100.0
+}

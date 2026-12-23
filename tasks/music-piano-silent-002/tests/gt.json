@@ -1,0 +1,143 @@
+{
+  "task": "vle/music-piano-silent-002",
+  "notes": [
+    [
+      "E2",
+      "E3",
+      "E4",
+      "B4",
+      "E5"
+    ],
+    [
+      "E3"
+    ],
+    [
+      "B3"
+    ],
+    [
+      "E4",
+      "G4",
+      "B4",
+      "G5"
+    ],
+    [
+      "E3",
+      "A4",
+      "A5"
+    ],
+    [
+      "B2"
+    ],
+    [
+      "E2",
+      "B4",
+      "B5"
+    ],
+    [
+      "D2",
+      "D3",
+      "D5",
+      "G5",
+      "D6"
+    ],
+    [
+      "D3"
+    ],
+    [
+      "C5",
+      "C6"
+    ],
+    [
+      "B3",
+      "B4",
+      "B5"
+    ],
+    [
+      "D4",
+      "G4",
+      "B4",
+      "B5"
+    ],
+    [
+      "D3",
+      "A4",
+      "A5"
+    ],
+    [
+      "B2"
+    ],
+    [
+      "D2",
+      "G4",
+      "G5"
+    ],
+    [
+      "C2",
+      "C3",
+      "A4",
+      "E5",
+      "A5"
+    ],
+    [
+      "G3"
+    ],
+    [
+      "C4"
+    ],
+    [
+      "E4"
+    ],
+    [
+      "B1",
+      "B2",
+      "B4",
+      "E5",
+      "F#5",
+      "B5"
+    ],
+    [
+      "F#3"
+    ],
+    [
+      "B3"
+    ],
+    [
+      "E4"
+    ],
+    [
+      "F#4"
+    ],
+    [
+      "B4"
+    ],
+    [
+      "B2",
+      "F#3",
+      "B3",
+      "D#4"
+    ]
+  ],
+  "source_platform": "youtube",
+  "source_id": "mFzhLS6P8gc",
+  "source_frames": [
+    4905,
+    5201
+  ],
+  "source_fps": 29.97002997002997,
+  "source_crop_xywh": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "source_sha256": "2c93dfb198ac452d49d5b547eb0c0017fe642104d5e2eccbcbf688650362e3db",
+  "score_video_seconds": [
+    1283,
+    1421
+  ],
+  "bars_inclusive": [
+    36,
+    38
+  ],
+  "basis": "Actual attacks in the published performance, grouped by musical onset. Source frames are zero-based and end-exclusive. Measure 36 differs from the notation shown by the composer. At 165.24 s the left hand adds E3 with A4 and A5. At 165.41 s it plays a separate B2 before the E2 octave-melody group at 165.57 s. These attacks are present in the recording and visible at the keys."
+}

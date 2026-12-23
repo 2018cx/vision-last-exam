@@ -1,0 +1,74 @@
+{
+  "task_id": "geo-multicam-layout-001",
+  "source": "ETH3D high-res multi-view DSLR 'office' (CC BY-NC-SA 4.0 / ETH Zurich)",
+  "mapping": {
+    "photo_01": "P4",
+    "photo_02": "P6",
+    "photo_03": "P3",
+    "photo_04": "P2",
+    "photo_05": "P5",
+    "photo_06": "P1"
+  },
+  "pins": [
+    {
+      "pin_id": "P1",
+      "source_file": "dslr_images_undistorted/DSC_0254.JPG",
+      "pos_m": [
+        -0.102,
+        -0.999,
+        -0.202
+      ],
+      "yaw_deg": -143.2
+    },
+    {
+      "pin_id": "P2",
+      "source_file": "dslr_images_undistorted/DSC_0223.JPG",
+      "pos_m": [
+        -1.006,
+        -0.182,
+        -0.184
+      ],
+      "yaw_deg": -172.6
+    },
+    {
+      "pin_id": "P3",
+      "source_file": "dslr_images_undistorted/DSC_0252.JPG",
+      "pos_m": [
+        -1.774,
+        -0.46,
+        -0.203
+      ],
+      "yaw_deg": -82.7
+    },
+    {
+      "pin_id": "P4",
+      "source_file": "dslr_images_undistorted/DSC_0249.JPG",
+      "pos_m": [
+        -0.557,
+        -0.358,
+        -0.203
+      ],
+      "yaw_deg": -77.5
+    },
+    {
+      "pin_id": "P5",
+      "source_file": "dslr_images_undistorted/DSC_0228.JPG",
+      "pos_m": [
+        -1.495,
+        0.221,
+        -0.185
+      ],
+      "yaw_deg": -12.5
+    },
+    {
+      "pin_id": "P6",
+      "source_file": "dslr_images_undistorted/DSC_0255.JPG",
+      "pos_m": [
+        -1.554,
+        -0.919,
+        -0.203
+      ],
+      "yaw_deg": -54.4
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/art-papercut-count-001"
+version = "0.1.0"
+description = "Predict the number of detached products after two rounds of folding and cutting"
+keywords = ["vle", "superhuman-vision", "fold-and-cut", "piece-counting", "III-B-7", "art"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D10 Arts & Media"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-7"
+modality = "silent_video"
+source_platform = "youtube"
+source_id = "SfZIsqB8GZs"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1920x1080"
+video_fps = 30
+video_duration_sec = 91.533
+reward_rule = "Exact match on all structured fields after allowed normalization. The weighted 100-point rubric is diagnostic only."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-hidden-prop-av-001"
+version = "0.1.0"
+description = "Joint audio-visual hidden liquid fill-fraction inversion across 7 mid-pour clips into 3 opaque vessels of differing heights and cavity geometries (48 kHz native acoustics)"
+keywords = ["vle", "superhuman-vision", "audio-visual", "cross-modal-synergy", "acoustics", "fluid-physics", "pouring", "inverse-problem", "D01", "III-B-2", "phys"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-2"
+modality = "audio_visual"
+source_platform = "huggingface"
+source_id = "bpiyush/sound-of-water"
+source_license = "HuggingFace-Dataset-License"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "270x480"
+video_fps = 30
+video_duration_sec = 22.4
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 7 clips are ranked in exact ascending end-of-clip liquid fill-fraction order matching volumetric and cavity-resonance ground truth (Spearman rho, Kendall tau, and exact_positions logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

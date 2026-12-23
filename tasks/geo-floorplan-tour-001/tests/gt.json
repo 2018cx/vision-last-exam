@@ -1,0 +1,37 @@
+{
+  "task": "geo-floorplan-tour-001",
+  "thresholds": {
+    "min_correct": 8
+  },
+  "total_plans": 12,
+  "distractor_plans": [
+    "plan_01.png",
+    "plan_02.png",
+    "plan_03.png",
+    "plan_09.png"
+  ],
+  "matches": {
+    "walk_01.mp4": "plan_08.png",
+    "walk_02.mp4": "plan_05.png",
+    "walk_03.mp4": "plan_10.png",
+    "walk_04.mp4": "plan_04.png",
+    "walk_05.mp4": "plan_11.png",
+    "walk_06.mp4": "plan_12.png",
+    "walk_07.mp4": "plan_06.png",
+    "walk_08.mp4": "plan_07.png"
+  },
+  "plan_rotations_deg": {
+    "plan_01.png": 30.5,
+    "plan_02.png": 38.4,
+    "plan_03.png": 162.4,
+    "plan_04.png": 64.2,
+    "plan_05.png": 235.3,
+    "plan_06.png": 105.3,
+    "plan_07.png": 144.4,
+    "plan_08.png": 221.5,
+    "plan_09.png": 36.9,
+    "plan_10.png": 218.2,
+    "plan_11.png": 183.6,
+    "plan_12.png": 21.2
+  }
+}

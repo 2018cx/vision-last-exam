@@ -1,0 +1,31 @@
+The directory `/workspace/` contains 6 ultra-high-resolution industrial macro photographs of manufactured printed circuit boards (`board_1.jpg` through `board_6.jpg`, resolution `~2500–3056 px`).
+
+Each board contains **3 to 5 microscopic manufacturing defects** belonging to exactly **one** of the 6 standard PCB defect classes (with all 6 classes appearing once across the 6 boards):
+- `"missing_hole"`: A drill hole missing from a solder pad
+- `"mouse_bite"`: Small jagged notches bitten out of a copper trace edge
+- `"open_circuit"`: A hairline break/gap interrupting a continuous copper trace
+- `"short"`: An unintended copper bridge shorting two adjacent traces
+- `"spur"`: A tiny sharp copper protrusion jutting out from a trace edge
+- `"spurious_copper"`: Isolated stray flecks/islands of unwanted copper between traces
+
+For each of the 6 boards, determine:
+1. `defect_type`: the exact defect class present on that board;
+2. `centers_xy`: a list of `[x, y]` pixel coordinates (origin top-left) giving the center of every defect instance on that board.
+
+- Input images: `/workspace/board_1.jpg` .. `/workspace/board_6.jpg`
+- Output file: `/workspace/answer.json`
+
+Write a JSON object to `/workspace/answer.json` with the following exact schema:
+
+```json
+{
+  "boards": {
+    "board_1": {"defect_type": "<class>", "centers_xy": [[x1, y1], ...]},
+    "board_2": {"defect_type": "<class>", "centers_xy": [[x1, y1], ...]},
+    "board_3": {"defect_type": "<class>", "centers_xy": [[x1, y1], ...]},
+    "board_4": {"defect_type": "<class>", "centers_xy": [[x1, y1], ...]},
+    "board_5": {"defect_type": "<class>", "centers_xy": [[x1, y1], ...]},
+    "board_6": {"defect_type": "<class>", "centers_xy": [[x1, y1], ...]}
+  }
+}
+```

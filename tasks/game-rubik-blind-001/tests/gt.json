@@ -1,0 +1,14 @@
+{
+  "task": "vle/game-rubik-blind-001",
+  "target_face": "D",
+  "grid": [
+    ["R", "W", "Y"],
+    ["W", "G", "R"],
+    ["W", "W", "R"]
+  ],
+  "valid_colors": ["W", "Y", "R", "O", "G", "B"],
+  "scoring": {
+    "mode": "binary_exact_match",
+    "total_cells": 9
+  }
+}

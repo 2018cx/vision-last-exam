@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-tempnoise-read-001"
+version = "0.1.0"
+description = "Reading a 6-character alphanumeric code hidden in kinetic-coherence dynamic white noise"
+keywords = ["vle", "superhuman-vision", "sub-perceptual-temporal", "kinetic-noise", "temporal-coherence", "I-A-7", "phys"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-A. Subtle Temporal Modulation"
+task_type = "I-A-7"
+modality = "silent_video"
+source_platform = "synthetic_optics"
+source_id = "temporal_coherence_synthetic_001"
+source_license = "Original-Synthetic-CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "960x540"
+video_fps = 30
+video_duration_sec = 6
+reward_rule = "binary pass/fail {0, 1}: 1 iff the 6-character alphanumeric string exactly matches ground truth"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

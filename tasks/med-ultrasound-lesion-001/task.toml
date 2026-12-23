@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/med-ultrasound-lesion-001"
+version = "0.1.0"
+description = "Dynamic uterine fibroid lesion bounding-box tracking across 4 real hospital pelvic ultrasound video sweeps (768x576)"
+keywords = ["vle", "superhuman-vision", "clinical-medicine", "ultrasound", "lesion-tracking", "D02", "II-A-5", "med"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D02 Clinical Medicine"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-A. High-Density Discrete Identity Tracking"
+task_type = "II-A-5"
+modality = "silent_video"
+source_platform = "huggingface"
+source_id = "harshith123e/uterine_fibroid_ultrasound_video_segmentation"
+source_license = "HuggingFace-Dataset-License"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "768x576"
+video_fps = 10
+video_duration_sec = 23.2
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 12 of 12 clinical ultrasound uterine fibroid bounding boxes across 4 patient video sweeps achieve IoU >= 0.50"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

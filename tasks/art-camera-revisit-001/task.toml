@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/art-camera-revisit-001"
+version = "0.1.0"
+description = "Check which inspection positions a handheld camera revisited on a second pass"
+keywords = ["vle", "vision", "camera-revisit", "III-B-13", "art"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D10 Arts & Media"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-13"
+modality = "silent_video"
+source_platform = "tum_rgbd"
+source_id = "rgbd_dataset_freiburg1_desk"
+source_license = "CC-BY-3.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "528x532"
+video_fps = 15
+video_duration_sec = 12
+reward_rule = "All ten coverage labels must be correct. Each chosen camera position must be within 1.5 cm of the minimum separation in distance, and its displacement vector error must be at most 5 cm."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

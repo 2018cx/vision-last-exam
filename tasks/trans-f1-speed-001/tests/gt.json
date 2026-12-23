@@ -1,0 +1,14 @@
+{
+  "speeds_kmh": {
+    "5": 323,
+    "10": 73,
+    "15": 259,
+    "23": 109,
+    "26": 209
+  },
+  "timestamps_sec": [5, 10, 15, 23, 26],
+  "clip_start_frame": 390,
+  "clip_end_frame": 1290,
+  "source_platform": "bilibili",
+  "source_id": "BV1Mz4y1n7Kt"
+}

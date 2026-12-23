@@ -1,0 +1,12 @@
+{
+  "outcomes": [
+    "miss",
+    "bottom_left",
+    "top_right",
+    "miss",
+    "bottom_right",
+    "miss",
+    "middle_right",
+    "miss"
+  ]
+}

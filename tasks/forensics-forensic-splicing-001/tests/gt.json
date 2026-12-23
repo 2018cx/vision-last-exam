@@ -1,0 +1,87 @@
+{
+  "scenes": {
+    "scene_01": {
+      "mask_file": "scene_01_mask.png",
+      "area_ratio": 0.015,
+      "area_px": 15768,
+      "oracle_point": [
+        792,
+        191
+      ]
+    },
+    "scene_02": {
+      "mask_file": "scene_02_mask.png",
+      "area_ratio": 0.0235,
+      "area_px": 24665,
+      "oracle_point": [
+        421,
+        287
+      ]
+    },
+    "scene_03": {
+      "mask_file": "scene_03_mask.png",
+      "area_ratio": 0.0257,
+      "area_px": 26943,
+      "oracle_point": [
+        939,
+        81
+      ]
+    },
+    "scene_04": {
+      "mask_file": "scene_04_mask.png",
+      "area_ratio": 0.0276,
+      "area_px": 28909,
+      "oracle_point": [
+        644,
+        210
+      ]
+    },
+    "scene_05": {
+      "mask_file": "scene_05_mask.png",
+      "area_ratio": 0.0298,
+      "area_px": 31241,
+      "oracle_point": [
+        822,
+        411
+      ]
+    },
+    "scene_06": {
+      "mask_file": "scene_06_mask.png",
+      "area_ratio": 0.0299,
+      "area_px": 31329,
+      "oracle_point": [
+        70,
+        738
+      ]
+    },
+    "scene_07": {
+      "mask_file": "scene_07_mask.png",
+      "area_ratio": 0.0394,
+      "area_px": 41262,
+      "oracle_point": [
+        425,
+        456
+      ]
+    },
+    "scene_08": {
+      "mask_file": "scene_08_mask.png",
+      "area_ratio": 0.0606,
+      "area_px": 63592,
+      "oracle_point": [
+        917,
+        526
+      ]
+    },
+    "scene_09": {
+      "mask_file": "scene_09_mask.png",
+      "area_ratio": 0.0716,
+      "area_px": 75089,
+      "oracle_point": [
+        763,
+        246
+      ]
+    }
+  },
+  "dilate_px": 12,
+  "min_correct": 9
+}

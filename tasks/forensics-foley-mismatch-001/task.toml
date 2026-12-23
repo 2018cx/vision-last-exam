@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/forensics-foley-mismatch-001"
+version = "0.1.0"
+description = "Distinguish authentic synchronous object sounds from onset-aligned mismatched-material Foley swaps across 10 studio macro clips."
+keywords = ["foley", "audio-visual-forensics", "material-acoustics", "cross-modal-consistency", "forensics"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D12 Forensics & Authentication"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-A. Subtle Temporal Modulation"
+task_type = "I-A-12"
+modality = "audio_visual"
+source_platform = "youtube"
+source_id = "wcZLsdL6LEo"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "960x540"
+video_fps = 30
+video_duration_sec = 38.033
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 10 of 10 clips are correctly classified as authentic or foley_swapped"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

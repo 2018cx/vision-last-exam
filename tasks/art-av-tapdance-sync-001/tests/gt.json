@@ -1,0 +1,12 @@
+{
+  "task_id": "art-av-tapdance-sync-001",
+  "mapping": {
+    "video_01": "audio_D",
+    "video_02": "audio_B",
+    "video_03": "audio_E",
+    "video_04": "audio_A",
+    "video_05": "audio_C"
+  },
+  "pass_min_correct": 5,
+  "source_provenance": "harpreetsahota/VGGSound-1000 (5 distinct real-camera AV recordings standardized to exact 8.0s 960x540 silent MP4 + 8.0s 44.1kHz PCM WAV)"
+}

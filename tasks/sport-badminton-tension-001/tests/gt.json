@@ -1,0 +1,51 @@
+{
+  "task_id": "sport-badminton-tension-001",
+  "ascending_order": [
+    3,
+    6,
+    1,
+    4,
+    7,
+    2,
+    5
+  ],
+  "clip_to_orig_descending_idx_0_highest_6_lowest": {
+    "clip_1": 4,
+    "clip_2": 1,
+    "clip_3": 6,
+    "clip_4": 3,
+    "clip_5": 0,
+    "clip_6": 5,
+    "clip_7": 2
+  },
+  "windows_s": {
+    "clip_1": [
+      0.6,
+      1.533
+    ],
+    "clip_2": [
+      2.133,
+      3.067
+    ],
+    "clip_3": [
+      3.667,
+      4.6
+    ],
+    "clip_4": [
+      5.2,
+      6.133
+    ],
+    "clip_5": [
+      6.733,
+      7.667
+    ],
+    "clip_6": [
+      8.267,
+      9.2
+    ],
+    "clip_7": [
+      9.8,
+      10.733
+    ]
+  }
+}

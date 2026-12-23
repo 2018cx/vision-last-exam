@@ -1,0 +1,98 @@
+{
+  "task": "geo-geolocation-001",
+  "region_version": "A-area-v1",
+  "crs": "WGS84",
+  "coordinate_order": [
+    "longitude",
+    "latitude"
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -93.259984523,
+          36.640728397
+        ],
+        [
+          -93.260024826,
+          36.64061521
+        ],
+        [
+          -93.260103194,
+          36.640591854
+        ],
+        [
+          -93.260416664,
+          36.639857034
+        ],
+        [
+          -93.259796441,
+          36.639691743
+        ],
+        [
+          -93.259225479,
+          36.639560589
+        ],
+        [
+          -93.25905531,
+          36.639526452
+        ],
+        [
+          -93.258985898,
+          36.639686353
+        ],
+        [
+          -93.258903053,
+          36.63988039
+        ],
+        [
+          -93.258985898,
+          36.639977408
+        ],
+        [
+          -93.258887379,
+          36.639997171
+        ],
+        [
+          -93.25878886,
+          36.640273852
+        ],
+        [
+          -93.258831403,
+          36.640288225
+        ],
+        [
+          -93.258871706,
+          36.640378056
+        ],
+        [
+          -93.259104569,
+          36.640437345
+        ],
+        [
+          -93.259093374,
+          36.64048765
+        ],
+        [
+          -93.259984523,
+          36.640728397
+        ]
+      ]
+    ]
+  },
+  "include_boundary": true,
+  "example_answer": {
+    "latitude": 36.640037,
+    "longitude": -93.26009
+  },
+  "provenance": {
+    "area": "Branson Mall, eastern parking field serving Walmart #32, Branson, Missouri, USA",
+    "basis": "Review polygon manually delineated on Missouri MSDIS 2023/24 aerial imagery. Internal aisles are included. The episode map pin is a representative point. No individual bay has been independently established.",
+    "episode": "S5E004",
+    "excerpt_seconds_half_open": [
+      20.4,
+      34.0
+    ]
+  }
+}

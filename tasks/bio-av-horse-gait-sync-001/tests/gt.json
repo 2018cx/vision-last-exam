@@ -1,0 +1,19 @@
+{
+  "task_id": "bio-av-horse-gait-sync-001",
+  "mapping": {
+    "video_01": "audio_C",
+    "video_02": "audio_E",
+    "video_03": "audio_A",
+    "video_04": "audio_D",
+    "video_05": "audio_B"
+  },
+  "pass_min_correct": 5,
+  "source_provenance": "harpreetsahota/VGGSound-1000 (5 distinct real-camera horse clip-clop AV recordings standardized to exact 8.0s 960x540 silent MP4 + 8.0s 44.1kHz PCM WAV)",
+  "source_files": {
+    "video_01": "-GM-ogU1Q4s_000021.mp4",
+    "video_02": "00wORCOKNHw_000014.mp4",
+    "video_03": "15zkG9rNDx4_000023.mp4",
+    "video_04": "190Psk1FZEc_000093.mp4",
+    "video_05": "1GMxOlL8z_w_000030.mp4"
+  }
+}

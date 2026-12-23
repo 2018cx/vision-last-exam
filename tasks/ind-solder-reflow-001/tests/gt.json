@@ -1,0 +1,58 @@
+{
+  "min_correct": 10,
+  "valid_components": [
+    "gull_wing",
+    "qfn",
+    "through_hole"
+  ],
+  "valid_defects": [
+    "normal_acceptable",
+    "unreflowed_paste",
+    "solder_bridge",
+    "lifted_floating_lead",
+    "insufficient_or_unsoldered",
+    "excess_solder_blob"
+  ],
+  "joints": {
+    "joint_01": {
+      "component": "qfn",
+      "defect": "insufficient_or_unsoldered"
+    },
+    "joint_02": {
+      "component": "gull_wing",
+      "defect": "solder_bridge"
+    },
+    "joint_03": {
+      "component": "through_hole",
+      "defect": "excess_solder_blob"
+    },
+    "joint_04": {
+      "component": "gull_wing",
+      "defect": "normal_acceptable"
+    },
+    "joint_05": {
+      "component": "gull_wing",
+      "defect": "solder_bridge"
+    },
+    "joint_06": {
+      "component": "through_hole",
+      "defect": "insufficient_or_unsoldered"
+    },
+    "joint_07": {
+      "component": "qfn",
+      "defect": "normal_acceptable"
+    },
+    "joint_08": {
+      "component": "qfn",
+      "defect": "lifted_floating_lead"
+    },
+    "joint_09": {
+      "component": "qfn",
+      "defect": "lifted_floating_lead"
+    },
+    "joint_10": {
+      "component": "gull_wing",
+      "defect": "unreflowed_paste"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/geo-multicam-layout-001"
+version = "0.1.0"
+description = "Bijective spatial matching between 6 uncalibrated wide-baseline indoor DSLR photographs and 6 labeled camera station pins/orientations on a laser-scanned architectural floor plan"
+keywords = ["vle", "superhuman-vision", "multi-camera", "camera-localization", "3d-to-2d", "spatial-reasoning", "floorplan", "eth3d", "D09", "II-B-4", "geo"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D05 Civil & Earth Sciences"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
+task_type = "II-B-4"
+modality = "multi_image"
+source_platform = "eth3d"
+source_id = "ETH3D/office"
+source_license = "CC-BY-NC-SA-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 7
+image_resolution = "1200x800 (photos), 1024x1024 (floorplan)"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 6/6 indoor DSLR photographs are bijectively matched to their exact camera position and viewing-direction pin (P1..P6) on the architectural floor plan"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/game-marble-collision-001"
+version = "0.1.0"
+description = "Early-truncated 10-body marble arena collision surviving count prediction"
+keywords = ["vle", "superhuman-vision", "multi-body-collision", "physics-tracking", "marble-collision", "II-B-3", "game"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D08 Games & Magic"
+taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
+task_type = "II-B-3"
+modality = "silent_video"
+source_platform = "bilibili"
+source_id = "BV1HT4y1g7zE"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1240x560"
+video_fps = 30
+video_duration_sec = 28
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 8 rounds exactly match ground-truth (left, right) surviving marble counts (continuous_score logged in report.json)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

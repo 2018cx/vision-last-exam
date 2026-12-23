@@ -1,0 +1,159 @@
+{
+  "breaths": 16,
+  "unit": "breaths in 60 s",
+  "status": "manual_visual_reference_human_reviewed",
+  "source_platform": "youtube",
+  "source_id": "cpY0vVX9h1g",
+  "source_seconds": [
+    98,
+    158
+  ],
+  "source_frames": [
+    2940,
+    4740
+  ],
+  "crop_xywh": [
+    328,
+    82,
+    688,
+    908
+  ],
+  "fps": 30,
+  "input_frames": [
+    0,
+    1800
+  ],
+  "intervals": "Zero based, start inclusive, end exclusive.",
+  "measurement": "Manual count of coherent upper-chest rises followed by falls. Times are approximate visual landmarks for review only. No synchronous airflow or RIP record is available. The instructor's separate 30-second count cannot label this 60-second excerpt.",
+  "face_policy": "pending_full_face_review",
+  "events": [
+    {
+      "id": 1,
+      "approx_peak_s": 1.5,
+      "review_s": [
+        0,
+        3.3
+      ]
+    },
+    {
+      "id": 2,
+      "approx_peak_s": 4.9,
+      "review_s": [
+        3.3,
+        6.6
+      ]
+    },
+    {
+      "id": 3,
+      "approx_peak_s": 7.8,
+      "review_s": [
+        6.6,
+        9.5
+      ]
+    },
+    {
+      "id": 4,
+      "approx_peak_s": 10.7,
+      "review_s": [
+        9.5,
+        12.2
+      ]
+    },
+    {
+      "id": 5,
+      "approx_peak_s": 13.5,
+      "review_s": [
+        12.2,
+        15.1
+      ]
+    },
+    {
+      "id": 6,
+      "approx_peak_s": 16.3,
+      "review_s": [
+        15.1,
+        17.9
+      ]
+    },
+    {
+      "id": 7,
+      "approx_peak_s": 19.3,
+      "review_s": [
+        17.9,
+        21.1
+      ]
+    },
+    {
+      "id": 8,
+      "approx_peak_s": 22.2,
+      "review_s": [
+        21.1,
+        24.4
+      ]
+    },
+    {
+      "id": 9,
+      "approx_peak_s": 25.9,
+      "review_s": [
+        24.4,
+        28.1
+      ]
+    },
+    {
+      "id": 10,
+      "approx_peak_s": 30.1,
+      "review_s": [
+        28.1,
+        32.7
+      ]
+    },
+    {
+      "id": 11,
+      "approx_peak_s": 34.3,
+      "review_s": [
+        32.7,
+        37.1
+      ]
+    },
+    {
+      "id": 12,
+      "approx_peak_s": 39.1,
+      "review_s": [
+        37.1,
+        41.9
+      ]
+    },
+    {
+      "id": 13,
+      "approx_peak_s": 43.8,
+      "review_s": [
+        41.9,
+        46.8
+      ]
+    },
+    {
+      "id": 14,
+      "approx_peak_s": 48.5,
+      "review_s": [
+        46.8,
+        51.1
+      ]
+    },
+    {
+      "id": 15,
+      "approx_peak_s": 53.4,
+      "review_s": [
+        51.1,
+        56.1
+      ]
+    },
+    {
+      "id": 16,
+      "approx_peak_s": 57.6,
+      "review_s": [
+        56.1,
+        60
+      ]
+    }
+  ]
+}
