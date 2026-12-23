@@ -13,9 +13,9 @@ keywords = ["vle", "superhuman-vision", "architecture", "spatial-reasoning", "fl
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
-taxonomy_l1 = "II. Hyper-Capacity Tracking"
-taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
-task_type = "II-B-4"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-29"
 modality = "silent_video"
 source_platform = "github"
 source_id = "Chenkehan21/FloorPlan-VLN"

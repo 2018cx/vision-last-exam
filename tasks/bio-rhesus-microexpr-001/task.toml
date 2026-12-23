@@ -13,9 +13,9 @@ keywords = ["animal-ethology", "primate-microexpression", "rhesus-macaque", "beh
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D03 Life Sciences & Agri-Food"
-taxonomy_l1 = "III. Superhuman Inverse Decoding"
-taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
-task_type = "III-A-14"
+taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l2 = "I-A. Subtle Temporal Modulation"
+task_type = "I-A-16"
 modality = "silent_video"
 source_platform = "youtube"
 source_id = "Rhesus-Video-Cayo-Santiago-12clips"

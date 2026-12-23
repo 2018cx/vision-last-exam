@@ -13,9 +13,9 @@ keywords = ["audio-visual", "machining", "lathe", "cross-modal-sync", "industria
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D04 Industrial Engineering"
-taxonomy_l1 = "I. Superhuman Sensory Perception"
-taxonomy_l2 = "I-A. Subtle Temporal Modulation"
-task_type = "I-A-10"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-32"
 modality = "audio_visual"
 source_platform = "huggingface"
 source_id = "harpreetsahota/VGGSound-1000"

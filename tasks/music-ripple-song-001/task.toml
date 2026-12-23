@@ -13,9 +13,9 @@ keywords = ["vle", "superhuman-vision", "subtle-temporal-modulation", "water-rip
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D09 Music & Acoustics"
-taxonomy_l1 = "I. Superhuman Sensory Perception"
-taxonomy_l2 = "I-A. Subtle Temporal Modulation"
-task_type = "I-A-10"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-27"
 modality = "silent_video"
 source_platform = "original_capture"
 source_id = "ripple-song-001"

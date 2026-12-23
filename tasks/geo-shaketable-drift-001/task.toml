@@ -13,9 +13,9 @@ keywords = ["vle", "civil-engineering", "shake-table", "structural-dynamics", "r
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
-taxonomy_l1 = "II. Hyper-Capacity Tracking"
-taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
-task_type = "II-B-10"
+taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l2 = "III-B. Geometric & Physical Inverse Decoding"
+task_type = "III-B-33"
 modality = "silent_video"
 source_platform = "youtube"
 source_id = "LV_UuzEznHs"
