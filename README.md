@@ -35,7 +35,7 @@ We evaluate **10 frontier models** across all **122 tasks** under a shared **Hig
 | **Claude-Opus-5-6**\* | High | 9.8\* | 11.8 | 0.0 | 11.4 |
 | **Qwen4-Max** | High | 9.8 | 8.8 | 16.7 | 8.6 |
 | **GPT-5.6 Sol** | High | 9.8 | 11.8 | 11.1 | 8.6 |
-| **DeepSeek-V4.1-Flash-1017** | High | 9.0 | 17.6 | 16.7 | 2.9 |
+| **DeepSeek-V4.1-1017** | High | 9.0 | 17.6 | 16.7 | 2.9 |
 
 > \* **Note on Claude-Opus-5-6:** `80 / 122` tasks hit the 90-minute timeout (counted as `0`). Full API/proxy logs were audited and confirmed zero API, rate-limit, or infrastructure errors; timeouts stem strictly from low token efficiency and excessive per-turn thinking latency under `High` effort (pass rate on the `42` tasks completed in time is `28.6%`, `12 / 42`).
 
