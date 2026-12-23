@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "subtle-temporal-modulation", "rolling-s
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D09 Music & Acoustics"
-taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l1 = "I. Micro-Perception"
 taxonomy_l2 = "I-A. Subtle Temporal Modulation"
 task_type = "I-A-1"
 modality = "silent_video"

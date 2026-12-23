@@ -13,7 +13,7 @@ keywords = ["animal-ethology", "canine-behavior", "attack-anticipation", "micro-
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D03 Life Sciences & Agri-Food"
-taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l1 = "I. Micro-Perception"
 taxonomy_l2 = "I-A. Subtle Temporal Modulation"
 task_type = "I-A-15"
 modality = "silent_video"

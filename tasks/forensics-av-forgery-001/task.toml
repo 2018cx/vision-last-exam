@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "forensics", "lip-sync", "dubbing-forger
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D12 Forensics & Authentication"
-taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l1 = "I. Micro-Perception"
 taxonomy_l2 = "I-A. Subtle Temporal Modulation"
 task_type = "I-A-10"
 modality = "audio_visual"

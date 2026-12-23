@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "identity-tracking", "15-puzzle", "blind
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D08 Games & Magic"
-taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l1 = "II. Hyper-Capacity"
 taxonomy_l2 = "II-A. High-Density Discrete Identity Tracking"
 task_type = "II-A-3"
 modality = "silent_video"

@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "hitbox", "fighting-game", "handcam", "f
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D08 Games & Magic"
-taxonomy_l1 = "III. Superhuman Inverse Decoding"
+taxonomy_l1 = "III. Super-Decoding"
 taxonomy_l2 = "III-A. Cross-Modal Action Inverse Decoding"
 task_type = "III-A-2"
 modality = "silent_video"

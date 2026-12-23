@@ -12,11 +12,11 @@
   <a href="https://harborframework.com/">Harbor 1.4</a>
 </p>
 
-<img src="media/overview.png" width="96%" alt="Vision's Last Exam overview: 122 native multimodal tasks across 12 domains and 3 visual capabilities (33 Perception, 25 Tracking, 64 Inverse Decoding)">
+<img src="media/overview.png" width="96%" alt="Vision's Last Exam overview: 122 native multimodal tasks across 12 domains and 3 visual capabilities (33 Micro-Perception, 25 Hyper-Capacity, 64 Super-Decoding)">
 
 </div>
 
-**Vision's Last Exam (VLE)** is a native multimodal benchmark testing whether frontier coding and multimodal agents can achieve **Superhuman Visual Intelligence**—detecting subtle spatiotemporal signals, tracking high-capacity motion, and inferring hidden physical causes from visible effects where even trained human observers fail.
+**Vision's Last Exam (VLE)** is a native multimodal benchmark testing whether frontier coding and multimodal agents can achieve **Superhuman Visual Intelligence**—detecting subtle spatiotemporal signals, tracking high-capacity motion, and inferring hidden causes and states from visible clues where even trained human observers fail.
 
 Release `v0.1` packages **122 standardized [Harbor 1.4](https://harborframework.com/) tasks** spanning **12 domains** (**77** silent videos with audio physically stripped, **30** synchronized audio-visual recordings, and **15** specialized multi-image suites). Every task is grounded in 100% objective measurements (physical sensors, precision scales, clinical diagnoses, industrial pixel masks, DNA barcoding, native acoustics, or unedited live captures), scored with a strict binary `{0, 1}` verifier, and backed by verified `oracle` solutions (**122 / 122** pass) and privacy-by-design framing (**108** strict zero-face, **11** public-media exceptions, **3** physiological signal tasks).
 
@@ -24,7 +24,7 @@ Release `v0.1` packages **122 standardized [Harbor 1.4](https://harborframework.
 
 We evaluate **6 frontier models** across all **122 tasks** under a shared **High-effort, strictly airgapped** setting (`web_search = 0`). Scores report **pass rate (%)** with binary `{0, 1}` grading (timeouts count as `0`). Best score per column is in **bold**. See the [interactive leaderboard](https://vision-last-exam.github.io/#results) for live updates.
 
-| Model | Effort | Overall (122) | Perception (33) | Tracking (25) | Inverse Decoding (64) |
+| Model | Effort | Overall (122) | Micro-Perception (33) | Hyper-Capacity (25) | Super-Decoding (64) |
 | :--- | :---: | ---: | ---: | ---: | ---: |
 | **GPT-6.3 Astra** | High | **34.4** | **39.4** | **28.0** | **34.4** |
 | **GPT-6.1 Sol** | High | 18.9 | 27.3 | 12.0 | 17.2 |
@@ -38,7 +38,7 @@ We evaluate **6 frontier models** across all **122 tasks** under a shared **High
 **Key Findings:**
 
 - **Large frontier headroom:** Even the leading model (**GPT-6.3 Astra**) solves only **34.4%** of VLE, while the other five score **9.8%–18.9%**, leaving nearly two-thirds of the benchmark unsolved.
-- **Steep drop on Tracking & Inverse Decoding:** Non-leading models drop sharply from **Perception** (15.2%–33.3%) to **Tracking** (0.0%–12.0%) and **Inverse Decoding** (7.8%–17.2%), whereas **GPT-6.3 Astra** separates itself by sustaining **28.0%** on Tracking and **34.4%** on Inverse Decoding.
+- **Steep drop on Hyper-Capacity & Super-Decoding:** Non-leading models drop sharply from **Micro-Perception** (15.2%–33.3%) to **Hyper-Capacity** (0.0%–12.0%) and **Super-Decoding** (7.8%–17.2%), whereas **GPT-6.3 Astra** separates itself by sustaining **28.0%** on Hyper-Capacity and **34.4%** on Super-Decoding.
 
 ## Benchmark Overview
 
@@ -48,13 +48,13 @@ VLE organizes its **122 tasks** along **3 visual capabilities (6 subcategories)*
 
 | Capability (L1) | Subcategory (L2) | Tasks | Silent Video | Audio-Visual | Multi-Image |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **I. Superhuman Sensory Perception** | I-A · Subtle Temporal Modulation | **15** | 9 | 6 | 0 |
+| **I. Micro-Perception** | I-A · Subtle Temporal Modulation | **15** | 9 | 6 | 0 |
 |  | I-B · Subtle Spatial & Optical Cues | **18** | 6 | 0 | 12 |
 | *Subtotal (I)* | | **33** | 15 | 6 | 12 |
-| **II. Hyper-Capacity Tracking** | II-A · High-Density Discrete Identity Tracking | **11** | 10 | 1 | 0 |
+| **II. Hyper-Capacity** | II-A · High-Density Discrete Identity Tracking | **11** | 10 | 1 | 0 |
 |  | II-B · High-Speed Continuous Physical State Tracking | **14** | 8 | 6 | 0 |
 | *Subtotal (II)* | | **25** | 18 | 7 | 0 |
-| **III. Superhuman Inverse Decoding** | III-A · Cross-Modal Action Inverse Decoding | **26** | 23 | 3 | 0 |
+| **III. Super-Decoding** | III-A · Cross-Modal Action Inverse Decoding | **26** | 23 | 3 | 0 |
 |  | III-B · Geometric & Physical Inverse Decoding | **38** | 21 | 14 | 3 |
 | *Subtotal (III)* | | **64** | 44 | 17 | 3 |
 | **Total** | **6 Subcategories** | **122** | **77** | **30** | **15** |

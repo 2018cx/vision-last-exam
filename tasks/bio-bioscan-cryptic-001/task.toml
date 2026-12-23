@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "ultra-fine-grained", "cryptic-species",
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D03 Life Sciences & Agri-Food"
-taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l1 = "I. Micro-Perception"
 taxonomy_l2 = "I-B. Subtle Spatial & Optical Cues"
 task_type = "I-B-2"
 modality = "multi_image"

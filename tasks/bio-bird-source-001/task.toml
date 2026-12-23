@@ -13,7 +13,7 @@ keywords = ["bioacoustics", "audio-visual-binding", "multi-target", "birds", "bi
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D03 Life Sciences & Agri-Food"
-taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l1 = "II. Hyper-Capacity"
 taxonomy_l2 = "II-A. High-Density Discrete Identity Tracking"
 task_type = "II-A-7"
 modality = "audio_visual"

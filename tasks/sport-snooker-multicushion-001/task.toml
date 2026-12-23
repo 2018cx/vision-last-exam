@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "snooker", "trajectory-prediction", "phy
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D07 Competitive Sports"
-taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l1 = "II. Hyper-Capacity"
 taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
 task_type = "II-B-2"
 modality = "silent_video"

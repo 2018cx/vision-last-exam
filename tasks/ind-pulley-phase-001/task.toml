@@ -13,7 +13,7 @@ keywords = ["vle", "rotary-diagnostics", "mechanical-fault", "phase-locking", "a
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D04 Industrial Engineering"
-taxonomy_l1 = "II. Hyper-Capacity Tracking"
+taxonomy_l1 = "II. Hyper-Capacity"
 taxonomy_l2 = "II-B. High-Speed Continuous Physical State Tracking"
 task_type = "II-B-9"
 modality = "audio_visual"

@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "video-audio", "av-desync", "temporal-al
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D10 Arts & Media"
-taxonomy_l1 = "I. Superhuman Sensory Perception"
+taxonomy_l1 = "I. Micro-Perception"
 taxonomy_l2 = "I-A. Subtle Temporal Modulation"
 task_type = "I-A-9"
 modality = "audio_visual"
