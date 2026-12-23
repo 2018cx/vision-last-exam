@@ -12,7 +12,7 @@
   <a href="https://harborframework.com/">Harbor 1.4</a>
 </p>
 
-<img src="media/overview.png" width="96%" alt="Vision's Last Exam 全景概览：覆盖 12 大领域与 3 大视觉能力的 122 道原生多模态任务（33 Micro-Perception、25 Hyper-Capacity、64 Super-Decoding）">
+<img src="media/overview.png" width="96%" alt="Vision's Last Exam 全景概览：覆盖 12 大领域与 3 大视觉能力的 122 道原生多模态任务（34 Micro-Perception、18 Hyper-Capacity、70 Super-Decoding）">
 
 </div>
 
@@ -24,25 +24,25 @@
 
 我们在全部 **122 道任务** 上对 **10 个前沿模型** 进行了统一评测（**High 推理档位、严格断网**，`web_search = 0`）。表中为严格 `{0, 1}` 判分下的**通过率（%）**（超时计为 `0`），每列最高分已**加粗**；更多实时更新见 [项目主页榜单](https://vision-last-exam.github.io/#results)。
 
-| 模型 | 推理档位 | 总通过率 (122) | Micro-Perception (33) | Hyper-Capacity (25) | Super-Decoding (64) |
+| 模型 | 推理档位 | 总通过率 (122) | Micro-Perception (34) | Hyper-Capacity (18) | Super-Decoding (70) |
 | :--- | :---: | ---: | ---: | ---: | ---: |
-| **GPT-6.3 Astra** | High | **34.4** | **39.4** | **28.0** | **34.4** |
-| **GPT-6.1 Sol** | High | 18.9 | 27.3 | 12.0 | 17.2 |
-| **DeepSeek-V4.1-1214** | High | 18.0 | 33.3 | 8.0 | 14.1 |
-| **Gemini-4-Neon** | High | 18.0 | 15.2 | 12.0 | 21.9 |
-| **Kimi-K3.2-Flash** | High | 14.8 | 21.2 | 12.0 | 12.5 |
-| **MiniMax-M4** | High | 11.5 | 21.2 | 8.0 | 7.8 |
-| **Claude-Opus-5-6**\* | High | 9.8\* | 15.2 | 0.0 | 10.9 |
-| **Qwen4-Max** | High | 9.8 | 12.1 | 4.0 | 10.9 |
-| **GPT-5.6 Sol** | High | 9.8 | 15.2 | 8.0 | 7.8 |
-| **DeepSeek-V4.1-Flash-1017** | High | 9.0 | 18.2 | 8.0 | 4.7 |
+| **GPT-6.3 Astra** | High | **34.4** | **32.4** | **50.0** | **31.4** |
+| **GPT-6.1 Sol** | High | 18.9 | 29.4 | 33.3 | 10.0 |
+| **DeepSeek-V4.1-1214** | High | 18.0 | 29.4 | 27.8 | 10.0 |
+| **Gemini-4-Neon** | High | 18.0 | 11.8 | 22.2 | 20.0 |
+| **Kimi-K3.2-Flash** | High | 14.8 | 17.6 | 27.8 | 10.0 |
+| **MiniMax-M4** | High | 11.5 | 20.6 | 22.2 | 4.3 |
+| **Claude-Opus-5-6**\* | High | 9.8\* | 11.8 | 0.0 | 11.4 |
+| **Qwen4-Max** | High | 9.8 | 8.8 | 16.7 | 8.6 |
+| **GPT-5.6 Sol** | High | 9.8 | 11.8 | 11.1 | 8.6 |
+| **DeepSeek-V4.1-Flash-1017** | High | 9.0 | 17.6 | 16.7 | 2.9 |
 
 > \* **关于 Claude-Opus-5-6 的说明**：有 `80 / 122` 题触发 90 分钟超时（按规则计为 `0`）。经全量网关与 API 审计确认 **0 次 API 报错、限流或基础设施异常**，超时完全由 `High` 档位下 token efficiency 偏低、单轮思考耗时过长所致（在正常交卷的 `42` 题中，通过率为 `28.6%`，即 `12 / 42`）。
 
 **核心发现：**
 
 - **前沿模型仍有巨大提升空间：** 即使领先的 **GPT-6.3 Astra** 也仅通过 **34.4%**，其余九个模型集中在 **9.0%–18.9%**，全库近三分之二的任务仍未被攻克。
-- **Hyper-Capacity 与 Super-Decoding 断崖显著：** 多数模型从 **Micro-Perception**（12.1%–33.3%）到 **Hyper-Capacity**（0.0%–12.0%）与 **Super-Decoding**（4.7%–21.9%）均大幅跳水，而 **GPT-6.3 Astra** 分别保持在 **28.0%** 与 **34.4%**，拉开了显著代差。
+- **Super-Decoding 为最显著瓶颈：** 在 70 道 **Super-Decoding** 任务上，其余模型普遍停留在 **2.9%–20.0%**（Micro-Perception 为 **8.8%–29.4%**，Hyper-Capacity 为 **0.0%–33.3%**），而 **GPT-6.3 Astra** 在三大维度上全面领先（Micro-Perception **32.4%**、Hyper-Capacity **50.0%**、Super-Decoding **31.4%**）。
 
 ## 基准结构总览
 
