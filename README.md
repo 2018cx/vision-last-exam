@@ -259,7 +259,7 @@ Browse by visual capability below, or see [tasks/README.md](tasks/README.md) for
 
 - **Code & Benchmark Harness:** Evaluation scripts, task manifests, and documentation are released under the [MIT License](LICENSE).
 - **Research Use Only:** This benchmark (`v0.1`) is provided strictly for non-commercial academic research and model evaluation. Commercial redistribution or training-set ingestion is prohibited.
-- **Media Provenance & Copyright:** Each task's `task.toml` records its `source_platform`, `source_id`, and `source_license`. Original captures and synthetic optics tasks use `CC-BY-4.0`; open academic dataset derivatives (Zenodo, HuggingFace, ETH3D, TUM RGB-D, NIST, etc.) remain governed by their original licenses; public video clips (YouTube, Bilibili) remain the copyright of their respective creators and are referenced solely for academic evaluation. Rights holders may [open an issue](https://github.com/vision-last-exam/vision-last-exam/issues/new) for prompt review and takedown.
+- **Media Provenance & Copyright:** Each task's `task.toml` records its `source_platform`, `source_id`, and `source_license`. Original captures and synthetic optics tasks use `CC-BY-4.0`; open academic dataset derivatives (Zenodo, HuggingFace, ETH3D, TUM RGB-D, NIST, etc.) remain governed by their original licenses; public video clips (YouTube, Bilibili) remain the copyright of their respective creators and are referenced solely for academic evaluation. Rights holders may [open an issue](https://github.com/vision-last-exam/vision-last-exam/issues/new) for prompt review and takedown. 
 
 ## Citation
 
