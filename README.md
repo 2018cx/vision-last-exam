@@ -9,7 +9,8 @@
   <a href="https://vision-last-exam.github.io/">Project Page &amp; Live Demo</a> &nbsp;·&nbsp;
   <a href="https://vision-last-exam.github.io/#results">Leaderboard</a> &nbsp;·&nbsp;
   <a href="tasks/README.md">Task Suite (122)</a> &nbsp;·&nbsp;
-  <a href="https://harborframework.com/">Harbor 1.4</a>
+  <a href="https://harborframework.com/">Harbor 1.4</a> &nbsp;·&nbsp;
+  <a href="#community">Community</a>
 </p>
 
 <img src="media/overview.png" width="96%" alt="Vision's Last Exam overview: 122 native multimodal tasks across 12 domains and 3 visual capabilities (34 Micro-Perception, 18 Hyper-Capacity, 70 Super-Decoding)">
@@ -274,3 +275,26 @@ If you use Vision's Last Exam (VLE) in your research, please cite:
   howpublished = {\url{https://github.com/vision-last-exam/vision-last-exam}}
 }
 ```
+
+## Community
+
+Welcome to the **Vision's Last Exam** open-source community! Find us here 👇
+
+- **Official website:** https://vision-last-exam.github.io/
+- **Leaderboard:** https://vision-last-exam.github.io/leaderboard/
+- **GitHub:** https://github.com/vision-last-exam/vision-last-exam
+- **X (Twitter):** https://x.com/kuro_xiro/status/2135800386695176261
+- **Xiaohongshu (RED):** https://xhslink.com/o/AOYCCyjJz03
+- **Paper:** Coming soon
+
+Join our WeChat developer group (Chinese):
+
+<p align="center">
+  <img src="media/community/vle-weixin-group.jpg" width="300" alt="Vision's Last Exam developer WeChat group QR code">
+</p>
+
+> The QR code expires periodically and is refreshed in this README — this one is valid through Dec 31. If it has expired, please open an issue and we will update it.
+
+Everyone is welcome to discuss anything about large models, share industry insights, and exchange open-source projects. 🈲 **No advertising, recruiting, or promotion** — for community collaborations, events, or other promotional content, please DM the group owner or an admin for approval first.
+
+👏 We keep tasks **open for long-term community contribution** — frequent contributors can apply to become a **co-author**.

@@ -9,7 +9,8 @@
   <a href="https://vision-last-exam.github.io/">项目主页与交互 Demo</a> &nbsp;·&nbsp;
   <a href="https://vision-last-exam.github.io/#results">实时榜单</a> &nbsp;·&nbsp;
   <a href="tasks/README_zh.md">完整任务规格 (122)</a> &nbsp;·&nbsp;
-  <a href="https://harborframework.com/">Harbor 1.4</a>
+  <a href="https://harborframework.com/">Harbor 1.4</a> &nbsp;·&nbsp;
+  <a href="#社区">社区</a>
 </p>
 
 <img src="media/overview.png" width="96%" alt="Vision's Last Exam 全景概览：覆盖 12 大领域与 3 大视觉能力的 122 道原生多模态任务（34 Micro-Perception、18 Hyper-Capacity、70 Super-Decoding）">
@@ -274,3 +275,28 @@ harbor run -p tasks/ -a oracle -n 4
   howpublished = {\url{https://github.com/vision-last-exam/vision-last-exam}}
 }
 ```
+
+## 社区
+
+欢迎大家来到 **Vision's Last Exam** 开源社区！你可以在这里找到我们 👇
+
+- **官方网站：** https://vision-last-exam.github.io/
+- **榜单：** https://vision-last-exam.github.io/leaderboard/
+- **GitHub：** https://github.com/vision-last-exam/vision-last-exam
+- **X（推特）：** https://x.com/kuro_xiro/status/2135800386695176261
+- **小红书：** https://xhslink.com/o/AOYCCyjJz03
+- **论文：** Coming soon
+
+加入我们的开发者微信群：
+
+<p align="center">
+  <img src="media/community/vle-weixin-group.jpg" width="300" alt="Vision's Last Exam 开发者社区微信群二维码">
+</p>
+
+> 二维码会周期性失效并在本 README 中更新——当前这张有效期至 12 月 31 日。若已过期，欢迎提 Issue 提醒我们更换。
+
+欢迎大家讨论任何大模型相关的问题！分享行业 insights！交流社区开源项目！
+
+本群 🈲 **发布广告、招聘信息等**，需要发布社区合作、活动通知或其他推广内容，请先私信群主与管理员确认。
+
+👏 社区面向开发者**长期开放任务贡献**，贡献较多者可以申请成为 **co-author**，项目 git clone 地址：`git clone https://github.com/vision-last-exam/vision-last-exam`。
