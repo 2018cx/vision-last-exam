@@ -9,12 +9,14 @@ keywords = ["vle","superhuman-vision","medical-imaging","histology","segmentatio
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D02 Clinical Medicine"
 capability = "III. Super-Decoding"
-modality = "image"
+modality = "multi_image"
 source_platform = "zenodo"
 source_id = "10.5281/zenodo.15310323"
 source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
-audio_removed = false
+audio_removed = true
+image_count = 500
+image_resolution = "80x80"
 reward_rule = "All 100 expert outline choices correct."
 [agent]
 timeout_sec = 7200
