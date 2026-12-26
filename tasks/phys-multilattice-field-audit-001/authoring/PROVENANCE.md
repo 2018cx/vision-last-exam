@@ -4,12 +4,12 @@ The underlying physical measurements were six separate diffraction sweeps of bov
 
 The local reference reconstructs from solver-visible PNGs and calibration only: finds physically significant resolved peaks under the specified photometry condition, estimates local background-corrected centroids, calculates the reciprocal scattering vector, searches the complete scan interval using all six scan-dependent orientation matrices, and chooses nearest Miller indices. All 332 observed peak tuples independently matched source indexed rows. The 24 fields have 70 repeated observations of the same Miller reflection in multiple exposures, two simultaneous peak pairs with overlapping source shoebox footprints, and minimum concurrent centroid separation 3.20679 pixels. The minimum runner-up residual margin is 0.02856035 and maximum best residual is 0.07899516. Midpoint-only indexing misassigns three observations. Independent centroid controls using the peak coordinate alone, a 3×3 weighted centroid, and a 7×7 weighted centroid each returned all 332 source-supported tuples.
 
-No target pixel positions, number of qualifying peaks by field, or source-reflection table are present in solver inputs. Only the PNGs, field origins and frame indices, and calibration matrices are packaged in environment/assets.zip and extracted directly into /workspace; neither source labels nor reference code are copied into the solver environment. The PNG metadata is empty. Source checksums are retained in solution/source-sha256.txt; solver asset hashes in solution/asset-sha256.txt.
+No target pixel positions, number of qualifying peaks by field, or source-reflection table are present in solver inputs. Only the PNGs, field origins and frame indices, and calibration matrices are stored unpacked under environment/assets/ and copied directly into /workspace; neither source labels nor reference code are copied into the solver environment. The PNG metadata is empty. Source checksums are retained in authoring/source-sha256.txt; solver asset hashes in authoring/asset-sha256.txt.
 
 Reproduction (local task entry-point verification, not an actual Harbor/Docker Oracle run):
 
     tmp=$(mktemp -d)
-    python3 -m zipfile -e environment/assets.zip "$tmp"
+    cp -a environment/assets/. "$tmp/"
     VLE_WORKSPACE_DIR="$tmp" bash solution/solve.sh
     VLE_WORKSPACE_DIR="$tmp" VLE_LOG_DIR="$tmp/logs" bash tests/test.sh
 
@@ -27,8 +27,8 @@ Three independent GPT-6.2 Sol High blind trials were completed on the frozen sol
 
 Observed pass rate 1/3 (33.3%). These are independent local blind runs, not official Harbor evaluation results. Seven rejection controls (missing output, blank, one missing observation, one extra observation, duplicate, noninteger index and entirely empty fields) produced reward 0; order-permutation of every correct observation set produced reward 1.
 
-The packaging change is lossless: every archive member is byte-for-byte identical to its original frozen solver-visible file and no answer is present. The unpacked package is tested again with the same solution/solve.sh and tests/test.sh.
+The packaging change is lossless: every unpacked asset is byte-for-byte identical to its original frozen solver-visible file and no answer is present. The unpacked package is tested again with the same solution/solve.sh and tests/test.sh.
 
 ## Source replay
 
-Fetch the 25 CBF archives sum_01.cbf.bz2 through sum_25.cbf.bz2, refined.expt and refined.refl from the source DOI's record, https://zenodo.org/records/5569344, placing them in a local source directory. Validate against solution/source-sha256.txt. The source decoder scripts are provided; in that source directory, compile source_decode.c to the executable decode and invoke source_decode_frames.py (Python, NumPy). For construction replay use NumPy 2.3.5, SciPy 1.17.0, Pillow, and MessagePack. Extract environment/assets.zip into environment/assets to provide the frozen calibration and then run VLE_DIFFRACTION_SOURCE=/absolute/path/to/source python solution/build.py; confirm image checks against solution/asset-sha256.txt. This procedure is not required by the solver.
+Fetch the 25 CBF archives sum_01.cbf.bz2 through sum_25.cbf.bz2, refined.expt and refined.refl from the source DOI's record, https://zenodo.org/records/5569344, placing them in a local source directory. Validate against authoring/source-sha256.txt. The source decoder scripts are provided; in that source directory, compile source_decode.c to the executable decode and invoke source_decode_frames.py (Python, NumPy). For construction replay use NumPy 2.3.5, SciPy 1.17.0, Pillow, and MessagePack. Use the existing environment/assets/ directory containing the frozen calibration and then run VLE_DIFFRACTION_SOURCE=/absolute/path/to/source python authoring/build.py; confirm image checks against authoring/asset-sha256.txt. This procedure is not required by the solver.

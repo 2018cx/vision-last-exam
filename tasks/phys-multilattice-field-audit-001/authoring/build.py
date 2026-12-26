@@ -1,7 +1,8 @@
 from pathlib import Path
-import json,msgpack,numpy as np,os
+import json,msgpack,numpy as np,os,sys
 from PIL import Image
 from scipy.spatial import cKDTree
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "solution"))
 from field_index import detect,make_index
 base=Path(__file__).resolve().parent.parent; src=Path(os.environ.get('VLE_DIFFRACTION_SOURCE',str(base.parent/'source')));assets=base/'environment/assets'
 D=msgpack.unpackb((src/'refined.refl').read_bytes(),raw=False,strict_map_key=False)[2]['data']
@@ -53,4 +54,4 @@ for n in range(22000):
 print('total',len(fields),sum(map(len,truth.values())))
 (assets/'fields.json').write_text(json.dumps(fields))
 (base/'tests/gt.json').write_text(json.dumps({'fields':truth}))
-(base/'solution/source_matches.json').write_text(json.dumps(evidence))
+(base/'authoring/source_matches.json').write_text(json.dumps(evidence))

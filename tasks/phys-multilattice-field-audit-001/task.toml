@@ -16,6 +16,8 @@ source_platform = "Zenodo"
 source_id = "10.5281/zenodo.5569344"
 source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 96
 image_resolution = "72x72"
 reward_rule = "binary exact: all 24 field observation sets must match"
 
