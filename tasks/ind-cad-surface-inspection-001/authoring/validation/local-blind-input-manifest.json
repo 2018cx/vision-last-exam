@@ -25,5 +25,12 @@
   "model": "gpt-6.1-sol",
   "reasoning_effort": "high",
   "n": 3,
-  "qualification": "observed pass rate < 0.50"
+  "qualification": "observed pass rate < 0.50",
+  "post_blind_instruction_encoding_normalization": {
+    "reason": "Harbor 0.31.0 CI could not decode the original GB18030 instruction.md as UTF-8. Converted encoding only; Unicode text and line endings preserved exactly.",
+    "historical_solver_input_sha256": "48edf5b8e26d2da9ab9e5c8c53ad72a85cb9a3dc621bb11d120144c18dbfb44e",
+    "current_utf8_instruction_sha256": "46813823c6ed5665b542cc30c03aebd1848c6098d9c6d3599c33e8f4ac9468af",
+    "roundtrip_gb18030_exact": true,
+    "blind_runs_are_historical": true
+  }
 }
