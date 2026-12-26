@@ -1,0 +1,130 @@
+name: PR Queue & Reviewer Routing
+
+# Runs solely from the trusted base branch (never checks out untrusted PR code):
+# 1. When 'ci' finishes on a PR: flips queue label (waiting-on-author vs waiting-on-reviewer)
+#    and assigns a domain reviewer from .github/reviewers.toml once CI is green.
+# 2. On review events, reconcile the live head and CI before marking ready-to-merge.
+#    A review requesting changes still asks the author to act.
+# 3. Reconcile live CI/reviews on re-request, head updates and manual dispatch.
+
+on:
+  workflow_run:
+    workflows: ["ci", "Review Event Bridge"]
+    types: [completed]
+  pull_request_target:
+    types: [review_requested, synchronize]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "PR number to manually sync queue labels & reviewer assignment"
+        required: true
+
+permissions:
+  pull-requests: write
+  issues: write
+  actions: read
+  contents: read
+
+concurrency:
+  group: pr-queue-${{ inputs.pr_number || github.event.pull_request.number || github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
+
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted queue scripts & reviewer table
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/reviewers.toml
+            .github/scripts/sync_pr_queue.py
+            registry.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download review-context artifact (if triggered by review)
+        if: >-
+          github.event_name == 'workflow_run' &&
+          github.event.workflow_run.name == 'Review Event Bridge' &&
+          github.event.workflow_run.conclusion == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: review-context
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Route PR queue state & reviewer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          WF_NAME: ${{ github.event.workflow_run.name }}
+          WF_EVENT: ${{ github.event.workflow_run.event }}
+          WF_PATH: ${{ github.event.workflow_run.path }}
+          WF_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          WF_HEAD_REF: ${{ github.event.workflow_run.head_branch }}
+          PR_ACTION: ${{ github.event.action }}
+          WF_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          WF_PRS_JSON: ${{ toJson(github.event.workflow_run.pull_requests) }}
+          TARGET_PR: ${{ github.event.pull_request.number || inputs.pr_number }}
+        run: |
+          set -euo pipefail
+
+          if [ "$EVENT_NAME" = "pull_request_target" ]; then
+            ROUTE_EVENT=reconcile
+            if [ "$PR_ACTION" = "review_requested" ]; then
+              ROUTE_EVENT=review_requested
+            fi
+            python3 .github/scripts/sync_pr_queue.py \
+              --repo "$REPO" --pr "$TARGET_PR" --event "$ROUTE_EVENT"
+            exit 0
+          fi
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            python3 .github/scripts/sync_pr_queue.py \
+              --repo "$REPO" --pr "$TARGET_PR" --event reconcile
+            exit 0
+          fi
+
+          if [ "$WF_NAME" = "Review Event Bridge" ] && [ "${WF_PATH%%@*}" = ".github/workflows/review-trigger.yml" ] && [ "$WF_EVENT" = "pull_request_review" ]; then
+            CTX_FILE=""
+            [ -f context.json ] && CTX_FILE="context.json"
+            [ -z "$CTX_FILE" ] && [ -f review-meta/context.json ] && CTX_FILE="review-meta/context.json"
+            if [ -z "$CTX_FILE" ]; then
+              echo "No review context artifact; skipping."
+              exit 0
+            fi
+            PR_NUM=$(jq -r '.pr_number' "$CTX_FILE")
+            python3 .github/scripts/sync_pr_queue.py \
+              --repo "$REPO" --pr "$PR_NUM" --event review_submitted
+            exit 0
+          fi
+
+          # Push/manual CI is not PR CI; it may not run either task trial.
+          if [ "$WF_NAME" != "ci" ] || [ "${WF_PATH%%@*}" != ".github/workflows/ci.yml" ] || [ "$WF_EVENT" != "pull_request" ]; then
+            echo "Ignoring non-PR CI event ($WF_EVENT)."
+            exit 0
+          fi
+
+          # Use an explicit GitHub association where available. For forks
+          # GitHub often returns an empty list; the trusted script then checks
+          # for a unique open PR with the exact head SHA, repository and branch.
+          PR_COUNT=$(echo "$WF_PRS_JSON" | jq 'length')
+          if [ "$PR_COUNT" -eq 1 ]; then
+            PR_NUM=$(echo "$WF_PRS_JSON" | jq -r '.[0].number')
+            python3 .github/scripts/sync_pr_queue.py \
+              --repo "$REPO" --pr "$PR_NUM" --event ci_completed \
+              --ci-head-sha "$WF_HEAD_SHA"
+          elif [ "$PR_COUNT" -eq 0 ]; then
+            python3 .github/scripts/sync_pr_queue.py \
+              --repo "$REPO" --event ci_completed --ci-head-sha "$WF_HEAD_SHA" \
+              --ci-head-repo "$WF_HEAD_REPO" --ci-head-ref "$WF_HEAD_REF"
+          else
+            echo "Ambiguous PR associations for commit $WF_HEAD_SHA; nothing to route."
+          fi
