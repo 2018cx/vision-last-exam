@@ -121,7 +121,13 @@ def load_frozen_v01() -> dict[str, dict]:
 
 def tracked_task_paths(task_id: str) -> list[str] | None:
     try:
-        lines = git_lines(["ls-tree", "-r", "--name-only", "HEAD", f"tasks/{task_id}"])
+        # NUL-delimited paths avoid Git C-quoting non-ASCII names, which would
+        # otherwise hide assets from both structural and completeness checks.
+        raw = subprocess.check_output(
+            ["git", "ls-tree", "-r", "-z", "--name-only", "HEAD", f"tasks/{task_id}"],
+            cwd=REPO_ROOT,
+        )
+        lines = [p for p in os.fsdecode(raw).split("\0") if p]
     except subprocess.CalledProcessError:
         return None
     if not lines:
@@ -553,6 +559,7 @@ def validate_task(
     source_idx: dict[tuple[str, str], list[str]],
     bigram_idx: dict[str, set[str]],
     check_media: bool = True,
+    require_materialized_media: bool = False,
 ) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -573,6 +580,21 @@ def validate_task(
     disk_paths = collect_disk_paths(task_dir)
     git_paths = tracked_task_paths(task_id)
     all_paths = sorted(set(disk_paths) | set(git_paths or []))
+
+    # A sparse full-corpus pass intentionally omits unchanged media. A scoped
+    # PR or target check must not silently report success without inspecting
+    # every tracked asset in scope.
+    if check_media and require_materialized_media:
+        missing_assets = [
+            p for p in (git_paths or [])
+            if p.startswith("environment/assets/") and not (task_dir / p).is_file()
+        ]
+        if missing_assets:
+            errors.append(
+                f"{len(missing_assets)} tracked environment/assets file(s) not materialized "
+                f"(e.g. {missing_assets[0]}); run git sparse-checkout add "
+                f"'/tasks/{task_id}/environment/assets/**' before scoped media validation"
+            )
 
     for rel in all_paths:
         parts = rel.split("/")
@@ -926,6 +948,7 @@ def main() -> int:
             source_idx=source_idx,
             bigram_idx=bigram_idx,
             check_media=True,
+            require_materialized_media=bool(args.pr_base or args.task_dirs),
         )
         results.append((tdir.name, terrs, twarns))
         if terrs:

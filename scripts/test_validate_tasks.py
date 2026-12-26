@@ -146,6 +146,38 @@ class ValidateTasksTests(unittest.TestCase):
             self.assertIn("phys-existing-001", warns[0])
 
 
+    def test_scoped_validation_requires_sparse_assets_but_full_corpus_can_skip(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            task = populate_valid_task(root / "tasks")
+            other = populate_valid_task(root / "tasks", "phys-other-demo-001")
+            nested = task / "environment" / "assets" / "nested" / "séquence.png"
+            nested.parent.mkdir()
+            nested.write_bytes(make_png())
+
+            def git(*args: str) -> None:
+                subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+
+            git("init")
+            git("add", ".")
+            git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                "commit", "-m", "Add fixture tasks")
+            git("sparse-checkout", "set", "--no-cone", "/*",
+                "!/tasks/*/environment/assets/*", "!/tasks/*/environment/assets/**", "!/media/**")
+            self.assertFalse(nested.exists())
+            with mock.patch.object(vt, "REPO_ROOT", root):
+                kwargs = dict(frozen_tasks={}, source_idx={}, bigram_idx={}, check_media=True)
+                errors, _ = vt.validate_task(task, **kwargs)
+                self.assertEqual(errors, [])  # full-corpus pass is intentionally sparse
+                errors, _ = vt.validate_task(task, require_materialized_media=True, **kwargs)
+                self.assertIn("2 tracked environment/assets file(s) not materialized", "\n".join(errors))
+                # Same recursive re-inclusion pattern used by the CI workflow.
+                git("sparse-checkout", "add", f"/tasks/{task.name}/environment/assets/**")
+                self.assertTrue(nested.is_file())
+                self.assertFalse((other / "environment" / "assets" / "sample.png").exists())
+                errors, _ = vt.validate_task(task, require_materialized_media=True, **kwargs)
+                self.assertEqual(errors, [])
+
     def check_sidecar(self, sidecar_probe: dict | None, modality: str = "audio_visual", audio_removed: bool = False) -> list[str]:
         """Mock ffprobe, not the validator, so all branches run without ffmpeg."""
         with tempfile.TemporaryDirectory() as td:
