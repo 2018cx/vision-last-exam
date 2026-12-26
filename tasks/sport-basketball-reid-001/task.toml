@@ -7,14 +7,16 @@ description = "Sparse multi-player basketball correspondence under natural overl
 keywords = ["vle","sports","basketball","multi-object-tracking","appearance","temporal-correspondence","occlusion"]
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
-domain = "Sports & Biomechanics"
+domain = "D07 Competitive Sports"
 capability = "I. Micro-Perception"
 modality = "multi_image"
 source_platform = "Zenodo"
 source_id = "21303900"
 source_license = "CC-BY-4.0"
-face_policy = "head-cropped-overlap-redacted"
+face_policy = "strict_zero_face"
 audio_removed = true
+image_count = 240
+image_resolution = "variable: width 23–61 px, height 35–67 px"
 reward_rule = "Binary 1 iff all 192 discrete correspondence labels exactly match."
 [agent]
 timeout_sec = 7200

@@ -13,8 +13,8 @@ Independent reference code reconstructs the exact correspondence using ONLY solv
 Local entrypoints:
 ```sh
 mkdir -p /tmp/basket-reference /tmp/basket-logs
-python -m zipfile -e environment/assets.zip /tmp/basket-reference
+cp -a environment/assets /tmp/basket-reference/assets
 VLE_WORKSPACE_DIR=/tmp/basket-reference bash solution/solve.sh
 VLE_WORKSPACE_DIR=/tmp/basket-reference VLE_LOG_DIR=/tmp/basket-logs bash tests/test.sh
 ```
-The environment archive contains only the original 240 visible PNG crops and proposal JSON (241 byte-identical files), extracted to /workspace/assets during image build. Actual Docker/Harbor execution is not claimed.
+The environment assets contain only the original 240 visible PNG crops and proposal JSON (241 byte-identical files), copied unchanged to /workspace/assets during image build. PNG widths range from 23 to 61 pixels and heights from 35 to 67 pixels; the original variable crop geometry is retained. Actual Docker/Harbor execution is not claimed.

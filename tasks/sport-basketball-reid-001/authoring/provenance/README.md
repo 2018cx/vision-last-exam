@@ -1,4 +1,4 @@
-To regenerate from the licensed archive, obtain the video and GT members named in PROVENANCE.md and place them under raw/UVY/basketball_V04/ in a separate working directory. In that directory run:
+To regenerate from the licensed archive, obtain the video and GT members named in ../PROVENANCE.md and place them under raw/UVY/basketball_V04/ in a separate working directory. In that directory run:
 ```sh
 mkdir -p frames
 ffmpeg -v error -i raw/UVY/basketball_V04/vid_HqjBrKOjtDM.mp4 -vf "select='not(mod(n,3))'" -vsync 0 -q:v 2 frames/f%04d.jpg
