@@ -9,7 +9,9 @@
   <a href="https://vision-last-exam.github.io/">Project Page &amp; Live Demo</a> &nbsp;·&nbsp;
   <a href="https://vision-last-exam.github.io/#results">Leaderboard</a> &nbsp;·&nbsp;
   <a href="tasks/README.md">Task Suite (122)</a> &nbsp;·&nbsp;
-  <a href="https://harborframework.com/">Harbor 1.4</a>
+  <a href="https://harborframework.com/">Harbor 1.4</a> &nbsp;·&nbsp;
+  <a href="#contributing">Contributing</a> &nbsp;·&nbsp;
+  <a href="#community">Community</a>
 </p>
 
 <img src="media/overview.png" width="96%" alt="Vision's Last Exam overview: 122 native multimodal tasks across 12 domains and 3 visual capabilities (34 Micro-Perception, 18 Hyper-Capacity, 70 Super-Decoding)">
@@ -259,7 +261,7 @@ Browse by visual capability below, or see [tasks/README.md](tasks/README.md) for
 
 - **Code & Benchmark Harness:** Evaluation scripts, task manifests, and documentation are released under the [MIT License](LICENSE).
 - **Research Use Only:** This benchmark (`v0.1`) is provided strictly for non-commercial academic research and model evaluation. Commercial redistribution or training-set ingestion is prohibited.
-- **Media Provenance & Copyright:** Each task's `task.toml` records its `source_platform`, `source_id`, and `source_license`. Original captures and synthetic optics tasks use `CC-BY-4.0`; open academic dataset derivatives (Zenodo, HuggingFace, ETH3D, TUM RGB-D, NIST, etc.) remain governed by their original licenses; public video clips (YouTube, Bilibili) remain the copyright of their respective creators and are referenced solely for academic evaluation. Rights holders may [open an issue](https://github.com/vision-last-exam/vision-last-exam/issues/new) for prompt review and takedown.
+- **Media Provenance & Copyright:** Each task's `task.toml` records its `source_platform`, `source_id`, and `source_license`. Original captures and synthetic optics tasks use `CC-BY-4.0`; open academic dataset derivatives (Zenodo, HuggingFace, ETH3D, TUM RGB-D, NIST, etc.) remain governed by their original licenses; public video clips (YouTube, Bilibili) remain the copyright of their respective creators and are referenced solely for academic evaluation. Rights holders may [open an issue](https://github.com/vision-last-exam/vision-last-exam/issues/new) for prompt review and takedown. 
 
 ## Citation
 
@@ -274,3 +276,36 @@ If you use Vision's Last Exam (VLE) in your research, please cite:
   howpublished = {\url{https://github.com/vision-last-exam/vision-last-exam}}
 }
 ```
+
+## Contributing
+
+**Vision's Last Exam** is maintained as a **continuous, community-driven benchmark** and welcomes long-term task contributions from researchers and domain experts:
+
+- **New Tasks via Pull Requests, Task Feedback via Issues:** New tasks follow the standard Harbor 1.4 directory contract (`tasks/<domain>-<task>-<nnn>/`) with objective ground truth, deterministic binary `{0, 1}` verification, and a verified `oracle` solution. To report a bug, grading issue, or takedown request on an existing task, please [open an issue](https://github.com/vision-last-exam/vision-last-exam/issues/new).
+- **Release Policy:** Release `v0.1` (**122 tasks**) is frozen as a stable evaluation baseline. Approved community task PRs are merged continuously into the repository and promoted into versioned releases (`v0.2+`) with batched leaderboard evaluations.
+- **Attribution & Co-Authorship Rules:** Contributors whose tasks ship in an official release are credited in the release notes and repository citation, and substantial contributors are eligible for **paper and release co-authorship**.
+
+> **Coming Soon:** Detailed **PR submission guidelines (`CONTRIBUTING.md`)**, automated task validation checks, the **`v0.2+` release roadmap**, and **co-authorship criteria** will be published shortly. Feel free to join our [Community](#community) in the meantime to discuss task ideas.
+
+## Community
+
+Welcome to the **Vision's Last Exam** open-source community! Find us here 👇
+
+- **Official website:** https://vision-last-exam.github.io/
+- **Leaderboard:** https://vision-last-exam.github.io/leaderboard/
+- **GitHub:** https://github.com/vision-last-exam/vision-last-exam
+- **X (Twitter):** https://x.com/kuro_xiro/status/2135800386695176261
+- **Xiaohongshu (RED):** https://xhslink.com/o/AOYCCyjJz03
+- **Paper:** Coming soon
+
+Join our WeChat developer group (Chinese):
+
+<p align="center">
+  <img src="media/community/vle-weixin-group.jpg" width="300" alt="Vision's Last Exam developer WeChat group QR code">
+</p>
+
+> The QR code expires periodically and is refreshed in this README — this one is valid through Dec 31. If it has expired, please open an issue and we will update it.
+
+Everyone is welcome to discuss anything about large models, share industry insights, and exchange open-source projects. 🈲 **No advertising, recruiting, or promotion** — for community collaborations, events, or other promotional content, please DM the group owner or an admin for approval first.
+
+👏 We keep tasks **open for long-term community contribution** — frequent contributors can apply to become a **co-author**.
