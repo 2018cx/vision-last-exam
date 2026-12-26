@@ -3,10 +3,13 @@
 
 from __future__ import annotations
 
+import json
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import zlib
 from pathlib import Path
 
@@ -142,6 +145,78 @@ class ValidateTasksTests(unittest.TestCase):
             self.assertEqual(len(warns), 1)
             self.assertIn("phys-existing-001", warns[0])
 
+
+    def check_sidecar(self, sidecar_probe: dict | None, modality: str = "audio_visual", audio_removed: bool = False) -> list[str]:
+        """Mock ffprobe, not the validator, so all branches run without ffmpeg."""
+        with tempfile.TemporaryDirectory() as td:
+            task = Path(td)
+            assets = task / "environment" / "assets"
+            assets.mkdir(parents=True)
+            (assets / "silent.mp4").write_bytes(b"synthetic video placeholder")
+            (assets / "sidecar.wav").write_bytes(b"synthetic audio placeholder")
+            video_probe = {"streams": [{"codec_type": "video", "width": 16, "height": 16}]}
+
+            def probe(command: list[str], **kwargs: object) -> str:
+                if Path(command[-1]).suffix == ".mp4":
+                    return json.dumps(video_probe)
+                if sidecar_probe is None:
+                    raise subprocess.CalledProcessError(1, command)
+                return json.dumps(sidecar_probe)
+
+            errors: list[str] = []
+            with mock.patch.object(vt.shutil, "which", return_value="ffprobe"), mock.patch.object(
+                vt.subprocess, "check_output", side_effect=probe
+            ) as calls:
+                vt.check_media_and_size(
+                    task, False,
+                    {"modality": modality, "audio_removed": audio_removed,
+                     "source_id": "fixture-987654", "video_resolution": "16x16"},
+                    errors, [],
+                )
+                self.assertEqual({Path(c.args[0][-1]).name for c in calls.call_args_list},
+                                 {"silent.mp4", "sidecar.wav"})
+            return errors
+
+    def test_valid_standalone_audio_satisfies_audio_visual(self) -> None:
+        self.assertEqual(self.check_sidecar({"streams": [{"codec_type": "audio"}]}), [])
+
+    def test_invalid_or_streamless_standalone_audio_does_not_satisfy_audio_visual(self) -> None:
+        for probe, message in [(None, "ffprobe failed"), ({"streams": []}, "no decodable audio stream")]:
+            with self.subTest(probe=probe):
+                errors = "\n".join(self.check_sidecar(probe))
+                self.assertIn("sidecar.wav", errors)
+                self.assertIn(message, errors)
+                self.assertIn("nor valid standalone audio streams", errors)
+
+    def test_standalone_audio_metadata_uses_video_anti_leak_rules(self) -> None:
+        errors = "\n".join(self.check_sidecar({
+            "format": {"tags": {"comment": "https://zenodo.org/records/987654",
+                                "title": "fixture-987654"}},
+            "streams": [{"codec_type": "audio", "tags": {"location": "+0.0+0.0/"}}],
+        }))
+        self.assertIn("sidecar.wav: potential provenance leak in metadata format.comment", errors)
+        self.assertIn("source_id 'fixture-987654' leaked in metadata format.title", errors)
+        self.assertIn("GPS/location metadata present in stream[0].location", errors)
+
+    def test_standalone_audio_rejected_when_audio_removed(self) -> None:
+        probe = {"streams": [{"codec_type": "audio"}]}
+        for modality in ("silent_video", "multi_image"):
+            with self.subTest(modality=modality):
+                self.assertIn("must not contain standalone audio",
+                              "\n".join(self.check_sidecar(probe, modality, True)))
+
+    def test_ffprobe_absent_retains_optional_media_probe_behavior(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            assets = Path(td) / "environment" / "assets"
+            assets.mkdir(parents=True)
+            (assets / "sidecar.wav").write_bytes(b"placeholder")
+            errors: list[str] = []
+            with mock.patch.object(vt.shutil, "which", return_value=None), mock.patch.object(
+                vt.subprocess, "check_output"
+            ) as calls:
+                vt.check_media_and_size(Path(td), False, {"modality": "audio_visual"}, errors, [])
+                calls.assert_not_called()
+            self.assertEqual(errors, [])
 
 if __name__ == "__main__":
     unittest.main()
