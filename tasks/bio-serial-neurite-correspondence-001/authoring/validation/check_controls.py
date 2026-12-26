@@ -1,6 +1,6 @@
 import copy,json,importlib.util
 from pathlib import Path
-T=Path(__file__).resolve().parents[1];s=importlib.util.spec_from_file_location('g',T/'tests/evaluate.py');g=importlib.util.module_from_spec(s);s.loader.exec_module(g)
+T=Path(__file__).resolve().parents[2];s=importlib.util.spec_from_file_location('g',T/'tests/evaluate.py');g=importlib.util.module_from_spec(s);s.loader.exec_module(g)
 gt=json.loads((T/'tests/gt.json').read_text());key=next(iter(gt['queries']));rel=next(iter(gt['relations']))
 def p():return copy.deepcopy(gt)
 def score(x):return g.evaluate(gt,x)['reward']
@@ -16,4 +16,4 @@ x=p();x['relations']={k:True for k in x['relations']};out['all_same']=score(x)
 x=p();x['relations']={k:False for k in x['relations']};out['all_different']=score(x)
 out['empty']=score({})
 assert out['exact_expert_labels']==1 and all(v==0 for k,v in out.items() if k!='exact_expert_labels')
-(T/'validation/controls.json').write_text(json.dumps(out,indent=2)+'\n');print(out)
+(T/'authoring/validation/controls.json').write_text(json.dumps(out,indent=2)+'\n');print(out)

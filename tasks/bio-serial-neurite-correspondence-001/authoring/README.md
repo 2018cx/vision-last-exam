@@ -14,8 +14,8 @@ harbor trial start -p tasks/bio-serial-neurite-correspondence-001 -a oracle
 
 Local reference/scorer:
 ```bash
-python solution/reference.py --workspace environment/assets --output validation/local-replay-answer.json
-python tests/evaluate.py --gt tests/gt.json --pred validation/local-replay-answer.json --reward validation/local-replay-reward.txt --report validation/local-replay-report.json
+python solution/reference.py --workspace environment/assets --output authoring/validation/local-replay-answer.json
+python tests/evaluate.py --gt tests/gt.json --pred authoring/validation/local-replay-answer.json --reward authoring/validation/local-replay-reward.txt --report authoring/validation/local-replay-report.json
 ```
 
 ## Source and rights

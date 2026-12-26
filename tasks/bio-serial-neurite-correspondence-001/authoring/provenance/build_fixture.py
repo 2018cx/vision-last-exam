@@ -7,7 +7,7 @@ from scipy import ndimage as ndi
 import argparse
 pa=argparse.ArgumentParser();pa.add_argument('--source-dir',type=Path,required=True);pa.add_argument('--task',type=Path,required=True);args=pa.parse_args()
 D=args.source_dir
-T=args.task;A=T/'environment/assets';P=T/'provenance';G=T/'tests'
+T=args.task;A=T/'environment/assets';P=T/'authoring/provenance';G=T/'tests'
 for p in [A,P,G]:p.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(T/'solution'))
 from propagate import flows,predict_votes,major,labels_at,METHODS
