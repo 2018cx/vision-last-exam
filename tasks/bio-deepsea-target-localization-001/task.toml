@@ -9,7 +9,7 @@ keywords = ["vle", "deep-sea", "marine-biology", "visual-tracking", "pixel-local
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
-domain = "D03 Biology"
+domain = "D03 Life Sciences & Agri-Food"
 capability = "II. Hyper-Capacity"
 modality = "multi_image"
 source_platform = "huggingface"

@@ -1,6 +1,6 @@
 # Deep-sea pixel-only target localization
 
-**D03 Biology · II. Hyper-Capacity · Multi-image · Strict zero-face · Binary reward**
+**D03 Life Sciences & Agri-Food · II. Hyper-Capacity · Multi-image · Strict zero-face · Binary reward**
 
 Underwater surveys require dense visual recognition over camera motion, weakly textured seafloor imagery, nonrigid targets, scale change and exits from the camera field. This task provides only an initial bounding box per selected individual and actual source-resolution frames. Unlike candidate-box association, no later detection or position annotation is provided; the agent must localize each individual at the pixel level and infer whether it has left the field of view.
 
@@ -40,10 +40,10 @@ python solution/reference.py --assets environment/assets --output answer.json
 python tests/evaluate.py --gt tests/gt.json --pred answer.json --reward reward.txt --report report.json
 ```
 
-See `validation/` for frozen hashes, genuine local reference replay, controls and score reports. See `provenance/` for the exact source records and query/annotation audit.
+See `authoring/validation/` for frozen hashes, genuine local reference replay, controls and score reports. See `authoring/provenance/` for the exact source records and query/annotation audit.
 
 ## Attribution and license
 
 Kevin Barnard, Elaine Liu, Kristine Walz, Brian Schlining, Nancy Jacobsen Stout, and Lonny Lundsten. *DeepSea MOT: A benchmark dataset for multi-object tracking on deep-sea video*. arXiv:2509.03499, 2025. [Paper](https://arxiv.org/abs/2509.03499) · [Dataset (pinned)](https://huggingface.co/datasets/MBARI-org/DeepSea-MOT/tree/61ecbda8acb2749f3771d7192c51341267da2f37).
 
-Imagery and annotation-derived data remain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `provenance/LICENSE.assets.md`. Benchmark code and documentation follow repository MIT license.
+Imagery and annotation-derived data remain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `authoring/provenance/LICENSE.assets.md`. Benchmark code and documentation follow repository MIT license.
