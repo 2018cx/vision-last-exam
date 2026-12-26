@@ -9,7 +9,9 @@
   <a href="https://vision-last-exam.github.io/">项目主页与交互 Demo</a> &nbsp;·&nbsp;
   <a href="https://vision-last-exam.github.io/#results">实时榜单</a> &nbsp;·&nbsp;
   <a href="tasks/README_zh.md">完整任务规格 (122)</a> &nbsp;·&nbsp;
-  <a href="https://harborframework.com/">Harbor 1.4</a>
+  <a href="https://harborframework.com/">Harbor 1.4</a> &nbsp;·&nbsp;
+  <a href="#参与贡献">参与贡献</a> &nbsp;·&nbsp;
+  <a href="#社区">社区</a>
 </p>
 
 <img src="media/overview.png" width="96%" alt="Vision's Last Exam 全景概览：覆盖 12 大领域与 3 大视觉能力的 122 道原生多模态任务（34 Micro-Perception、18 Hyper-Capacity、70 Super-Decoding）">
@@ -274,3 +276,38 @@ harbor run -p tasks/ -a oracle -n 4
   howpublished = {\url{https://github.com/vision-last-exam/vision-last-exam}}
 }
 ```
+
+## 参与贡献
+
+**Vision's Last Exam** 作为**持续演进的开源社区评测基准（Continuous Benchmark）**，长期欢迎研究者与各领域专家贡献高质量多模态任务：
+
+- **新题直接提 PR，问题反馈提 Issue：** 新增任务遵循标准 Harbor 1.4 单题目录协议（`tasks/<domain>-<task>-<nnn>/`，具备 100% 客观真值、确定性 `{0, 1}` 二值判分脚本与通过验证的 `oracle` 参考解）；如发现现有任务存在缺陷、判分争议或版权异议，请直接提交 [Issue](https://github.com/vision-last-exam/vision-last-exam/issues/new)。
+- **发版说明：** `v0.1`（**122 题**）已锁定为稳定评测基线；日常审核通过的社区新题 PR 将持续合入仓库候选池，并按版本批次（`v0.2+`）统一开展增量模型评测、发布正式 Release 与刷新榜单。
+- **贡献署名与 Co-author 规则：** 凡任务入选正式发布版本的贡献者均将列入版本致谢与引用名单；持续贡献高质量任务的作者可申请成为论文及后续版本的 **Co-author（共同作者）**。
+
+> **细则即将公布：** 完整的 **PR 提交规范与自动化校验细则（`CONTRIBUTING.md`）**、**版本发布计划（Release Policy）** 以及 **Co-author 认定标准** 即将发布；在此之前欢迎先加入下方[开发者社区](#社区)交流选题。
+
+## 社区
+
+欢迎大家来到 **Vision's Last Exam** 开源社区！你可以在这里找到我们 👇
+
+- **官方网站：** https://vision-last-exam.github.io/
+- **榜单：** https://vision-last-exam.github.io/leaderboard/
+- **GitHub：** https://github.com/vision-last-exam/vision-last-exam
+- **X（推特）：** https://x.com/kuro_xiro/status/2135800386695176261
+- **小红书：** https://xhslink.com/o/AOYCCyjJz03
+- **论文：** Coming soon
+
+加入我们的开发者微信群：
+
+<p align="center">
+  <img src="media/community/vle-weixin-group.jpg" width="300" alt="Vision's Last Exam 开发者社区微信群二维码">
+</p>
+
+> 二维码会周期性失效并在本 README 中更新——当前这张有效期至 12 月 31 日。若已过期，欢迎提 Issue 提醒我们更换。
+
+欢迎大家讨论任何大模型相关的问题！分享行业 insights！交流社区开源项目！
+
+本群 🈲 **发布广告、招聘信息等**，需要发布社区合作、活动通知或其他推广内容，请先私信群主与管理员确认。
+
+👏 社区面向开发者**长期开放任务贡献**，贡献较多者可以申请成为 **co-author**，项目 git clone 地址：`git clone https://github.com/vision-last-exam/vision-last-exam`。
