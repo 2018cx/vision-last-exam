@@ -1,4 +1,7 @@
 schema_version = "1.4"
+
+artifacts = [{source = "/workspace/answer.json", destination = "answer.json"}]
+
 [task]
 name = "vle/geo-desk-virtual-occlusion-001"
 version = "0.1.1"
@@ -30,6 +33,3 @@ network_mode = "public"
 timeout_sec = 120
 environment_mode = "shared"
 user = "root"
-[[artifacts]]
-source = "/workspace/answer.json"
-destination = "answer.json"

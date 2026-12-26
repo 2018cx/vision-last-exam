@@ -7,10 +7,11 @@ The exact task inputs and scorer hashes are in local-blind-input-manifest.json. 
 From the task root, using Python with NumPy, SciPy, Pillow and OpenCV:
 
 ```bash
-python reproduction/visibility.py environment/assets validation/answer-reference-local.json
-python tests/evaluate.py tests/gt.json validation/answer-reference-local.json /tmp/reward.txt /tmp/report.json
-python tests/evaluate.py tests/gt.json validation/sol-high-r1/answer.json /tmp/reward.txt /tmp/report.json
-harbor trial start -p . -a oracle
+python authoring/reproduction/visibility.py environment/assets authoring/validation/answer-reference-local.json
+python tests/evaluate.py tests/gt.json authoring/validation/answer-reference-local.json /tmp/reward.txt /tmp/report.json
+python tests/evaluate.py tests/gt.json authoring/validation/sol-high-r1/answer.json /tmp/reward.txt /tmp/report.json
+harbor run -p . --agent oracle --env docker
+harbor run -p . --agent nop --env docker
 ```
 
-The first two commands reproduce the image-only positive solution and local scoring; the last is the Harbor Oracle command.
+The first two commands reproduce the image-only positive solution and local scoring; the last two are the official Harbor Oracle and Nop commands.
