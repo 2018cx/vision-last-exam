@@ -54,7 +54,9 @@ jobs:
             for tid in $TARGETS; do
               if [ -d "tasks/$tid" ]; then
                 echo "Materializing assets for tasks/$tid..."
-                git sparse-checkout add "tasks/$tid/environment/assets"
+                # Re-include descendants explicitly: the earlier non-cone
+                # patterns exclude assets/* and assets/**, not just the directory.
+                git sparse-checkout add "/tasks/$tid/environment/assets/**"
               fi
             done
           fi
