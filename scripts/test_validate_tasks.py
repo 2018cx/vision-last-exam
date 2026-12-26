@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Unit tests for scripts/validate_tasks.py (runs in <0.5s, stdlib only)."""
+
+from __future__ import annotations
+
+import json
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+import zlib
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPT_DIR))
+import validate_tasks as vt  # noqa: E402
+
+
+def make_png(text_comment: str = "") -> bytes:
+    sig = b"\x89PNG\r\n\x1a\n"
+    ihdr_d = struct.pack(">IIBBBBB", 2, 2, 8, 2, 0, 0, 0)
+    ihdr = struct.pack(">I4s", len(ihdr_d), b"IHDR") + ihdr_d + struct.pack(">I", zlib.crc32(b"IHDR" + ihdr_d) & 0xFFFFFFFF)
+    chunks = [sig, ihdr]
+    if text_comment:
+        td = b"Comment\x00" + text_comment.encode("utf-8")
+        chunks.append(struct.pack(">I4s", len(td), b"tEXt") + td + struct.pack(">I", zlib.crc32(b"tEXt" + td) & 0xFFFFFFFF))
+    raw_px = zlib.compress(b"\x00" + b"\x00" * 6 + b"\x00" + b"\x00" * 6)
+    chunks.append(struct.pack(">I4s", len(raw_px), b"IDAT") + raw_px + struct.pack(">I", zlib.crc32(b"IDAT" + raw_px) & 0xFFFFFFFF))
+    chunks.append(struct.pack(">I4s", 0, b"IEND") + struct.pack(">I", zlib.crc32(b"IEND") & 0xFFFFFFFF))
+    return b"".join(chunks)
+
+
+def populate_valid_task(root: Path, task_id: str = "phys-unit-demo-001", source_id: str = "10.5281/zenodo.9999999") -> Path:
+    t = root / task_id
+    (t / "environment" / "assets").mkdir(parents=True)
+    (t / "solution").mkdir()
+    (t / "tests").mkdir()
+    (t / "authoring" / "provenance").mkdir(parents=True)
+    (t / "NOTICE").write_text("Dataset attribution under CC-BY-4.0\n", encoding="utf-8")
+    (t / "authoring" / "provenance" / "notes.md").write_text("Extracted from raw sweep.\n", encoding="utf-8")
+    (t / "environment" / "Dockerfile").write_text(
+        "FROM python:3.11-slim\nWORKDIR /workspace\nCOPY assets/ /workspace/\n",
+        encoding="utf-8",
+    )
+    (t / "environment" / "assets" / "sample.png").write_bytes(make_png())
+    (t / "instruction.md").write_text(
+        "Inspect `/workspace/sample.png` and write JSON output to `/workspace/answer.json`.\n",
+        encoding="utf-8",
+    )
+    (t / "solution" / "solve.sh").write_text("#!/usr/bin/env bash\necho '{}' > /workspace/answer.json\n", encoding="utf-8")
+    (t / "tests" / "test.sh").write_text(
+        "#!/usr/bin/env bash\npython3 evaluate.py > /logs/verifier/report.json\necho 1 > /logs/verifier/reward.txt\n",
+        encoding="utf-8",
+    )
+    (t / "tests" / "evaluate.py").write_text("import json\nprint(json.dumps({'reward': 1}))\n", encoding="utf-8")
+    (t / "tests" / "gt.json").write_text("{}\n", encoding="utf-8")
+    (t / "task.toml").write_text(
+        f'''schema_version = "1.4"
+artifacts = [{{ source = "/workspace/answer.json", destination = "answer.json" }}]
+
+[task]
+name = "vle/{task_id}"
+version = "0.1.0"
+description = "Unit test fixture"
+keywords = ["vle", "phys"]
+
+[metadata]
+domain = "D01 Physical Sciences"
+capability = "I. Micro-Perception"
+modality = "multi_image"
+source_platform = "zenodo"
+source_id = "{source_id}"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 1
+image_resolution = "2x2"
+reward_rule = "binary {{0, 1}}"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+''',
+        encoding="utf-8",
+    )
+    return t
+
+
+class ValidateTasksTests(unittest.TestCase):
+    def test_valid_harbor_task_with_authoring_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            t = populate_valid_task(Path(td))
+            errs, warns = vt.validate_task(t, frozen_tasks={}, source_idx={}, bigram_idx={}, check_media=True)
+            self.assertEqual(errs, [])
+            self.assertEqual(warns, [])
+
+    def test_catches_structural_code_and_leak_violations(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            t = populate_valid_task(Path(td))
+            (t / "validation").mkdir()
+            (t / "validation" / "log.json").write_text("{}", encoding="utf-8")
+            (t / "DATA_SOURCES.md").write_text("notes", encoding="utf-8")
+            (t / "environment" / "assets.zip").write_bytes(b"PK\x03\x04")
+            (t / "environment" / "Dockerfile").write_text(
+                "FROM --platform=linux/amd64 python:3.11-slim\nRUN apt-get install -y ffmpeg=7:5.1\nCOPY solution/ /tmp/\n",
+                encoding="utf-8",
+            )
+            (t / "tests" / "evaluate.py").write_text(
+                "import urllib.request\nopen('reward.json', 'w').write('0.5')\n",
+                encoding="utf-8",
+            )
+            (t / "environment" / "assets" / "sample.png").write_bytes(
+                make_png("Source: https://zenodo.org/records/9999999")
+            )
+            errs, _ = vt.validate_task(t, frozen_tasks={}, source_idx={}, bigram_idx={}, check_media=True)
+            joined = "\n".join(errs)
+            self.assertIn("DATA_SOURCES.md", joined)
+            self.assertIn("validation/", joined)
+            self.assertIn("assets.zip", joined)
+            self.assertIn("--platform=", joined)
+            self.assertIn("pins apt package version", joined)
+            self.assertIn("solution/ or tests/", joined)
+            self.assertIn("reward.json", joined)
+            self.assertIn("urllib", joined)
+            self.assertIn("https://", joined)
+
+    def test_duplicate_source_emits_warning_not_error(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            t = populate_valid_task(Path(td), source_id="BV1WS4y1N7bH")
+            src_idx = {("zenodo", "BV1WS4y1N7bH"): ["phys-existing-001"]}
+            errs, warns = vt.validate_task(t, frozen_tasks={}, source_idx=src_idx, bigram_idx={}, check_media=True)
+            self.assertEqual(errs, [])
+            self.assertEqual(len(warns), 1)
+            self.assertIn("phys-existing-001", warns[0])
+
+
+    def test_scoped_validation_requires_sparse_assets_but_full_corpus_can_skip(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            task = populate_valid_task(root / "tasks")
+            other = populate_valid_task(root / "tasks", "phys-other-demo-001")
+            nested = task / "environment" / "assets" / "nested" / "séquence.png"
+            nested.parent.mkdir()
+            nested.write_bytes(make_png())
+
+            def git(*args: str) -> None:
+                subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+
+            git("init")
+            git("add", ".")
+            git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                "commit", "-m", "Add fixture tasks")
+            git("sparse-checkout", "set", "--no-cone", "/*",
+                "!/tasks/*/environment/assets/*", "!/tasks/*/environment/assets/**", "!/media/**")
+            self.assertFalse(nested.exists())
+            with mock.patch.object(vt, "REPO_ROOT", root):
+                kwargs = dict(frozen_tasks={}, source_idx={}, bigram_idx={}, check_media=True)
+                errors, _ = vt.validate_task(task, **kwargs)
+                self.assertEqual(errors, [])  # full-corpus pass is intentionally sparse
+                errors, _ = vt.validate_task(task, require_materialized_media=True, **kwargs)
+                self.assertIn("2 tracked environment/assets file(s) not materialized", "\n".join(errors))
+                # Same recursive re-inclusion pattern used by the CI workflow.
+                git("sparse-checkout", "add", f"/tasks/{task.name}/environment/assets/**")
+                self.assertTrue(nested.is_file())
+                self.assertFalse((other / "environment" / "assets" / "sample.png").exists())
+                errors, _ = vt.validate_task(task, require_materialized_media=True, **kwargs)
+                self.assertEqual(errors, [])
+
+    def check_sidecar(self, sidecar_probe: dict | None, modality: str = "audio_visual", audio_removed: bool = False) -> list[str]:
+        """Mock ffprobe, not the validator, so all branches run without ffmpeg."""
+        with tempfile.TemporaryDirectory() as td:
+            task = Path(td)
+            assets = task / "environment" / "assets"
+            assets.mkdir(parents=True)
+            (assets / "silent.mp4").write_bytes(b"synthetic video placeholder")
+            (assets / "sidecar.wav").write_bytes(b"synthetic audio placeholder")
+            video_probe = {"streams": [{"codec_type": "video", "width": 16, "height": 16}]}
+
+            def probe(command: list[str], **kwargs: object) -> str:
+                if Path(command[-1]).suffix == ".mp4":
+                    return json.dumps(video_probe)
+                if sidecar_probe is None:
+                    raise subprocess.CalledProcessError(1, command)
+                return json.dumps(sidecar_probe)
+
+            errors: list[str] = []
+            with mock.patch.object(vt.shutil, "which", return_value="ffprobe"), mock.patch.object(
+                vt.subprocess, "check_output", side_effect=probe
+            ) as calls:
+                vt.check_media_and_size(
+                    task, False,
+                    {"modality": modality, "audio_removed": audio_removed,
+                     "source_id": "fixture-987654", "video_resolution": "16x16"},
+                    errors, [],
+                )
+                self.assertEqual({Path(c.args[0][-1]).name for c in calls.call_args_list},
+                                 {"silent.mp4", "sidecar.wav"})
+            return errors
+
+    def test_valid_standalone_audio_satisfies_audio_visual(self) -> None:
+        self.assertEqual(self.check_sidecar({"streams": [{"codec_type": "audio"}]}), [])
+
+    def test_invalid_or_streamless_standalone_audio_does_not_satisfy_audio_visual(self) -> None:
+        for probe, message in [(None, "ffprobe failed"), ({"streams": []}, "no decodable audio stream")]:
+            with self.subTest(probe=probe):
+                errors = "\n".join(self.check_sidecar(probe))
+                self.assertIn("sidecar.wav", errors)
+                self.assertIn(message, errors)
+                self.assertIn("nor valid standalone audio streams", errors)
+
+    def test_standalone_audio_metadata_uses_video_anti_leak_rules(self) -> None:
+        errors = "\n".join(self.check_sidecar({
+            "format": {"tags": {"comment": "https://zenodo.org/records/987654",
+                                "title": "fixture-987654"}},
+            "streams": [{"codec_type": "audio", "tags": {"location": "+0.0+0.0/"}}],
+        }))
+        self.assertIn("sidecar.wav: potential provenance leak in metadata format.comment", errors)
+        self.assertIn("source_id 'fixture-987654' leaked in metadata format.title", errors)
+        self.assertIn("GPS/location metadata present in stream[0].location", errors)
+
+    def test_standalone_audio_rejected_when_audio_removed(self) -> None:
+        probe = {"streams": [{"codec_type": "audio"}]}
+        for modality in ("silent_video", "multi_image"):
+            with self.subTest(modality=modality):
+                self.assertIn("must not contain standalone audio",
+                              "\n".join(self.check_sidecar(probe, modality, True)))
+
+    def test_ffprobe_absent_retains_optional_media_probe_behavior(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            assets = Path(td) / "environment" / "assets"
+            assets.mkdir(parents=True)
+            (assets / "sidecar.wav").write_bytes(b"placeholder")
+            errors: list[str] = []
+            with mock.patch.object(vt.shutil, "which", return_value=None), mock.patch.object(
+                vt.subprocess, "check_output"
+            ) as calls:
+                vt.check_media_and_size(Path(td), False, {"modality": "audio_visual"}, errors, [])
+                calls.assert_not_called()
+            self.assertEqual(errors, [])
+
+    def test_registry_hash_drift_warns_by_default_and_fails_in_strict_mode(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            populate_valid_task(root / "tasks", "phys-frozen-001")
+            frozen = {"phys-frozen-001": {"git_tree": "aaaaaaa000000000000000000000000000000000"}}
+            fake_ls = ["040000 tree bbbbbbb000000000000000000000000000000000\ttasks/phys-frozen-001"]
+            with mock.patch.object(vt, "REPO_ROOT", root), mock.patch.object(vt, "git_lines", return_value=fake_ls):
+                errs, warns = vt.validate_registry_integrity(frozen, strict_hashes=False)
+                self.assertEqual(errs, [])
+                self.assertEqual(len(warns), 1)
+                strict_errs, strict_warns = vt.validate_registry_integrity(frozen, strict_hashes=True)
+                self.assertEqual(len(strict_errs), 1)
+                self.assertEqual(strict_warns, [])
+
+if __name__ == "__main__":
+    unittest.main()
