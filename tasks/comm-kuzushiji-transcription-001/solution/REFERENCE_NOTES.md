@@ -15,4 +15,4 @@ VLE_WORKSPACE_DIR="$workspace" VLE_LOG_DIR="$verifier_dir" bash tests/test.sh
 cat "$verifier_dir/report.json"
 ```
 
-The reference had normalized CER 0.0 and reward 1. A legitimate alternate transcription with old-form kanji, hentaigana, editorial punctuation and expanded iteration marks had CER 0.0 and reward 1. Nine aggregate edits (4.945%) spread across the passages passed; ten edits (5.495%) failed, and a single bad passage with six errors failed despite the aggregate CER being only 3.297%. Reversal of reading order, wrong-page text, translation, empty, missing and incorrect-type answers also failed.
+The reference and a transcription using equivalent old-form kanji, hentaigana, editorial punctuation and expanded iteration marks each scored 1. A single insertion, deletion or substitution in each of the three passages independently scored 0 in all nine trials. Reversed text, missing output, empty files, duplicate keys, extra keys and incorrect types also scored 0. See `authoring/validation/exact-match-controls.json` for the per-passage edit counts.

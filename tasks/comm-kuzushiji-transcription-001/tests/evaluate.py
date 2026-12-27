@@ -51,18 +51,17 @@ def assess(gt,pred):
     target=gt["passages"]
     if type(pred) is not dict or set(pred)!={"transcriptions"} or type(pred["transcriptions"]) is not dict or set(pred["transcriptions"])!=set(target):
         out["error"]="Expected exactly three named transcriptions"; return out
-    count=edits=0; all_ok=True
+    count=edits=0
     for k,raw in target.items():
         v=pred["transcriptions"][k]
         if type(v) is not str or len(v)>4096:
             out["error"]="Each transcription must be a bounded string"; return out
         ref=normalized(raw); sub=normalized(v); n=len(ref); e=dist(ref,sub)
-        # Rational inclusive comparisons; 5% = 1/20, 10% = 1/10.
-        ok=e*10<=n
+        ok = ref == sub
         out["passages"][k]={"reference_characters":n,"submitted_characters":len(sub),"edit_errors":e,"cer":e/n,"pass":ok}
-        count+=n; edits+=e; all_ok=all_ok and ok
+        count+=n; edits+=e
     out.update(reference_characters=count,edit_errors=edits,cer=edits/count)
-    out["reward"]=int(all_ok and edits*20<=count)
+    out["reward"] = int(all(p["pass"] for p in out["passages"].values()))
     return out
 
 def main():

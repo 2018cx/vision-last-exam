@@ -1,0 +1,464 @@
+{
+  "reference": {
+    "reward": 1,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 52,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 68,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 62,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 0,
+    "cer": 0.0
+  },
+  "equivalent_forms": {
+    "reward": 1,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 52,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 68,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 62,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 0,
+    "cer": 0.0
+  },
+  "passage_01_insertion": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 53,
+        "edit_errors": 1,
+        "cer": 0.019230769230769232,
+        "pass": false
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 68,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 62,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 1,
+    "cer": 0.005494505494505495
+  },
+  "passage_01_deletion": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 51,
+        "edit_errors": 1,
+        "cer": 0.019230769230769232,
+        "pass": false
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 68,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 62,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 1,
+    "cer": 0.005494505494505495
+  },
+  "passage_01_substitution": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 52,
+        "edit_errors": 1,
+        "cer": 0.019230769230769232,
+        "pass": false
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 68,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 62,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 1,
+    "cer": 0.005494505494505495
+  },
+  "passage_02_insertion": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 52,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 69,
+        "edit_errors": 1,
+        "cer": 0.014705882352941176,
+        "pass": false
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 62,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 1,
+    "cer": 0.005494505494505495
+  },
+  "passage_02_deletion": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 52,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 67,
+        "edit_errors": 1,
+        "cer": 0.014705882352941176,
+        "pass": false
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 62,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 1,
+    "cer": 0.005494505494505495
+  },
+  "passage_02_substitution": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 52,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 68,
+        "edit_errors": 1,
+        "cer": 0.014705882352941176,
+        "pass": false
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 62,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 1,
+    "cer": 0.005494505494505495
+  },
+  "passage_03_insertion": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 52,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 68,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 63,
+        "edit_errors": 1,
+        "cer": 0.016129032258064516,
+        "pass": false
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 1,
+    "cer": 0.005494505494505495
+  },
+  "passage_03_deletion": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 52,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 68,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 61,
+        "edit_errors": 1,
+        "cer": 0.016129032258064516,
+        "pass": false
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 1,
+    "cer": 0.005494505494505495
+  },
+  "passage_03_substitution": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 52,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 68,
+        "edit_errors": 0,
+        "cer": 0.0,
+        "pass": true
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 62,
+        "edit_errors": 1,
+        "cer": 0.016129032258064516,
+        "pass": false
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 1,
+    "cer": 0.005494505494505495
+  },
+  "nop": {
+    "reward": 0,
+    "error": "invalid or missing answer"
+  },
+  "empty": {
+    "reward": 0,
+    "error": "invalid or missing answer"
+  },
+  "missing": {
+    "reward": 0,
+    "passages": {},
+    "error": "invalid or missing answer"
+  },
+  "duplicate": {
+    "reward": 0,
+    "error": "invalid or missing answer"
+  },
+  "extra": {
+    "reward": 0,
+    "passages": {},
+    "error": "invalid or missing answer"
+  },
+  "invalid_type": {
+    "reward": 0,
+    "passages": {},
+    "error": "invalid or missing answer"
+  },
+  "wrong_order": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 52,
+        "edit_errors": 48,
+        "cer": 0.9230769230769231,
+        "pass": false
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 68,
+        "edit_errors": 64,
+        "cer": 0.9411764705882353,
+        "pass": false
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 62,
+        "edit_errors": 60,
+        "cer": 0.967741935483871,
+        "pass": false
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 172,
+    "cer": 0.945054945054945
+  },
+  "legacy_answer_1": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 45,
+        "edit_errors": 38,
+        "cer": 0.7307692307692307,
+        "pass": false
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 71,
+        "edit_errors": 45,
+        "cer": 0.6617647058823529,
+        "pass": false
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 60,
+        "edit_errors": 23,
+        "cer": 0.3709677419354839,
+        "pass": false
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 106,
+    "cer": 0.5824175824175825
+  },
+  "legacy_answer_2": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 43,
+        "edit_errors": 33,
+        "cer": 0.6346153846153846,
+        "pass": false
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 70,
+        "edit_errors": 45,
+        "cer": 0.6617647058823529,
+        "pass": false
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 57,
+        "edit_errors": 25,
+        "cer": 0.4032258064516129,
+        "pass": false
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 103,
+    "cer": 0.5659340659340659
+  },
+  "legacy_answer_3": {
+    "reward": 0,
+    "passages": {
+      "passage_01": {
+        "reference_characters": 52,
+        "submitted_characters": 46,
+        "edit_errors": 39,
+        "cer": 0.75,
+        "pass": false
+      },
+      "passage_02": {
+        "reference_characters": 68,
+        "submitted_characters": 71,
+        "edit_errors": 35,
+        "cer": 0.5147058823529411,
+        "pass": false
+      },
+      "passage_03": {
+        "reference_characters": 62,
+        "submitted_characters": 61,
+        "edit_errors": 17,
+        "cer": 0.27419354838709675,
+        "pass": false
+      }
+    },
+    "reference_characters": 182,
+    "edit_errors": 91,
+    "cer": 0.5
+  }
+}

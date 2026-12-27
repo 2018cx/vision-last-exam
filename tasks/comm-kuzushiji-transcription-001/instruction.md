@@ -16,4 +16,6 @@ Write one JSON object to `/workspace/answer.json`:
 }
 ```
 
-The archival acceptance criterion is at most 5% character error rate overall and at most 10% on **each** passage, with error measured by minimum single-character insertions, deletions, and substitutions divided by reference character count after normalizing the equivalent character forms described above. Thresholds are inclusive.
+Include exactly the three passage IDs shown above, each once, with a string of at most 4096 Unicode code points. Use exactly one top-level key, `transcriptions`. All three passages must match the archive text exactly after normalization. A single remaining insertion, deletion or substitution in any passage earns 0. Character error rate is reported for diagnosis only.
+
+Scoring applies Unicode NFKC, ignores whitespace, Unicode punctuation and the decorative circles ○ and ◯, and maps unambiguous hentaigana to their modern hiragana. The old forms 壹錢帶體舊國會學發變澤處廣氣畫樂藝實讀來兩 map respectively to 壱銭帯体旧国会学発変沢処広気画楽芸実読来両. The marks 々 and ゝ repeat the preceding character. The mark ゞ repeats it with voicing when a single voiced character exists. The result is normalized to NFC. Preserve distinctions such as ゐ versus い and ゑ versus え.
