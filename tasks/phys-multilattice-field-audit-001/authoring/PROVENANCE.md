@@ -34,3 +34,21 @@ The packaging change is lossless: every unpacked asset is byte-for-byte identica
 ## Source replay
 
 Fetch the 25 CBF archives sum_01.cbf.bz2 through sum_25.cbf.bz2, refined.expt and refined.refl from the source DOI's record, https://zenodo.org/records/5569344, placing them in a local source directory. Validate against authoring/source-sha256.txt. The source decoder scripts are provided; in that source directory, compile source_decode.c to the executable decode and invoke source_decode_frames.py (Python, NumPy). For construction replay use NumPy 2.3.5, SciPy 1.17.0, Pillow, and MessagePack. Use the existing environment/assets/ directory containing the frozen calibration and then run VLE_DIFFRACTION_SOURCE=/absolute/path/to/source python authoring/build.py; confirm image checks against authoring/asset-sha256.txt. This procedure is not required by the solver.
+
+## Independent close-alternative control
+
+I reimplemented the three-sample diagnostic using annular backgrounds, positive intensity centroids, nearest integer indexing and one-to-one minimum-cost origin assignment. Both three-angle grids recover all 332 published observations. The fine grid uses the same assignment step to isolate the effect of angular sampling.
+
+The control draws 72 by 72 windows from the first eight source exposures, with no detector overlap with the task or other control fields. A qualifying peak needs one and only one indexed DIALS centroid within three pixels whose bounding box spans the exposure. The source row supplies the label before indexing. Each field needs at least eight peaks, three lattices and one gap below 0.025 between the two best distinct index hypotheses on a 101-angle grid. I retained the first 24 qualifying fields in seed order (5569344), without testing whether any grid predicts the source label.
+
+| Fractions of each exposure sampled | Registered stacks | Matched observations | Exact fields |
+| --- | ---: | ---: | ---: |
+| 0, 1/2, 1 | 24/24 | 342/362 | 10/24 |
+| 1/6, 1/2, 5/6 | 24/24 | 339/362 | 10/24 |
+| 101 evenly spaced, endpoints included | 24/24 | 340/362 | 9/24 |
+
+Every registration was correct. The endpoint grid disagreed with the source on 20 peaks, including 11 with gaps below 0.025. At origin (513, 693), exposure 1, it assigned lattice 5 with indices (2, 34, 7) to row 5376 instead of lattice 0 with (-5, 11, 37). The fine grid recovered that row. At (1215, 856), exposure 2, all grids assigned lattice 3 with (-13, 6, -5) to row 5563 instead of lattice 2 with (-11, 7, -9). A closer integer fit to a measured centroid can therefore disagree with the integrated source assignment even at high angular resolution.
+
+These windows test sensitivity to competing assignments. The unique nearby row supplies a comparison target, but does not establish that a blended spot has only one physical contributor. I kept the control separate from the graded fields for that reason.
+
+For reproduction, decode sum_01 through sum_08 as above and place refined.refl beside the arrays. Run `python authoring/close_fields.py /path/to/source` with the task dependencies and msgpack. The script prints the detector origin, exposure, zero-based row, source and predicted indices, and residual gap for each disagreement.
