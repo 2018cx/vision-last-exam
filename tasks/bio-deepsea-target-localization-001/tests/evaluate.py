@@ -39,11 +39,26 @@ def compare(p,g):
     return ok,{"visibility_ok":True,"iou":iou,"center_error_xy":[dx,dy],"center_tolerance_xy":[tx,ty]}
 
 def evaluate(gt,pred):
-    expected=gt["tracks"]; total=sum(len(v) for v in expected.values())
-    schema_ok=isinstance(pred,dict) and set(pred)=={"tracks"} and isinstance(pred.get("tracks"),dict)
+    expected=gt["tracks"]; total=sum(len(v) for v in expected.values()) + len(gt["registration"])
+    schema_ok=isinstance(pred,dict) and set(pred)=={"tracks","registration"} and isinstance(pred.get("tracks"),dict)
     tracks=pred["tracks"] if schema_ok else {}
     errors=[]; measurements=[]; passed=0
-    if not schema_ok:errors.append({"schema":"Root must contain tracks only"})
+    if not schema_ok:
+        errors.append({"schema":"Root must contain tracks and registration"})
+    mapping=pred.get("registration") if schema_ok else None
+    if not isinstance(mapping,dict) or set(mapping)!=set(gt["registration"]):
+        schema_ok=False
+        errors.append({"schema":"Registration must include exactly the pooled frame IDs"})
+    else:
+        for frame,path in gt["registration"].items():
+            actual=mapping[frame]
+            ok=type(actual) is str and actual==path
+            row={"frame":frame,"query":"registration","pass":ok}
+            measurements.append(row)
+            if ok:
+                passed+=1
+            else:
+                errors.append({**row,"expected":path,"actual":actual})
     if set(tracks)!=set(expected):
         schema_ok=False;errors.append({"schema":"query IDs missing or extra"})
     for q,targets in expected.items():
@@ -71,7 +86,7 @@ def main():
     gt=load(a.gt)
     try:result=evaluate(gt,load(a.pred))
     except (OSError,ValueError,UnicodeError,TypeError,RecursionError,OverflowError) as e:
-        result={"checks_total":sum(len(v) for v in gt["tracks"].values()),"checks_passed":0,"reward":0,"schema_ok":False,"errors":[{"reason":str(e)}],"measurements":[]}
+        result={"checks_total":sum(len(v) for v in gt["tracks"].values())+len(gt["registration"]),"checks_passed":0,"reward":0,"schema_ok":False,"errors":[{"reason":str(e)}],"measurements":[]}
     Path(a.reward).parent.mkdir(parents=True,exist_ok=True)
     Path(a.report).parent.mkdir(parents=True,exist_ok=True)
     Path(a.reward).write_text(str(result["reward"])+"\n",encoding="utf8")

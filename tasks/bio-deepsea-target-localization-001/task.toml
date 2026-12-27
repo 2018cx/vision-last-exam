@@ -3,8 +3,8 @@ artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
 
 [task]
 name = "vle/bio-deepsea-target-localization-001"
-version = "1.0.0"
-description = "Pixel-only localization of individually anchored marine organisms across five real underwater time-lapse sequences: 166 bounding-box and visibility predictions."
+version = "1.1.0"
+description = "Seafloor transect reconstruction and pixel-only localization of individually anchored marine organisms across five real underwater time-lapse sequences: 30 frame assignments and 166 bounding-box and visibility predictions."
 keywords = ["vle", "deep-sea", "marine-biology", "visual-tracking", "pixel-localization", "hyper-capacity", "visibility"]
 
 [metadata]
@@ -19,7 +19,7 @@ face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 53
 image_resolution = "1920x1080"
-reward_rule = "binary {0,1}: all 166 predictions must match visibility and, when visible, IoU >= 0.5 plus per-axis center error <= max(3 px, 0.25 of respective annotated box dimension)"
+reward_rule = "binary {0,1}: all 30 frame assignments must match the original survey order and all 166 predictions must match visibility and, when visible, IoU >= 0.5 plus per-axis center error <= max(3 px, 0.25 of respective annotated box dimension)"
 
 [agent]
 timeout_sec = 7200

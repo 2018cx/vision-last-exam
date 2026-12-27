@@ -1,14 +1,20 @@
-# Deep-sea pixel-only target localization
+# Deep-sea survey registration and target localization
 
 **D03 Life Sciences & Agri-Food · II. Hyper-Capacity · Multi-image · Strict zero-face · Binary reward**
 
 Underwater surveys require dense visual recognition over camera motion, weakly textured seafloor imagery, nonrigid targets, scale change and exits from the camera field. This task provides only an initial bounding box per selected individual and actual source-resolution frames. Unlike candidate-box association, no later detection or position annotation is provided; the agent must localize each individual at the pixel level and infer whether it has left the field of view.
 
+## Position and solvability
+
+The v0.1 task `bio-cell-tracking-001` follows six cells in a continuous video. Here the survey clock and the unordered seafloor photographs must first be reconciled, then 34 initial regions must be followed through five windows with different motion regimes. [Trial records and localization error analysis](astra-xhigh/README.md) cover the current version.
+
+Seabed texture persists between successive images, allowing feature registration from the known first view and a cross-check at the shared boundary. Registered background motion gives an initial estimate of the next search region. Local flow, shape changes and template alignment can then separate overlapping targets, while the intermediate frames expose exits from the field. The source timestamps and expert annotations independently determine all 196 answers.
+
 ## Real data and objective truth
 
-The source is the expert-annotated DeepSea-MOT dataset of MBARI remotely operated vehicle recordings, pinned to revision `61ecbda8acb2749f3771d7192c51341267da2f37`. We copy 53 original source JPEGs byte-for-byte from two successive benthic windows (one boundary frame shared) and three disjoint midwater windows. Their chronological timestamps and neutral filenames are supplied; source track IDs, annotations and provenance are kept outside the solver environment. Ground-truth target boxes are the original source expert MOT boxes. For absent targets, original annotation disappearance was audited against boundary proximity and outward movement with no re-entry. No human faces or audio are present.
+The source is the expert-annotated DeepSea-MOT dataset of MBARI remotely operated vehicle recordings, pinned to revision `61ecbda8acb2749f3771d7192c51341267da2f37`. We copy 53 original source JPEGs byte-for-byte from two successive benthic windows (one boundary frame shared) and three disjoint midwater windows. Version 1.1 pools the 30 noninitial benthic frames by the first 12 hex digits of their SHA-256, retaining timestamps separately. The boundary image appears as both A20 and B00. The midwater sequences retain timestamps and paths. See [the original frame mapping](provenance/seabed.json). The original source records and selection procedure still apply, and the original solver-input manifests and trial reports in validation concern version 1.0.0. All source track IDs, annotations and provenance are kept outside the solver environment. Ground-truth target boxes are the original source expert MOT boxes. For absent targets, original annotation disappearance was audited against boundary proximity and outward movement with no re-entry. No human faces or audio are present.
 
-The criterion is exact visibility, and for visible targets standard bounding-box IoU ≥0.50 and center error in each axis ≤max(3 px, ¼ corresponding annotated box dimension). This object-relative localization check complements conventional IoU while allowing subpixel/annotation precision. Binary reward requires all 166 decisions, including five genuine boundary departures, to meet the stated criteria.
+The criterion is exact visibility, and for visible targets standard bounding-box IoU ≥0.50 and center error in each axis ≤max(3 px, ¼ corresponding annotated box dimension). This object-relative localization check complements conventional IoU while allowing subpixel/annotation precision. Binary reward requires all 30 image assignments and all 166 decisions, including five genuine boundary departures, to meet the stated criteria.
 
 ## Whole-track query calibration before model testing
 
@@ -23,7 +29,15 @@ Target checkpoints were fixed by temporal sampling before trying the reference. 
 | E | midwater | 18 | 4 | 12 | 0 |
 | Total | | 117 | 34 | 166 | 5 |
 
+## Transect registration
+
+In version 1.1, the reference computes SIFT matches at half resolution, estimates pairwise partial affine transformations with RANSAC and traverses from A00 by minimizing median inlier displacement divided by inlier count. It checks the shared survey boundary before running the individual localization method. All 30 frame assignments were checked against the original source order. The 166 timestamped box and visibility checks are unchanged. All 30 timestamp-to-image assignments also have to match the source exactly, for a total of 196 checks. The mapping was measured from the original sequence order before the files were renamed. The original tracker baselines below assume known timestamps.
+
 ## Independent reference
+
+### Tracking controls
+
+Two fixed-size trackers were evaluated on all original frames before scoring the 166 requested checkpoints. A 5×5 grid of pyramidal Lucas–Kanade points (31 px window, four pyramid levels above the original, median accepted displacement) passed 89/166 checks. Grayscale normalized cross-correlation with the previous crop and a 140 px search margin passed 113/166. Both scored zero. In the two benthic windows the respective counts were 49/77 and 7/50 for optical flow, 52/77 and 25/50 for template matching. In midwater window C both passed all 15 checks. These baselines isolate the difficulty of following small deforming targets over camera motion and resolving visibility at the frame boundary. The selection procedure above favors the full, scene-dependent reference tracker.
 
 The reference performs image-only motion propagation by dense flow, forward/backward-checked local pyramidal optical flow, shape/scale estimation and multiscale photometric template matching. It consumes the same frame manifest, images, and anchor boxes available to agents. It does not load any later annotation, reference answer, source ID, verifier, or score during inference.
 
@@ -40,7 +54,7 @@ python solution/reference.py --assets environment/assets --output answer.json
 python tests/evaluate.py --gt tests/gt.json --pred answer.json --reward reward.txt --report report.json
 ```
 
-See `authoring/validation/` for frozen hashes, genuine local reference replay, controls and score reports. See `authoring/provenance/` for the exact source records and query/annotation audit.
+See `authoring/validation/` for historical version 1.0.0 frozen hashes, genuine local reference replay, controls and score reports. See `authoring/provenance/` for the exact source records and query/annotation audit.
 
 ## Attribution and license
 

@@ -145,10 +145,51 @@ def track(images,boxes,kind='benthic'):
     return tracks
 
 
+def measure(imgs):
+ det=cv2.SIFT_create(nfeatures=1200,contrastThreshold=.01)
+ features=[det.detectAndCompute(cv2.resize(x,(960,540),interpolation=cv2.INTER_AREA),None) for x in imgs]
+ pairs=cv2.BFMatcher()
+ D=np.full((len(imgs),len(imgs)),np.inf)
+ votes=np.zeros_like(D)
+ for i,(k1,d1) in enumerate(features):
+  for j in range(i+1,len(imgs)):
+   k2,d2=features[j]
+   good=[m for m,n in pairs.knnMatch(d1,d2,k=2) if m.distance<.75*n.distance]
+   if len(good)<4:continue
+   x,y=[np.float32(z) for z in zip(*[(k1[m.queryIdx].pt,k2[m.trainIdx].pt) for m in good])]
+   mat,mask=cv2.estimateAffinePartial2D(x,y,ransacReprojThreshold=4)
+   if mat is None:continue
+   D[i,j]=D[j,i]=np.median(np.linalg.norm(x-y,axis=1)[mask.ravel()>0])
+   votes[i,j]=votes[j,i]=mask.sum()
+ return D,votes
+
+def register_seabed(manifest, assets):
+    first, second = manifest['clips'][:2]
+    # The two survey windows share a boundary. Traverse the continuous
+    # transect from its known start, favoring supported small camera motion.
+    pool = [first['frames'][0]['image'], *manifest['seabed_images']]
+    images = [cv2.imread(str(assets / name), 0) for name in pool]
+    displacement, inliers = measure(images)
+    cost = displacement / np.maximum(inliers, 1)
+    order = [0]
+    remaining = set(range(1, len(pool)))
+    for slot in first['frames'][1:] + second['frames'][1:]:
+        j = min(remaining, key=lambda i: cost[order[-1], i])
+        if not np.isfinite(cost[order[-1], j]):
+            raise ValueError('No registered continuation')
+        slot['image'] = pool[j]
+        order.append(j)
+        remaining.remove(j)
+    anchor = cv2.imread(str(assets / second['frames'][0]['image']), 0)
+    if not np.array_equal(images[order[len(first['frames']) - 1]], anchor):
+        raise ValueError('Survey boundary does not match')
+
+
 def solve(assets,method='full'):
     assets=Path(assets)
     manifest=json.loads((assets/'manifest.json').read_text(encoding='utf8'))
     query=json.loads((assets/'queries.json').read_text(encoding='utf8'))['queries']
+    register_seabed(manifest, assets)
     ans={}
     for clip in manifest['clips']:
         fs=clip['frames']
@@ -175,7 +216,9 @@ def solve(assets,method='full'):
         indices={f['id']:j for j,f in enumerate(fs)}
         for q,path in zip(qs,paths):
             ans[q['id']]={f:(None if path[indices[f]] is None else [round(float(x),6) for x in path[indices[f]]]) for f in q['target_frames']}
-    return {'tracks':ans}
+    registration = {frame['id']: frame['image']
+                    for clip in manifest['clips'][:2] for frame in clip['frames'][1:]}
+    return {'tracks':ans, 'registration':registration}
 def cli():
     import argparse
     p=argparse.ArgumentParser()

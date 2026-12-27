@@ -15,102 +15,82 @@
         },
         {
           "id": "A01",
-          "image": "frames/A_01.jpg",
           "elapsed_sec": 0.5
         },
         {
           "id": "A02",
-          "image": "frames/A_02.jpg",
           "elapsed_sec": 1.0
         },
         {
           "id": "A03",
-          "image": "frames/A_03.jpg",
           "elapsed_sec": 1.5
         },
         {
           "id": "A04",
-          "image": "frames/A_04.jpg",
           "elapsed_sec": 2.0
         },
         {
           "id": "A05",
-          "image": "frames/A_05.jpg",
           "elapsed_sec": 2.5
         },
         {
           "id": "A06",
-          "image": "frames/A_06.jpg",
           "elapsed_sec": 3.0
         },
         {
           "id": "A07",
-          "image": "frames/A_07.jpg",
           "elapsed_sec": 3.5
         },
         {
           "id": "A08",
-          "image": "frames/A_08.jpg",
           "elapsed_sec": 4.0
         },
         {
           "id": "A09",
-          "image": "frames/A_09.jpg",
           "elapsed_sec": 4.5
         },
         {
           "id": "A10",
-          "image": "frames/A_10.jpg",
           "elapsed_sec": 5.0
         },
         {
           "id": "A11",
-          "image": "frames/A_11.jpg",
           "elapsed_sec": 5.5
         },
         {
           "id": "A12",
-          "image": "frames/A_12.jpg",
           "elapsed_sec": 6.0
         },
         {
           "id": "A13",
-          "image": "frames/A_13.jpg",
           "elapsed_sec": 6.5
         },
         {
           "id": "A14",
-          "image": "frames/A_14.jpg",
           "elapsed_sec": 7.0
         },
         {
           "id": "A15",
-          "image": "frames/A_15.jpg",
           "elapsed_sec": 7.5
         },
         {
           "id": "A16",
-          "image": "frames/A_16.jpg",
           "elapsed_sec": 8.0
         },
         {
           "id": "A17",
-          "image": "frames/A_17.jpg",
           "elapsed_sec": 8.5
         },
         {
           "id": "A18",
-          "image": "frames/A_18.jpg",
           "elapsed_sec": 9.0
         },
         {
           "id": "A19",
-          "image": "frames/A_19.jpg",
           "elapsed_sec": 9.5
         },
         {
           "id": "A20",
-          "image": "frames/A_20.jpg",
           "elapsed_sec": 10.0
         }
       ]
@@ -126,52 +106,42 @@
         },
         {
           "id": "B01",
-          "image": "frames/B_01.jpg",
           "elapsed_sec": 1.5
         },
         {
           "id": "B02",
-          "image": "frames/B_02.jpg",
           "elapsed_sec": 2.0
         },
         {
           "id": "B03",
-          "image": "frames/B_03.jpg",
           "elapsed_sec": 3.0
         },
         {
           "id": "B04",
-          "image": "frames/B_04.jpg",
           "elapsed_sec": 4.0
         },
         {
           "id": "B05",
-          "image": "frames/B_05.jpg",
           "elapsed_sec": 4.5
         },
         {
           "id": "B06",
-          "image": "frames/B_06.jpg",
           "elapsed_sec": 6.0
         },
         {
           "id": "B07",
-          "image": "frames/B_07.jpg",
           "elapsed_sec": 7.5
         },
         {
           "id": "B08",
-          "image": "frames/B_08.jpg",
           "elapsed_sec": 8.0
         },
         {
           "id": "B09",
-          "image": "frames/B_09.jpg",
           "elapsed_sec": 9.0
         },
         {
           "id": "B10",
-          "image": "frames/B_10.jpg",
           "elapsed_sec": 9.966666666666667
         }
       ]
@@ -299,5 +269,37 @@
         }
       ]
     }
+  ],
+  "seabed_images": [
+    "frames/seabed_03c5ef41d8df.jpg",
+    "frames/seabed_04e8c2dc71fe.jpg",
+    "frames/seabed_05a3c956c007.jpg",
+    "frames/seabed_05fdce326a95.jpg",
+    "frames/seabed_1246128d2432.jpg",
+    "frames/seabed_124d8555baf4.jpg",
+    "frames/seabed_1be2ea7d2287.jpg",
+    "frames/seabed_1c932bd49573.jpg",
+    "frames/seabed_2da7a4ec3eca.jpg",
+    "frames/seabed_305fc292d703.jpg",
+    "frames/seabed_5e60c7b07da1.jpg",
+    "frames/seabed_6272cb31a34e.jpg",
+    "frames/seabed_6e92f0a91308.jpg",
+    "frames/seabed_7609ed7ead14.jpg",
+    "frames/seabed_77015ddfe61c.jpg",
+    "frames/seabed_775f5703eecf.jpg",
+    "frames/seabed_790b55225f86.jpg",
+    "frames/seabed_7deb54e07f93.jpg",
+    "frames/seabed_8f932922f2e7.jpg",
+    "frames/seabed_ae4f4fbf1755.jpg",
+    "frames/seabed_b0174ca55f22.jpg",
+    "frames/seabed_b272f0f865d1.jpg",
+    "frames/seabed_b5559139faf0.jpg",
+    "frames/seabed_c32e1bda65ca.jpg",
+    "frames/seabed_d4740ed2330f.jpg",
+    "frames/seabed_d670e1cfb488.jpg",
+    "frames/seabed_e2ce577aefb9.jpg",
+    "frames/seabed_ebc8caf5e199.jpg",
+    "frames/seabed_f3562a456b56.jpg",
+    "frames/seabed_f6088b8adfd8.jpg"
   ]
 }

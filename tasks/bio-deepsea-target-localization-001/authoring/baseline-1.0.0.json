@@ -1,0 +1,77 @@
+[
+  {
+    "start_utc": "2026-12-27T04:43:29.091165+00:00",
+    "end_utc": "2026-12-27T04:57:22.055321+00:00",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "raw_events_sha256": "2a4f5fb81f3475d5b99e96a51c66545b9668bb84a8f4cb659abe067838f902a3",
+    "original_answer_sha256": "1ffe90e1bc7da3e4f37c8affd9914e22d2418c00e5a55e96846c816b36dc5ff1",
+    "reward": 1,
+    "offline_preflight": [
+      "codexsandboxoffline 3.11.18 2.2.6",
+      "1.1.1.1 10013",
+      "8.8.8.8 10013"
+    ],
+    "input_manifest_sha256": "ef538a901d17e713e688803dac082e62290536f78cd8583929eff53a6993e38f"
+  },
+  {
+    "start_utc": "2026-12-27T04:57:42.727955+00:00",
+    "end_utc": "2026-12-27T05:15:28.913321+00:00",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "raw_events_sha256": "d3e9495c2fc9665877c3e62a2165f220e97e12703edc00ef682b9c746439fde4",
+    "original_answer_sha256": "d300dabcbac02ea88f022e48de9ef1112b766956621487e9cd2ea67b0d663263",
+    "reward": 1,
+    "offline_preflight": [
+      "codexsandboxoffline 3.11.18 2.2.6",
+      "1.1.1.1 10013",
+      "8.8.8.8 10013"
+    ],
+    "input_manifest_sha256": "ef538a901d17e713e688803dac082e62290536f78cd8583929eff53a6993e38f"
+  },
+  {
+    "start_utc": "2026-12-27T05:16:05.012487+00:00",
+    "end_utc": "2026-12-27T05:34:24.452291+00:00",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "raw_events_sha256": "1b4420fbe0ca716870f1513fc0dc4998d4590a3466d25dac39adbc0862f67350",
+    "original_answer_sha256": "4a720aef75494345ce62282d9f65488d3c333119946396948aa5f0559977dca8",
+    "reward": 1,
+    "offline_preflight": [
+      "codexsandboxoffline 3.11.18 2.2.6",
+      "1.1.1.1 10013",
+      "8.8.8.8 10013"
+    ],
+    "input_manifest_sha256": "ef538a901d17e713e688803dac082e62290536f78cd8583929eff53a6993e38f"
+  },
+  {
+    "start_utc": "2026-12-27T05:34:40.597418+00:00",
+    "end_utc": "2026-12-27T05:49:40.878858+00:00",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "raw_events_sha256": "869aa9d5f5714866817e054655b33254b5c8cd6d73656aa7a70024a8bc48ee2d",
+    "original_answer_sha256": "df15c0959d515cfd18844ee7a2b1754c5473a935e03aa1cccf443310f6239055",
+    "reward": 1,
+    "offline_preflight": [
+      "codexsandboxoffline 3.11.18 2.2.6",
+      "1.1.1.1 10013",
+      "8.8.8.8 10013"
+    ],
+    "input_manifest_sha256": "ef538a901d17e713e688803dac082e62290536f78cd8583929eff53a6993e38f"
+  },
+  {
+    "start_utc": "2026-12-27T05:40:48.606039+00:00",
+    "end_utc": "2026-12-27T05:53:25.580642+00:00",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "raw_events_sha256": "d7644bbdb905278845af5526d06258c0b0d63ec6702a20c1617ce9c6fb4c5319",
+    "original_answer_sha256": "9bae29c35e3e867a4473dd86b19eb5bb376bbd75262e874853c2ab27615e48ee",
+    "reward": 1,
+    "offline_preflight": [
+      "codexsandboxoffline 3.11.18 2.2.6",
+      "1.1.1.1 10013",
+      "8.8.8.8 10013"
+    ],
+    "input_manifest_sha256": "ef538a901d17e713e688803dac082e62290536f78cd8583929eff53a6993e38f"
+  }
+]
