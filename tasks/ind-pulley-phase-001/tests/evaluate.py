@@ -61,7 +61,10 @@ def main():
             try:
                 # Parse decimal values exactly and compare against the inclusive
                 # bounds before converting to floats for the diagnostic report.
-                val = Decimal(str(rpms_pred[wid]))
+                raw = rpms_pred[wid]
+                if type(raw) not in (int, Decimal):
+                    raise ValueError("RPM must be a JSON number")
+                val = Decimal(raw)
                 if not val.is_finite() or not math.isfinite(float(val)):
                     raise ValueError("RPM must be finite")
                 ref = Decimal(str(ref_rpm))
