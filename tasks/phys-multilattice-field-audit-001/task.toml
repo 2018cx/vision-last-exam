@@ -3,8 +3,8 @@ artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
 
 [task]
 name = "vle/phys-multilattice-field-audit-001"
-version = "0.1.0"
-description = "Detect and index resolved Bragg observations in crowded real diffraction fields over four consecutive exposures."
+version = "0.2.0"
+description = "Recover detector and scan registration and index resolved Bragg observations in crowded real diffraction fields over four consecutive exposures."
 keywords = ["vle", "physics", "xray-diffraction", "crystallography", "bragg-indexing", "multilattice"]
 
 [metadata]

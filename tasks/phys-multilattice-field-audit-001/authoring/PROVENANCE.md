@@ -4,7 +4,7 @@ The underlying physical measurements were six separate diffraction sweeps of bov
 
 The local reference reconstructs from solver-visible PNGs and calibration only: finds physically significant resolved peaks under the specified photometry condition, estimates local background-corrected centroids, calculates the reciprocal scattering vector, searches the complete scan interval using all six scan-dependent orientation matrices, and chooses nearest Miller indices. All 332 observed peak tuples independently matched source indexed rows. The 24 fields have 70 repeated observations of the same Miller reflection in multiple exposures, two simultaneous peak pairs with overlapping source shoebox footprints, and minimum concurrent centroid separation 3.20679 pixels. The minimum runner-up residual margin is 0.02856035 and maximum best residual is 0.07899516. Midpoint-only indexing misassigns three observations. Independent centroid controls using the peak coordinate alone, a 3×3 weighted centroid, and a 7×7 weighted centroid each returned all 332 source-supported tuples.
 
-No target pixel positions, number of qualifying peaks by field, or source-reflection table are present in solver inputs. Only the PNGs, field origins and frame indices, and calibration matrices are stored unpacked under environment/assets/ and copied directly into /workspace; neither source labels nor reference code are copied into the solver environment. The PNG metadata is empty. Source checksums are retained in authoring/source-sha256.txt; solver asset hashes in authoring/asset-sha256.txt.
+No target pixel positions, number of qualifying peaks by field, or source-reflection table are present in solver inputs. The 0.2.0 archive detaches the region origins and removes absolute scan timing from filenames and metadata. The pixels and source-supported key are identical to v0.1.0. The reference searches all 24 candidate origins and 22 possible start exposures per stack, minimizing the RMS distance to integer Miller coordinates over the measured peaks. Eleven angles per exposure recover the correct registration for all 24 fields, with a minimum gap above 0.009 in RMS reciprocal-index units to the next registration. The recovered origins use each detector region exactly once. The reference then refines each peak over 101 angles per exposure before reporting absolute indices. The PNG metadata is empty. Source checksums are retained in authoring/source-sha256.txt; solver asset hashes in authoring/asset-sha256.txt.
 
 Reproduction (local task entry-point verification, not an actual Harbor/Docker Oracle run):
 
@@ -15,7 +15,9 @@ Reproduction (local task entry-point verification, not an actual Harbor/Docker O
 
 The result is 332/332 correct observations, 0 false positives, 24/24 exact fields, binary reward 1.
 
-## Independent difficulty calibration and controls
+## Historical calibration on 0.1.0
+
+Five subsequent independent offline GPT-6.3 Astra xhigh trials each recovered all 332 observations and all 24 fields with the original attached acquisition headers. See [the baseline records](baseline-0.1.0.json). This motivated the detached-header registration problem in 0.2.0. The Sol results and packaging checks below refer to 0.1.0.
 
 Three independent GPT-6.2 Sol High blind trials were completed on the frozen solver-visible instruction and assets, with no reference solution or source labels supplied. Final scores (correct observations / 332, false-positive observations, exact fields / 24, binary reward):
 

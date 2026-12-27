@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 def detect(im):
  a=im.astype(float)
- # 3x3 candidate maximum; 12 sigma peak, aperture 20 sigma, robust median annulus.
+ # 5x5 local maximum, 12 sigma peak and 30 sigma aperture with an annular background.
  cand=(a==maximum_filter(a,size=5))&(a>150)&(a<65535)
  cand[:6]=False;cand[-6:]=False;cand[:,:6]=False;cand[:,-6:]=False
  pts=np.argwhere(cand)
@@ -38,18 +38,60 @@ def make_index(geom):
   mid=dist[:,50];ml=mid.argmin()
   return [int(l),*map(int,hh)],float(other.min()-dist[l,j]),float(dist[l,j]),[int(ml),*map(int,rounded[ml,50])]
  return index
-def run(p):
- geom=json.loads((p/'calibration.json').read_text());index=make_index(geom)
- fields=json.loads((p/'fields.json').read_text());result={}
- for field in fields:
-  names=[]
-  for f in field['frames']:
-   frame=f['scan_frame'];im=np.asarray(Image.open(p/f['file']));ox,oy=field['origin_xy']
-   for x,y,snr,peak,xx,yy in detect(im):
-    a,gap,error,mid=index(ox+x,oy+y,frame)
-    names.append([frame,*a])
-  result[field['id']]=sorted(names)
- return result
+def matrices(cal):
+    # Evaluate eleven angles per exposure for coarse registration.
+    a = np.array(cal['A_at_scan_points'])
+    t = np.linspace(0, 1, 11)
+    m = a[:, :-1, None] * (1-t[:, None, None]) + a[:, 1:, None] * t[:, None, None]
+    angles = np.radians((np.arange(25)[:, None] + t) * cal['oscillation_deg'])
+    inv = Rotation.from_rotvec(-angles.reshape(-1, 1)*cal['rotation_axis']).as_matrix()
+    return np.linalg.inv(m) @ inv.reshape(25, len(t), 3, 3)
+
+
+def register(peaks, origins, cal, transforms):
+    # Score every detector window and all possible four-frame scan intervals.
+    residuals = np.zeros((len(origins), 22))
+    axes = np.array([cal['fast_axis'], cal['slow_axis']])
+    for offset, x, y in peaks:
+        ray = cal['origin_mm'] + ((origins + [x, y]) * cal['pixel_size_mm']) @ axes
+        ray /= np.linalg.norm(ray, axis=1, keepdims=True)
+        q = (ray + cal['beam_direction']) / cal['wavelength_A']
+        m = transforms[:, offset:offset + 22]
+        h = (q @ m.reshape(-1, 3, 3).transpose(0, 2, 1)).reshape(6, 22, 11, len(origins), 3)
+        d = h - np.rint(h)
+        residuals += np.einsum('...i,...i->...', d, d).min(axis=(0, 2)).T
+    best = np.unravel_index(residuals.argmin(), residuals.shape)
+    return best, np.sort(np.sqrt(residuals.ravel() / len(peaks)))[:2]
+
+
+def run(folder):
+    cal = json.loads((folder / 'calibration.json').read_text())
+    index = make_index(cal)
+    transforms = matrices(cal)
+    manifest = json.loads((folder / 'fields.json').read_text())
+    origins = np.array(manifest['detector_origins_xy'])
+    result = {}
+    used = set()
+    for field in manifest['fields']:
+        peaks = []
+        for offset, name in enumerate(field['files']):
+            with Image.open(folder / name) as image:
+                for x, y, *_ in detect(np.asarray(image)):
+                    peaks.append((offset, x, y))
+        (window, start), scores = register(peaks, origins, cal, transforms)
+        if window in used or scores[1] <= scores[0]:
+            raise ValueError('Ambiguous detector registration')
+        used.add(window)
+        ox, oy = origins[window]
+        rows = []
+        for offset, x, y in peaks:
+            frame = int(start + offset)
+            label, *_ = index(ox + x, oy + y, frame)
+            rows.append([frame, *label])
+        result[field['id']] = sorted(rows)
+    return result
+
+
 if __name__=='__main__':
  import sys
  p=Path(sys.argv[1] if len(sys.argv)>1 else '/workspace')

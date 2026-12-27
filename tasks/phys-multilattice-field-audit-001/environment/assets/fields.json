@@ -1,1 +1,318 @@
-[{"id": "field_00", "origin_xy": [1393, 1524], "frames": [{"file": "field_00_frame13.png", "scan_frame": 13}, {"file": "field_00_frame14.png", "scan_frame": 14}, {"file": "field_00_frame15.png", "scan_frame": 15}, {"file": "field_00_frame16.png", "scan_frame": 16}]}, {"id": "field_01", "origin_xy": [1799, 862], "frames": [{"file": "field_01_frame17.png", "scan_frame": 17}, {"file": "field_01_frame18.png", "scan_frame": 18}, {"file": "field_01_frame19.png", "scan_frame": 19}, {"file": "field_01_frame20.png", "scan_frame": 20}]}, {"id": "field_02", "origin_xy": [1510, 720], "frames": [{"file": "field_02_frame19.png", "scan_frame": 19}, {"file": "field_02_frame20.png", "scan_frame": 20}, {"file": "field_02_frame21.png", "scan_frame": 21}, {"file": "field_02_frame22.png", "scan_frame": 22}]}, {"id": "field_03", "origin_xy": [892, 678], "frames": [{"file": "field_03_frame15.png", "scan_frame": 15}, {"file": "field_03_frame16.png", "scan_frame": 16}, {"file": "field_03_frame17.png", "scan_frame": 17}, {"file": "field_03_frame18.png", "scan_frame": 18}]}, {"id": "field_04", "origin_xy": [1377, 900], "frames": [{"file": "field_04_frame12.png", "scan_frame": 12}, {"file": "field_04_frame13.png", "scan_frame": 13}, {"file": "field_04_frame14.png", "scan_frame": 14}, {"file": "field_04_frame15.png", "scan_frame": 15}]}, {"id": "field_05", "origin_xy": [1086, 1330], "frames": [{"file": "field_05_frame01.png", "scan_frame": 1}, {"file": "field_05_frame02.png", "scan_frame": 2}, {"file": "field_05_frame03.png", "scan_frame": 3}, {"file": "field_05_frame04.png", "scan_frame": 4}]}, {"id": "field_06", "origin_xy": [1141, 1809], "frames": [{"file": "field_06_frame13.png", "scan_frame": 13}, {"file": "field_06_frame14.png", "scan_frame": 14}, {"file": "field_06_frame15.png", "scan_frame": 15}, {"file": "field_06_frame16.png", "scan_frame": 16}]}, {"id": "field_07", "origin_xy": [576, 1575], "frames": [{"file": "field_07_frame04.png", "scan_frame": 4}, {"file": "field_07_frame05.png", "scan_frame": 5}, {"file": "field_07_frame06.png", "scan_frame": 6}, {"file": "field_07_frame07.png", "scan_frame": 7}]}, {"id": "field_08", "origin_xy": [842, 940], "frames": [{"file": "field_08_frame07.png", "scan_frame": 7}, {"file": "field_08_frame08.png", "scan_frame": 8}, {"file": "field_08_frame09.png", "scan_frame": 9}, {"file": "field_08_frame10.png", "scan_frame": 10}]}, {"id": "field_09", "origin_xy": [1642, 1277], "frames": [{"file": "field_09_frame14.png", "scan_frame": 14}, {"file": "field_09_frame15.png", "scan_frame": 15}, {"file": "field_09_frame16.png", "scan_frame": 16}, {"file": "field_09_frame17.png", "scan_frame": 17}]}, {"id": "field_10", "origin_xy": [1664, 1304], "frames": [{"file": "field_10_frame09.png", "scan_frame": 9}, {"file": "field_10_frame10.png", "scan_frame": 10}, {"file": "field_10_frame11.png", "scan_frame": 11}, {"file": "field_10_frame12.png", "scan_frame": 12}]}, {"id": "field_11", "origin_xy": [883, 1595], "frames": [{"file": "field_11_frame13.png", "scan_frame": 13}, {"file": "field_11_frame14.png", "scan_frame": 14}, {"file": "field_11_frame15.png", "scan_frame": 15}, {"file": "field_11_frame16.png", "scan_frame": 16}]}, {"id": "field_12", "origin_xy": [1528, 896], "frames": [{"file": "field_12_frame13.png", "scan_frame": 13}, {"file": "field_12_frame14.png", "scan_frame": 14}, {"file": "field_12_frame15.png", "scan_frame": 15}, {"file": "field_12_frame16.png", "scan_frame": 16}]}, {"id": "field_13", "origin_xy": [661, 881], "frames": [{"file": "field_13_frame19.png", "scan_frame": 19}, {"file": "field_13_frame20.png", "scan_frame": 20}, {"file": "field_13_frame21.png", "scan_frame": 21}, {"file": "field_13_frame22.png", "scan_frame": 22}]}, {"id": "field_14", "origin_xy": [1752, 1327], "frames": [{"file": "field_14_frame15.png", "scan_frame": 15}, {"file": "field_14_frame16.png", "scan_frame": 16}, {"file": "field_14_frame17.png", "scan_frame": 17}, {"file": "field_14_frame18.png", "scan_frame": 18}]}, {"id": "field_15", "origin_xy": [1519, 1803], "frames": [{"file": "field_15_frame07.png", "scan_frame": 7}, {"file": "field_15_frame08.png", "scan_frame": 8}, {"file": "field_15_frame09.png", "scan_frame": 9}, {"file": "field_15_frame10.png", "scan_frame": 10}]}, {"id": "field_16", "origin_xy": [514, 1532], "frames": [{"file": "field_16_frame19.png", "scan_frame": 19}, {"file": "field_16_frame20.png", "scan_frame": 20}, {"file": "field_16_frame21.png", "scan_frame": 21}, {"file": "field_16_frame22.png", "scan_frame": 22}]}, {"id": "field_17", "origin_xy": [1398, 1936], "frames": [{"file": "field_17_frame02.png", "scan_frame": 2}, {"file": "field_17_frame03.png", "scan_frame": 3}, {"file": "field_17_frame04.png", "scan_frame": 4}, {"file": "field_17_frame05.png", "scan_frame": 5}]}, {"id": "field_18", "origin_xy": [906, 867], "frames": [{"file": "field_18_frame19.png", "scan_frame": 19}, {"file": "field_18_frame20.png", "scan_frame": 20}, {"file": "field_18_frame21.png", "scan_frame": 21}, {"file": "field_18_frame22.png", "scan_frame": 22}]}, {"id": "field_19", "origin_xy": [706, 934], "frames": [{"file": "field_19_frame12.png", "scan_frame": 12}, {"file": "field_19_frame13.png", "scan_frame": 13}, {"file": "field_19_frame14.png", "scan_frame": 14}, {"file": "field_19_frame15.png", "scan_frame": 15}]}, {"id": "field_20", "origin_xy": [891, 1766], "frames": [{"file": "field_20_frame08.png", "scan_frame": 8}, {"file": "field_20_frame09.png", "scan_frame": 9}, {"file": "field_20_frame10.png", "scan_frame": 10}, {"file": "field_20_frame11.png", "scan_frame": 11}]}, {"id": "field_21", "origin_xy": [1585, 1494], "frames": [{"file": "field_21_frame01.png", "scan_frame": 1}, {"file": "field_21_frame02.png", "scan_frame": 2}, {"file": "field_21_frame03.png", "scan_frame": 3}, {"file": "field_21_frame04.png", "scan_frame": 4}]}, {"id": "field_22", "origin_xy": [993, 1297], "frames": [{"file": "field_22_frame07.png", "scan_frame": 7}, {"file": "field_22_frame08.png", "scan_frame": 8}, {"file": "field_22_frame09.png", "scan_frame": 9}, {"file": "field_22_frame10.png", "scan_frame": 10}]}, {"id": "field_23", "origin_xy": [829, 1511], "frames": [{"file": "field_23_frame01.png", "scan_frame": 1}, {"file": "field_23_frame02.png", "scan_frame": 2}, {"file": "field_23_frame03.png", "scan_frame": 3}, {"file": "field_23_frame04.png", "scan_frame": 4}]}]
+{
+  "detector_origins_xy": [
+    [
+      514,
+      1532
+    ],
+    [
+      576,
+      1575
+    ],
+    [
+      661,
+      881
+    ],
+    [
+      706,
+      934
+    ],
+    [
+      829,
+      1511
+    ],
+    [
+      842,
+      940
+    ],
+    [
+      883,
+      1595
+    ],
+    [
+      891,
+      1766
+    ],
+    [
+      892,
+      678
+    ],
+    [
+      906,
+      867
+    ],
+    [
+      993,
+      1297
+    ],
+    [
+      1086,
+      1330
+    ],
+    [
+      1141,
+      1809
+    ],
+    [
+      1377,
+      900
+    ],
+    [
+      1393,
+      1524
+    ],
+    [
+      1398,
+      1936
+    ],
+    [
+      1510,
+      720
+    ],
+    [
+      1519,
+      1803
+    ],
+    [
+      1528,
+      896
+    ],
+    [
+      1585,
+      1494
+    ],
+    [
+      1642,
+      1277
+    ],
+    [
+      1664,
+      1304
+    ],
+    [
+      1752,
+      1327
+    ],
+    [
+      1799,
+      862
+    ]
+  ],
+  "fields": [
+    {
+      "id": "field_00",
+      "files": [
+        "field_00_sample0.png",
+        "field_00_sample1.png",
+        "field_00_sample2.png",
+        "field_00_sample3.png"
+      ]
+    },
+    {
+      "id": "field_01",
+      "files": [
+        "field_01_sample0.png",
+        "field_01_sample1.png",
+        "field_01_sample2.png",
+        "field_01_sample3.png"
+      ]
+    },
+    {
+      "id": "field_02",
+      "files": [
+        "field_02_sample0.png",
+        "field_02_sample1.png",
+        "field_02_sample2.png",
+        "field_02_sample3.png"
+      ]
+    },
+    {
+      "id": "field_03",
+      "files": [
+        "field_03_sample0.png",
+        "field_03_sample1.png",
+        "field_03_sample2.png",
+        "field_03_sample3.png"
+      ]
+    },
+    {
+      "id": "field_04",
+      "files": [
+        "field_04_sample0.png",
+        "field_04_sample1.png",
+        "field_04_sample2.png",
+        "field_04_sample3.png"
+      ]
+    },
+    {
+      "id": "field_05",
+      "files": [
+        "field_05_sample0.png",
+        "field_05_sample1.png",
+        "field_05_sample2.png",
+        "field_05_sample3.png"
+      ]
+    },
+    {
+      "id": "field_06",
+      "files": [
+        "field_06_sample0.png",
+        "field_06_sample1.png",
+        "field_06_sample2.png",
+        "field_06_sample3.png"
+      ]
+    },
+    {
+      "id": "field_07",
+      "files": [
+        "field_07_sample0.png",
+        "field_07_sample1.png",
+        "field_07_sample2.png",
+        "field_07_sample3.png"
+      ]
+    },
+    {
+      "id": "field_08",
+      "files": [
+        "field_08_sample0.png",
+        "field_08_sample1.png",
+        "field_08_sample2.png",
+        "field_08_sample3.png"
+      ]
+    },
+    {
+      "id": "field_09",
+      "files": [
+        "field_09_sample0.png",
+        "field_09_sample1.png",
+        "field_09_sample2.png",
+        "field_09_sample3.png"
+      ]
+    },
+    {
+      "id": "field_10",
+      "files": [
+        "field_10_sample0.png",
+        "field_10_sample1.png",
+        "field_10_sample2.png",
+        "field_10_sample3.png"
+      ]
+    },
+    {
+      "id": "field_11",
+      "files": [
+        "field_11_sample0.png",
+        "field_11_sample1.png",
+        "field_11_sample2.png",
+        "field_11_sample3.png"
+      ]
+    },
+    {
+      "id": "field_12",
+      "files": [
+        "field_12_sample0.png",
+        "field_12_sample1.png",
+        "field_12_sample2.png",
+        "field_12_sample3.png"
+      ]
+    },
+    {
+      "id": "field_13",
+      "files": [
+        "field_13_sample0.png",
+        "field_13_sample1.png",
+        "field_13_sample2.png",
+        "field_13_sample3.png"
+      ]
+    },
+    {
+      "id": "field_14",
+      "files": [
+        "field_14_sample0.png",
+        "field_14_sample1.png",
+        "field_14_sample2.png",
+        "field_14_sample3.png"
+      ]
+    },
+    {
+      "id": "field_15",
+      "files": [
+        "field_15_sample0.png",
+        "field_15_sample1.png",
+        "field_15_sample2.png",
+        "field_15_sample3.png"
+      ]
+    },
+    {
+      "id": "field_16",
+      "files": [
+        "field_16_sample0.png",
+        "field_16_sample1.png",
+        "field_16_sample2.png",
+        "field_16_sample3.png"
+      ]
+    },
+    {
+      "id": "field_17",
+      "files": [
+        "field_17_sample0.png",
+        "field_17_sample1.png",
+        "field_17_sample2.png",
+        "field_17_sample3.png"
+      ]
+    },
+    {
+      "id": "field_18",
+      "files": [
+        "field_18_sample0.png",
+        "field_18_sample1.png",
+        "field_18_sample2.png",
+        "field_18_sample3.png"
+      ]
+    },
+    {
+      "id": "field_19",
+      "files": [
+        "field_19_sample0.png",
+        "field_19_sample1.png",
+        "field_19_sample2.png",
+        "field_19_sample3.png"
+      ]
+    },
+    {
+      "id": "field_20",
+      "files": [
+        "field_20_sample0.png",
+        "field_20_sample1.png",
+        "field_20_sample2.png",
+        "field_20_sample3.png"
+      ]
+    },
+    {
+      "id": "field_21",
+      "files": [
+        "field_21_sample0.png",
+        "field_21_sample1.png",
+        "field_21_sample2.png",
+        "field_21_sample3.png"
+      ]
+    },
+    {
+      "id": "field_22",
+      "files": [
+        "field_22_sample0.png",
+        "field_22_sample1.png",
+        "field_22_sample2.png",
+        "field_22_sample3.png"
+      ]
+    },
+    {
+      "id": "field_23",
+      "files": [
+        "field_23_sample0.png",
+        "field_23_sample1.png",
+        "field_23_sample2.png",
+        "field_23_sample3.png"
+      ]
+    }
+  ]
+}

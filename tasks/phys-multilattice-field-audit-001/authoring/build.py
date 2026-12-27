@@ -52,6 +52,22 @@ for n in range(22000):
  print(field_id,len(obs),'midwrong',midwrong,flush=True)
  if len(fields)==24:break
 print('total',len(fields),sum(map(len,truth.values())))
-(assets/'fields.json').write_text(json.dumps(fields))
+
+
+def detach_headers(assets, fields):
+    origins = sorted(field['origin_xy'] for field in fields)
+    public = []
+    for field in fields:
+        files = []
+        for offset, frame in enumerate(field['frames']):
+            name = f"{field['id']}_sample{offset}.png"
+            (assets / frame['file']).rename(assets / name)
+            files.append(name)
+        public.append({'id': field['id'], 'files': files})
+    data = {'detector_origins_xy': origins, 'fields': public}
+    (assets / 'fields.json').write_bytes((json.dumps(data, indent=2) + '\n').encode())
+
+
+detach_headers(assets, fields)
 (base/'tests/gt.json').write_text(json.dumps({'fields':truth}))
 (base/'authoring/source_matches.json').write_text(json.dumps(evidence))
