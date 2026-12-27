@@ -1,90 +1,59 @@
 {
   "P01": {
-    "camera_K": [
-      [
-        1075.65091572,
-        0.0,
-        131.06888343999998
-      ],
-      [
-        0.0,
-        1073.90347929,
-        83.72159801999999
-      ],
-      [
-        0.0,
-        0.0,
-        1.0
-      ]
-    ],
     "depth_scale_mm": 0.1,
     "diameter_mm": 110.982,
-    "symmetries_discrete": []
+    "symmetries_discrete": [],
+    "aspect_fy_over_fx": 0.998375,
+    "fx_range_px": [
+      850,
+      1250
+    ],
+    "nominal_center_xy": [
+      127,
+      79
+    ]
   },
   "P02": {
-    "camera_K": [
-      [
-        1075.65091572,
-        0.0,
-        255.06888343999998
-      ],
-      [
-        0.0,
-        1073.90347929,
-        88.72159801999999
-      ],
-      [
-        0.0,
-        0.0,
-        1.0
-      ]
-    ],
     "depth_scale_mm": 0.1,
     "diameter_mm": 110.982,
-    "symmetries_discrete": []
+    "symmetries_discrete": [],
+    "aspect_fy_over_fx": 0.998375,
+    "fx_range_px": [
+      850,
+      1250
+    ],
+    "nominal_center_xy": [
+      251,
+      84
+    ]
   },
   "P04": {
-    "camera_K": [
-      [
-        1075.65091572,
-        0.0,
-        -26.93111656000002
-      ],
-      [
-        0.0,
-        1073.90347929,
-        29.721598019999988
-      ],
-      [
-        0.0,
-        0.0,
-        1.0
-      ]
-    ],
     "depth_scale_mm": 0.1,
     "diameter_mm": 92.2527,
-    "symmetries_discrete": []
+    "symmetries_discrete": [],
+    "aspect_fy_over_fx": 0.998375,
+    "fx_range_px": [
+      850,
+      1250
+    ],
+    "nominal_center_xy": [
+      -31,
+      25
+    ],
+    "distance_to_P05_mm": 1265
   },
   "P05": {
-    "camera_K": [
-      [
-        1075.65091572,
-        0.0,
-        234.06888343999998
-      ],
-      [
-        0.0,
-        1073.90347929,
-        70.72159801999999
-      ],
-      [
-        0.0,
-        0.0,
-        1.0
-      ]
-    ],
     "depth_scale_mm": 0.1,
     "diameter_mm": 92.2527,
-    "symmetries_discrete": []
+    "symmetries_discrete": [],
+    "aspect_fy_over_fx": 0.998375,
+    "fx_range_px": [
+      850,
+      1250
+    ],
+    "nominal_center_xy": [
+      230,
+      66
+    ]
   }
 }

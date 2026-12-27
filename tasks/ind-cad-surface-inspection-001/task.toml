@@ -2,8 +2,8 @@ schema_version = "1.4"
 artifacts = [{source = "/workspace/answer.json", destination = "answer.json"}]
 [task]
 name = "vle/ind-cad-surface-inspection-001"
-version = "1.0.0"
-description = "Recover four metric poses and 48 surface ray correspondences, target projections, and CAD self-occlusions."
+version = "1.13.0"
+description = "Restore the shuffled scan packets and estimate the missing common focal length and principal point, use sparse silhouettes and one measured distance to recover four metric poses and 48 surface ray correspondences, target projections, and CAD self-occlusions."
 keywords = ["vle", "computer vision", "rgb", "pose estimation", "calibration", "D04", "industrial"]
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
@@ -16,8 +16,8 @@ source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 8
-image_resolution = "source-resolution crops"
-reward_rule = "binary 1 iff all four pose and 48 metrology-ray checks pass; pose MSSD <= 10% diameter, with fixed physical ray tolerances and exact visibility"
+image_resolution = "sparse scanlines on the original pixel grid"
+reward_rule = "binary 1 iff all four pose and 48 metrology-ray checks pass; pose MSSD <= 10% diameter, with half-pixel transfer accuracy, one-millimeter CAD tolerances and exact visibility"
 [agent]
 timeout_sec = 7200
 [environment]

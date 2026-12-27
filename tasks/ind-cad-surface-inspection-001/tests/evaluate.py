@@ -30,10 +30,18 @@ def pose(x):
     if np.max(np.abs(R@R.T-np.eye(3)))>1e-3 or abs(np.linalg.det(R)-1)>1e-3:raise ValueError("R is not a proper rotation")
     return R,t
 def evaluate(pred,gt,assets):
-    G=load(gt);C=load(assets/'calibration.json');Q=load(assets/'queries.json');H=load(assets/'rig.json')
+    G=load(gt);C=load(assets/'calibration.json');Q=load(assets/'queries.json')
     if pred.stat().st_size>200000:raise ValueError("oversize answer")
     P=load(pred)
-    if type(P)!=dict or set(P)!={'poses','rays'}:raise ValueError("expected poses and rays")
+    if type(P)!=dict or set(P)!={'fx','offset_xy','poses','rays'}:raise ValueError("expected fx, offset_xy, poses and rays")
+    fx=arr([P['fx']],1)[0]
+    lo,hi=C['P01']['fx_range_px']
+    if not lo<=fx<=hi:raise ValueError("focal length out of range")
+    offset=arr(P['offset_xy'],2)
+    if np.max(abs(offset))>20:raise ValueError('principal point offset out of range')
+    def matrix(cam):
+        cx,cy=cam['nominal_center_xy']+offset
+        return np.array([[fx,0,cx],[0,fx*cam['aspect_fy_over_fx'],cy],[0,0,1.]])
     if set(P['poses'])!=set(G['poses']) or set(P['rays'])!=set(G['rays']):raise ValueError("wrong IDs")
     rep={};correct=0
     for k in sorted(G['poses']):
@@ -48,17 +56,17 @@ def evaluate(pred,gt,assets):
         X=arr(a['object_xyz'],3);uv=arr(a['target_uv'],2);z=arr([a['depth_mm']],1)[0]
         if z<=0 or a['visibility'] not in ('visible','occluded'):raise ValueError("bad ray attributes")
         e=float(np.linalg.norm(X-b['object_xyz']));d=abs(float(z-b['depth_mm']));r=float(np.linalg.norm(uv-b['target_uv']))
-        K1=np.array(C[u]['camera_K']);K2=np.array(C[v]['camera_K']);ray=np.linalg.solve(K1,np.array([*q['source_uv'],1.]));ray=ray/ray[2]
-        pair=H['H01' if u in ('P01','P02') else 'H02'];A=np.array(pair['R']).reshape(3,3);t=np.array(pair['t'])
-        if u in ('P02','P05'):A,t=A.T,-A.T@t
-        def project(depth):
-            Y=A@(ray*depth)+t;w=K2@Y
+        K1=matrix(C[u]);K2=matrix(C[v]);ray=np.linalg.solve(K1,np.array([*q['source_uv'],1.]));ray=ray/ray[2]
+        B=pose(P['poses'][v])[0]@pose(P['poses'][u])[0].T
+        proposed=pose(P['poses'][v])[1]-B@pose(P['poses'][u])[1]
+        def project(depth,t,rotation):
+            Y=rotation@(ray*depth)+t;w=K2@Y
             if w[2]<=0:raise ValueError("projection behind camera")
             return w[:2]/w[2]
-        uv0=project(b['depth_mm']);pixel_tol=max(6.,1.+max(np.linalg.norm(project(b['depth_mm']+offset)-uv0) for offset in (-6.,6.)))
-        implied=float(np.linalg.norm(uv-project(z)))
+        pixel_tol=0.5
+        implied=float(np.linalg.norm(uv-project(z,proposed,B)))
         R1,t1=pose(P['poses'][u]);obj_cons=float(np.linalg.norm(R1@X+t1-ray*z))
-        good=e<=8. and d<=6. and r<=pixel_tol and implied<=1. and obj_cons<=1. and a['visibility']==b['visibility']
+        good=e<=1. and d<=1. and r<=pixel_tol and implied<=pixel_tol and obj_cons<=1. and a['visibility']==b['visibility']
         correct+=int(good)
         rep[k]={'object_error_mm':e,'depth_error_mm':d,'target_error_px':r,'target_tolerance_px':float(pixel_tol),'projection_consistency_px':implied,'object_consistency_mm':obj_cons,'visibility_correct':a['visibility']==b['visibility'],'pass':bool(good)}
     total=len(G['poses'])+len(Q)
