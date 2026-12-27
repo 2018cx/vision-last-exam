@@ -1,6 +1,6 @@
-# GPT-6.3 Astra offline evaluation
+# GPT-6.3 Astra offline failure analysis
 
-**Trial 2 scored 0 with 120/124 correct phase assignments. Trial 1 passed all 124.** The verifier accepted the second submission's structure and all required query IDs were present.
+**Trial 2 scored 0 with 120/124 correct phase assignments.** The verifier accepted the second submission's structure and all required query IDs were present.
 
 | Query | Trial 2 | Expert mask |
 | --- | --- | --- |
@@ -15,16 +15,15 @@ The multiview moment classifier and the optical-envelope nearest-neighbor classi
 
 | Trial | Image views | Submission | Verifier | Reward |
 | --- | ---: | --- | --- | ---: |
-| [1](trial-1/trajectory.jsonl) | 67 | [Answer](trial-1/answer.json) | [Report](trial-1/report.json) | [1](trial-1/reward.txt) |
 | [2](trial-2/trajectory.jsonl) | 67 | [Answer](trial-2/answer.json) | [Report](trial-2/report.json) | [0](trial-2/reward.txt) |
 
 ## Protocol
 
 Each trial started a fresh, ephemeral Codex CLI session with `gpt-6.3-astra`, reasoning effort `xhigh` and a 7,200-second limit. The Windows workspace contained the instruction and Dockerfile-staged public assets. Python packages were installed from the task's dependency list before the trial. Model inference ran through the host. The elevated Windows workspace sandbox ran commands as CodexSandboxOffline with firewall egress blocking, network access disabled and approvals set to never. Both preflight TCP connections on port 443 returned WSAEACCES (10013). Search, plugins, apps, saved memory and subagents were disabled. The trajectory records zero web searches.
 
-The task source directory was denied to the offline account. A separate offline invocation of the task's Python evaluator scored the submitted files after the agent exited. Local reference and missing-output controls scored 1 and 0. The sampling rule was to stop after the first completed, valid zero or five passes. All scored attempts on this version are listed above.
+The task source directory was denied to the offline account. A separate offline invocation of the task's Python evaluator scored the submitted files after the agent exited. Local reference and missing-output controls scored 1 and 0. The sampling rule was to stop after the first completed, valid zero or five passes. The table documents one selected failure from two scored trials.
 
-Each trial directory includes `run.json` with CLI settings, timing, network probes, tool counts, scorer command and hashes. The trajectory lists completed public messages, tool calls, file changes and command results in event order. Host paths are normalized, command outputs are represented by length and SHA-256, and CLI startup notices are omitted. The root manifest hashes repository inputs. Each staged manifest records the actual trial bytes, including Windows line endings where applicable.
+The trial directory includes `run.json` with CLI settings, timing, network probes, tool counts, scorer command and hashes. The trajectory lists completed public messages, tool calls, file changes and command results in event order. Host paths are normalized, command outputs are represented by length and SHA-256, and CLI startup notices are omitted. The root manifest hashes repository inputs. Each staged manifest records the actual trial bytes, including Windows line endings where applicable.
 
 ## Rescore trial 2
 
