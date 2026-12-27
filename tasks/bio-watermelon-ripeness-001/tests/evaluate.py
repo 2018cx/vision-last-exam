@@ -5,6 +5,15 @@ import json
 from pathlib import Path
 
 
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate JSON key")
+        obj[key] = value
+    return obj
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--gt", required=True, type=Path)
@@ -21,14 +30,18 @@ def main() -> int:
         report["error"] = f"missing prediction file: {args.pred}"
     else:
         try:
-            data = json.loads(args.pred.read_text(encoding="utf-8"))
-            if not isinstance(data, dict) or not isinstance(data.get("melons"), dict):
-                raise ValueError("root must be object with dict 'melons'")
+            data = json.loads(args.pred.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+            if not isinstance(data, dict) or set(data) != {"melons"} or not isinstance(data["melons"], dict):
+                raise ValueError("expected exactly one 'melons' object")
             pm = data["melons"]
+            if set(pm) != set(gt_m):
+                raise ValueError("expected exactly the requested melon IDs")
+            if any(not isinstance(v, str) or v.strip().lower() not in {"ripe", "unripe"} for v in pm.values()):
+                raise ValueError("each melon label must be ripe or unripe")
             report["valid_format"] = True
             ok = 0
             for k, g in gt_m.items():
-                v = str(pm.get(k, "")).strip().lower()
+                v = pm[k].strip().lower()
                 hit = v == g
                 ok += int(hit)
                 report["details"][k] = {"pred": v, "gt": g, "ok": hit}
@@ -41,8 +54,8 @@ def main() -> int:
     args.reward.parent.mkdir(parents=True, exist_ok=True)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.reward.write_text(f"{report['reward']}\n", encoding="utf-8")
-    args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(report, ensure_ascii=False))
+    args.report.write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=True))
     return 0
 
 
