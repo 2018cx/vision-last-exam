@@ -1,10 +1,10 @@
 # GPT-6.3 Astra offline evaluation
 
-**The submitted answer passed 344 of 345 checks and scored reward = 0.** The only miss was the two-dimensional projection of Q106. The agent recovered all 69 visibility labels and passed every test of surface depth, signed clearance and three-dimensional hit position.
+**GPT-6.3 Astra xhigh scored reward = 0.** The verifier recorded 344/345 checks. The failed check was the image-plane projection of Q106.
 
 Q106 is in the reference image. Its marker is F + 0.75 (O - L). The other cameras constrain the anchor depths through parallax, but no cross-view pose transform enters this final projection. The submitted pixel was (499.0860, 322.5894) and the measured projection was (499.3544, 317.4200). Almost all of the 5.1764-pixel error is vertical. The submitted marker depth, computed as surface depth minus clearance, was 0.728937 against 0.745487. This difference is consistent with sensitivity to the reconstructed relative depths and lens model. The agent flagged the depth sensitivity of Q106 in item 167 and revisited the object outlines before saving the result. The independent RGB reference has a 3.8436-pixel error or less on this ray.
 
-The fixed target uses the median of all available registered depth observations per anchor. Running `python authoring/reproduction/sensitivity.py` from the task root reproduces the target and reports the shift when each sensor frame is omitted in turn. The largest shift is 2.435 pixels, below the five-pixel tolerance but larger than the 0.1764-pixel excess. The binary decision is reproducible against the specified key. It is sensitive to the choice of sensor samples, so this example supports a narrow projection miss and does not establish a visibility error.
+The fixed target uses the median of all available registered depth observations per anchor. Running `python authoring/reproduction/sensitivity.py` from the task root reproduces the target and reports the shift when each sensor frame is omitted in turn. The maximum leave-one-frame-out displacement was 2.435 pixels. The verifier uses the full-sample median.
 
 | Trial | Image views | Submission | Verifier | Reward |
 | --- | ---: | --- | --- | ---: |
