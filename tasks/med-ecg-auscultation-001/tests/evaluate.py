@@ -13,9 +13,12 @@ def norm(s):
 
 def unique_object_fields(pairs):
     result = {}
+    seen = set()
     for key, value in pairs:
-        if key in result:
-            raise ValueError(f"duplicate JSON object key: {key!r}")
+        canonical_key = key.strip()
+        if canonical_key in seen:
+            raise ValueError(f"duplicate or whitespace-colliding JSON object key: {key!r}")
+        seen.add(canonical_key)
         result[key] = value
     return result
 

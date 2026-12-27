@@ -32,6 +32,14 @@ class PredictionJSON(unittest.TestCase):
         field = json.dumps("rhythm") + ": " + json.dumps(wrong)
         clip_duplicate = json.dumps(key) + ": " + json.dumps({"rhythm": wrong, "audio_sync": "late"})
         original_map = json.dumps(oracle["clips"])
+
+        def alias_pair(raw_object, alias, value):
+            """Place a conflicting alias before or after the canonical field."""
+            field = json.dumps(alias) + ": " + json.dumps(value)
+            return ("{" + field + ", " + raw_object[1:],
+                    raw_object[:-1] + ", " + field + "}")
+
+        ignored_collision = {"metadata": {"foo": 1, " foo ": 2}}
         cases = [
             ("oracle", canonical, 1),
             ("valid normalized label", json.dumps(changed("rhythm", " " + label.upper().replace("_", "-") + " ")), 1),
@@ -49,7 +57,28 @@ class PredictionJSON(unittest.TestCase):
             ("object rhythm", json.dumps(changed("rhythm", {"guess": label})), 0),
             ("invalid JSON", "{", 0),
             ("missing answer", None, 0),
+            ("benign noncolliding extra key", json.dumps(dict(oracle, note="extra")), 1),
         ]
+        # Objects are checked recursively before interpreting clip data, including
+        # keys in fields ignored by the scoring loop. The position of an alias
+        # must not affect acceptance.
+        for alias, payload, obj in (
+            ("clips ", None, canonical),
+            ("\tclips", {}, canonical),
+            (" " + key + " ", {}, original_map),
+            ("rhythm ", wrong, entry),
+            (" audio_sync\t", "late", entry),
+            ("\u00a0rhythm", label, entry),
+        ):
+            for order, duplicate in zip(("first", "last"), alias_pair(obj, alias, payload)):
+                cases.append((f"whitespace collision {alias!r} {order}",
+                              canonical.replace(obj, duplicate, 1), 0))
+        for order, metadata in (
+            ("first", ignored_collision),
+            ("last", {"metadata": {" foo ": 2, "foo": 1}}),
+        ):
+            cases.append((f"ignored nested collision {order}",
+                          json.dumps(dict(oracle, **metadata)), 0))
         for name, answer, expected in cases:
             with self.subTest(case=name), tempfile.TemporaryDirectory() as d:
                 workspace = Path(d)
