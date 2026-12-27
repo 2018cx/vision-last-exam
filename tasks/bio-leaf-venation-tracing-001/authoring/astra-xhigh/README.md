@@ -18,6 +18,8 @@ Each trial directory includes `run.json` with CLI settings, timing, network prob
 
 ## Rescore trial 1
 
+The archived hashes refer to the original trial. All three submissions are grayscale PNGs with values 0 and 255. Rescoring with the stricter PNG check reproduces the same report.
+
 From the task directory, stage the public assets in `workspace/` using the Dockerfile layout. Copy the trial's submission into that directory and run the same evaluator.
 
 ```sh

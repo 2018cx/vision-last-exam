@@ -20,19 +20,13 @@ def binary_image(path, size):
     with Image.open(path) as im:
         if im.format!="PNG" or im.size!=tuple(size):
             raise ValueError(f"{path.name}: expected native-size PNG")
-        if im.mode in ("RGB","RGBA","P"):
-            arr=np.asarray(im.convert("RGB"))
-            if not (np.array_equal(arr[:,:,0],arr[:,:,1]) and np.array_equal(arr[:,:,1],arr[:,:,2])):
-                raise ValueError(f"{path.name}: mask must be grayscale")
-            arr=arr[:,:,0]
-        elif im.mode in ("1","L"):
-            arr=np.asarray(im)
-        else:
-            raise ValueError(f"{path.name}: expected binary mask")
-        vals=np.unique(arr)
-        if not set(vals.tolist()).issubset({0,1,255}):
-            raise ValueError(f"{path.name}: only binary pixel values are valid")
-        return arr!=0
+        if im.mode not in ("1", "L") or "transparency" in im.info or im.n_frames != 1:
+            raise ValueError(f"{path.name}: expected a single opaque grayscale mask")
+        # Expand packed one-bit white to luminance 255. An L sample of 1 stays 1.
+        arr = np.asarray(im.convert("L"))
+        if np.any((arr != 0) & (arr != 255)):
+            raise ValueError(f"{path.name}: expected only 0 and 255")
+        return arr == 255
 
 
 def score(pred,gt,roi,t):

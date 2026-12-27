@@ -2,7 +2,7 @@ A plant ecophysiology archive needs a quantitative tracing of three real cleared
 
 For each image, segment the complete visible leaf vein network inside the corresponding binary region-of-interest image `/workspace/roi/leaf_01.png`, `leaf_02.png`, or `leaf_03.png`. The ROI images identify the region that needs annotation (white = annotated area); they are not vein labels. The photographed veins generally appear as darker elongated strands. Trace both major veins and fine branches, not cell interiors, staining artifacts, scattered speckles, or the outer ROI boundary. You may use computer vision code, enlarged crops, filtering, or other local analysis.
 
-Produce three lossless binary grayscale PNG masks the same width and height as their corresponding originals: white (255) for vein pixels, black (0) for background. Pixels outside the supplied ROIs are ignored in scoring; no annotation exists outside those regions.
+Produce three lossless binary grayscale PNG masks the same width and height as their corresponding originals: white (255) for vein pixels, black (0) for background. Use one opaque grayscale frame per PNG. Packed one-bit masks decode to 0 and 255. Grayscale samples of value 1, palette images and color images are invalid. Pixels outside the supplied ROIs are ignored in scoring; no annotation exists outside those regions.
 
 Write these files:
 - `/workspace/leaf_01_mask.png`
