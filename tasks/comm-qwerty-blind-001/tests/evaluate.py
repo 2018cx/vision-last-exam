@@ -7,6 +7,15 @@ import unicodedata
 from pathlib import Path
 
 
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate JSON key")
+        obj[key] = value
+    return obj
+
+
 def normalize_en(text: str) -> str:
     """Lowercase, replace dashes/hyphens/slashes with space, strip punctuation/symbols, collapse single spaces."""
     text = text.lower()
@@ -77,12 +86,23 @@ def main() -> int:
         report["error"] = f"prediction file not found: {args.pred}"
     else:
         try:
-            pred_data = json.loads(args.pred.read_text(encoding="utf-8"))
+            pred_data = json.loads(
+                args.pred.read_text(encoding="utf-8"), object_pairs_hook=unique_object
+            )
+            if not (
+                isinstance(pred_data, dict)
+                and set(pred_data) == {"text"}
+                and isinstance(pred_data["text"], str)
+            ):
+                raise ValueError("JSON must be an object containing exactly one string 'text' field")
+            # Escaped lone surrogates can survive JSON decoding but cannot be
+            # written to the UTF-8 report. Reject before normalization/scoring.
+            pred_data["text"].encode("utf-8")
         except Exception as e:
             pred_data = None
             report["error"] = f"invalid JSON: {e}"
 
-        if isinstance(pred_data, dict) and isinstance(pred_data.get("text"), str):
+        if pred_data is not None:
             pred_raw = pred_data["text"]
             pred_norm = normalize_en(pred_raw)
             pred_words = pred_norm.split()
@@ -102,8 +122,6 @@ def main() -> int:
             report["cer"] = round(cer, 6)
             report["exact_match"] = (pred_words == gt_words)
             report["reward"] = reward
-        elif report["error"] is None:
-            report["error"] = "JSON must be an object containing a string 'text' field"
 
     # VLE_BINARY_PASS_GATE
     report["continuous_score"] = report["reward"]
