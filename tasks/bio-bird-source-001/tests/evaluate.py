@@ -13,6 +13,19 @@ def write_outputs(reward_path: Path, report_path: Path, reward: float, report: d
     print(json.dumps(report))
 
 
+def reject_ambiguous_object_keys(pairs):
+    """Reject duplicate keys, including surrounding-whitespace aliases."""
+    obj = {}
+    seen = set()
+    for key, value in pairs:
+        normalized = key.strip()
+        if normalized in seen:
+            raise ValueError(f"duplicate object key: {normalized!r}")
+        seen.add(normalized)
+        obj[key] = value
+    return obj
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gt", required=True)
@@ -29,7 +42,10 @@ def main():
         write_outputs(Path(args.reward), Path(args.report), 0.0, {"reward": 0, "reason": "answer.json missing"})
         return
     try:
-        ans = json.loads(pred_path.read_text(encoding="utf-8"))
+        ans = json.loads(
+            pred_path.read_text(encoding="utf-8"),
+            object_pairs_hook=reject_ambiguous_object_keys,
+        )
     except Exception as exc:
         write_outputs(Path(args.reward), Path(args.report), 0.0, {"reward": 0, "reason": f"invalid json: {exc}"})
         return

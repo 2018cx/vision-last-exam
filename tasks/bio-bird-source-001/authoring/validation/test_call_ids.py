@@ -47,6 +47,38 @@ def cases():
     yield "extra unknown row", {"calls": answer["calls"] + [{"call_id": 13, "caller": "left"}]}, 0
     yield "invalid JSON shape", [], 0
 
+    # Serialize as raw JSON: dictionaries cannot represent duplicate keys.
+    valid = json.dumps(answer, separators=(",", ":"))
+    calls = json.dumps(answer["calls"], separators=(",", ":"))
+    first_caller = json.dumps(first["caller"])
+    bad_caller = json.dumps(opposite)
+
+    def both_orders(name, a, b, render):
+        for suffix, (left, right) in enumerate(((a, b), (b, a)), 1):
+            yield f"{name} order {suffix}", render(left + "," + right), 0
+
+    yield from both_orders("duplicate root calls", '"calls":null', '"calls":' + calls,
+                           lambda pair: "{" + pair + "}")
+    yield from both_orders("whitespace root calls", '"calls ":null', '"calls":' + calls,
+                           lambda pair: "{" + pair + "}")
+    yield from both_orders("duplicate ID", '"call_id":2', '"call_id":1',
+                           lambda pair: valid.replace('"call_id":1', pair, 1))
+    yield from both_orders("whitespace ID", '" call_id\\t":2', '"call_id":1',
+                           lambda pair: valid.replace('"call_id":1', pair, 1))
+    yield from both_orders("duplicate caller", '"caller":' + bad_caller, '"caller":' + first_caller,
+                           lambda pair: valid.replace('"caller":' + first_caller, pair, 1))
+    yield from both_orders("whitespace caller", '"caller ":' + bad_caller, '"caller":' + first_caller,
+                           lambda pair: valid.replace('"caller":' + first_caller, pair, 1))
+    yield from both_orders("deep ignored duplicate", '"x":1', '"x":2',
+                           lambda pair: valid[:-1] + ',"meta":{"nested":[{' + pair + '}]}}')
+    yield from both_orders("deep ignored whitespace", '"x ":1', '" x":2',
+                           lambda pair: valid[:-1] + ',"meta":{"nested":[{' + pair + '}]}}')
+    yield from both_orders("escape equivalent key", '"\\u0063alls":null', '"calls":' + calls,
+                           lambda pair: "{" + pair + "}")
+    yield from both_orders("surrogate key diagnostic", '"\\ud800":1', '"\\ud800 ":2',
+                           lambda pair: valid[:-1] + ',"meta":{' + pair + '}}')
+    yield "same keys on independent objects", valid[:-1] + ',"meta":{"call_id":2}}', 1
+
 
 def evaluate(task, answer):
     with tempfile.TemporaryDirectory() as d:
@@ -55,7 +87,7 @@ def evaluate(task, answer):
         reward = temp / "reward.txt"
         report = temp / "report.json"
         if answer is not None:
-            pred.write_text(json.dumps(answer), encoding="utf-8")
+            pred.write_text(answer if isinstance(answer, str) else json.dumps(answer), encoding="utf-8")
         run = subprocess.run([
             sys.executable, str(task / "tests/evaluate.py"),
             "--gt", str(task / "tests/gt.json"), "--pred", str(pred),
