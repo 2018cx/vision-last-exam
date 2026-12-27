@@ -6,6 +6,15 @@ import json
 from pathlib import Path
 
 
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate JSON key")
+        obj[key] = value
+    return obj
+
+
 def fail_result(reason: str, reward_path: Path, report_path: Path) -> None:
     report = {
         "task": "geo-floorplan-tour-001",
@@ -42,13 +51,13 @@ def main() -> int:
         return 0
 
     try:
-        pred = json.loads(pred_path.read_text(encoding="utf-8"))
+        pred = json.loads(pred_path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     except Exception as exc:
         fail_result(f"Malformed JSON in {pred_path}: {exc}", reward_path, report_path)
         return 0
 
-    if not isinstance(pred, dict) or not isinstance(pred.get("matches"), dict):
-        fail_result("Top-level JSON must be an object with a 'matches' object.", reward_path, report_path)
+    if not isinstance(pred, dict) or set(pred) != {"matches"} or not isinstance(pred["matches"], dict):
+        fail_result("Top-level JSON must contain exactly one 'matches' object.", reward_path, report_path)
         return 0
 
     pred_matches = pred["matches"]
@@ -62,7 +71,7 @@ def main() -> int:
     for k in sorted(expected_walks):
         v = pred_matches[k]
         if not isinstance(v, str) or v not in all_plans:
-            fail_result(f"Invalid floorplan '{v}' for {k}.", reward_path, report_path)
+            fail_result(f"Invalid floorplan {v!r} for {k}.", reward_path, report_path)
             return 0
         vals.append(v)
 
