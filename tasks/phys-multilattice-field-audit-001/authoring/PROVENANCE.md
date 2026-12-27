@@ -17,7 +17,7 @@ The result is 332/332 correct observations, 0 false positives, 24/24 exact field
 
 ## Historical calibration on 0.1.0
 
-Five subsequent independent offline GPT-6.3 Astra xhigh trials each recovered all 332 observations and all 24 fields with the original attached acquisition headers. See [the baseline records](baseline-0.1.0.json). This motivated the detached-header registration problem in 0.2.0. The Sol results and packaging checks below refer to 0.1.0.
+Five subsequent independent offline GPT-6.3 Astra xhigh trials each recovered all 332 observations and all 24 fields with the original attached acquisition headers. This motivated the detached-header registration problem in 0.2.0. The Sol results and packaging checks below refer to 0.1.0.
 
 Three independent GPT-6.2 Sol High blind trials were completed on the frozen solver-visible instruction and assets, with no reference solution or source labels supplied. Final scores (correct observations / 332, false-positive observations, exact fields / 24, binary reward):
 
