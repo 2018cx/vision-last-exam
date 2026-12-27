@@ -1,4 +1,6 @@
-# Local verification
+# Historical validation of the calibrated seven-view release
+
+Use the [original task tree](https://github.com/2018cx/vision-last-exam/tree/22d546219253f79e546cb489147454a0fa451c86/tasks/geo-desk-virtual-occlusion-001) for the commands and hashes below. The current five-view audit is described in [the authoring notes](../README.md).
 
 Reference: 360/360 checks; binary reward 1. GPT-6.1 Sol High independent local blind trials: 0/3 pass. All three complete answers and scorer receipts are included.
 

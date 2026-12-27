@@ -4,8 +4,8 @@ artifacts = [{source = "/workspace/answer.json", destination = "answer.json"}]
 
 [task]
 name = "vle/geo-desk-virtual-occlusion-001"
-version = "0.1.1"
-description = "Pose-free RGB-only virtual marker visibility and first-surface intersection geometry in real indoor views."
+version = "0.5.0"
+description = "Self-calibrated RGB-only virtual marker visibility and first-surface intersection geometry in real indoor views."
 keywords = ["multi-view", "relative-depth", "occlusion", "geometric-correspondence", "office"]
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
@@ -17,7 +17,7 @@ source_id = "freiburg1_desk"
 source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 8
+image_count = 6
 image_resolution = "640x480"
 reward_rule = "Binary reward: 1 only if every virtual ray hit and signed clearance satisfy fixed physical tolerance and visibility classification is correct."
 [agent]
