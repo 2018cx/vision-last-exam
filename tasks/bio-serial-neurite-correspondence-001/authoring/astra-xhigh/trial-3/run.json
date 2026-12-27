@@ -1,0 +1,92 @@
+{
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "xhigh",
+  "runner": "Codex CLI 0.180.0-alpha.5.1",
+  "platform": "Windows",
+  "start_utc": "2026-12-27T06:31:50.594166+00:00",
+  "end_utc": "2026-12-27T06:54:34.403635+00:00",
+  "agent_exit": 0,
+  "cli_options": [
+    "--ignore-user-config",
+    "--no-read-memories",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "image_generation",
+    "--enable",
+    "skip_host_skill_discovery",
+    "--disable",
+    "multi_agent",
+    "--web-search",
+    "disabled",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "-m",
+    "gpt-6.3-astra",
+    "--effort",
+    "xhigh",
+    "-s",
+    "workspace-write",
+    "-c",
+    "windows.sandbox=elevated",
+    "-c",
+    "sandbox_workspace_write.network_access=false",
+    "-c",
+    "approval_policy=never",
+    "--no-subagents",
+    "--json"
+  ],
+  "prompt": "Complete the task in instruction.md independently. Treat the current directory as /workspace; use relative paths for inputs and outputs on Windows. Use only the supplied files and local computation. Network access and web search are disabled. Stay inside this working directory and do not consult outside data, other attempts or solutions. The task Python interpreter is python. Use it for the installed packages. You may use shell commands, scripts, and view_image. You have up to 7200 seconds. Write the requested output files, check them, then briefly explain your method and any remaining uncertainties.",
+  "offline_preflight": [
+    "codexsandboxoffline 3.11.18 2.2.6",
+    "1.1.1.1 10013",
+    "8.8.8.8 10013"
+  ],
+  "tool_counts": {
+    "exec": 92,
+    "view_image": 92
+  },
+  "web_search": 0,
+  "usage": {
+    "input_tokens": 12072946,
+    "cached_input_tokens": 11837371,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 17187,
+    "reasoning_output_tokens": 5831
+  },
+  "raw_events_sha256": "c74d6fabb88a788dbacc8059aac76f9cb6bd5b2c19bcf2cc1b325663a2f8fe9f",
+  "trajectory_sha256": "1b31cc4738d3c857e1ad9fb33553aea084bc6d4546bea736ea12579deab3616d",
+  "input_manifest_sha256": "5589851a3517f0e79e52d7fa11bdb4815896b67b270537ded2660d36158d9ffb",
+  "outputs_sha256": {
+    "answer.json": "50feecbcf95fe5762f7962ee2fc1d305f6b4a34134bb00da3ccb373c5e351cfd"
+  },
+  "verifier_command": [
+    "python",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "tests/evaluate.py",
+    "--gt",
+    "tests/gt.json",
+    "--pred",
+    "workspace/answer.json",
+    "--reward",
+    "logs/reward.txt",
+    "--report",
+    "logs/report.json"
+  ],
+  "verifier_files_sha256": {
+    "tests/evaluate.py": "35d71274465819dffd6345fa9ae48cbef0bc08efaff799cecbe4f5413319bc8b",
+    "tests/gt.json": "8fdaabc872d241547da6d00ef154302c6bb557a2ab83b1e4981e3842de928ecd",
+    "tests/test.sh": "b75d79ec48b08069a2ebb3275ee1f94408cc4f7766096b2856f7524cc11f2c28"
+  },
+  "verifier_exit": 0,
+  "report_sha256": "c2eb21becb4e83ac82c3d9c5ae5ec67c08674e2b8c35a0463dd2694ade423cd8",
+  "reward": 0,
+  "original_answer_sha256": "0329e9cc3d52c2c50c2e46acfb13231e09507d03297d4fce07dcee1df50124a1",
+  "original_report_sha256": "41e974d16a01510506416cfe73c67e32e62616f204c40bfe865e2bf9ae487085",
+  "text_export": "CRLF normalized to LF. Original hashes refer to local files."
+}
