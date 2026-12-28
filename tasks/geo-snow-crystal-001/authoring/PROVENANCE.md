@@ -1,5 +1,24 @@
 # Synchronized snow imaging
 
+## What separates grouping from camera identification
+
+The six room views in `geo-multicam-layout-001` have a common floor plan. In `geo-petrography-xpl-001` microscope views have overview scans. Here each particle has its own unknown 3D structure. The solver has to decide whether two matching projections already exhaust a trigger or a third image belongs with them. No common template or camera identifier is available.
+
+Run `python authoring/controls.py` with NumPy, SciPy and Pillow on the submitted images. The acquisition indices supply the evaluation labels. These diagnostics leave the verifier unchanged.
+
+| Cue for choosing a companion within each batch | Same trigger out of 768 |
+|---|---:|
+| Closest numeric filename | 12 |
+| Closest log height | 20 |
+| Closest log height and log width | 43 |
+| Closest square-root normalized intensity histogram | 252 |
+
+Each query chooses one other image by Euclidean distance, breaking ties lexicographically. Either companion of a three-view observation counts. These are local retrieval checks before enforcing global consistency.
+
+**Center stability with known membership.** Across 192 true triples the recorded center minimizes the projection residual in each of five conditions. We use all rows, each row parity separately in the original coordinate system, and intensity exponents 0.45 and 0.65 in place of 0.55. The smallest gap to an alternative under native sampling is 0.01766 of image height. For this triple the residuals are 0.01803 for [B02F81](../environment/assets/B02F81.png), 0.05096 for [B02F43](../environment/assets/B02F43.png) and 0.03568 for [B02F82](../environment/assets/B02F82.png). The gap stays above 0.0169 under all four perturbations. The native measurement is also a selection criterion, so the perturbations are the additional stability check.
+
+**False matches with partial membership.** Fix the true center and one true flank. Compare the missing flank against all 93 frames from other triggers in the batch. In 114 of 384 leave-one-flank-out trials, an unrelated frame gives a strictly lower residual than the recorded flank. Geometry alone can reward an incorrect group even with two known views. The [batch 7 error](astra-xhigh/README.md) shows how one false triple displaces companions across several partial observations.
+
 ## Source and sampling
 
 Jacopo Grazioli, Gionata Ghiggi and Alexis Berne, [MASCDB](https://doi.org/10.5281/zenodo.8083133), CC BY 4.0. See the [instrument and data description](https://doi.org/10.1038/s41597-022-01269-7). The source is the synchronized three-camera array of the Multi-Angle Snowflake Camera, with views at nominal angles of −36, 0 and +36 degrees. Camera indices 0, 1 and 2 are denoted L, C and R. Each source key in `source.json` is chunk-row-camera. The first array index is 256 × chunk + row. Three views sharing that index are the ground truth, independent of all matching algorithms.
