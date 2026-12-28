@@ -35,7 +35,10 @@ def compare(p,g):
     iou=inter/(pw*ph+gw*gh-inter)
     dx=abs(px+pw/2-gx-gw/2);dy=abs(py+ph/2-gy-gh/2)
     tx=max(3.,.25*gw);ty=max(3.,.25*gh)
-    ok=iou>=.50 and dx<=tx and dy<=ty
+    # Inclusive thresholds: absorb only float64 roundoff, not localization error.
+    ok=((iou>=.50 or math.isclose(iou,.50,rel_tol=0.,abs_tol=1e-12))
+        and (dx<=tx or math.isclose(dx,tx,rel_tol=0.,abs_tol=1e-10))
+        and (dy<=ty or math.isclose(dy,ty,rel_tol=0.,abs_tol=1e-10)))
     return ok,{"visibility_ok":True,"iou":iou,"center_error_xy":[dx,dy],"center_tolerance_xy":[tx,ty]}
 
 def evaluate(gt,pred):
