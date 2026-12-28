@@ -10,7 +10,7 @@ keywords = ["multi-view", "relative-depth", "occlusion", "geometric-corresponden
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D05 Civil & Earth Sciences"
-capability = "II. Hyper-Capacity"
+capability = "III. Super-Decoding"
 modality = "multi_image"
 source_platform = "TUM RGB-D SLAM"
 source_id = "freiburg1_desk"
@@ -28,6 +28,11 @@ cpus = 4
 memory_mb = 8192
 storage_mb = 10240
 workdir = "/workspace"
+# VLE requires public here for Harbor/OpenSandbox scheduling compatibility.
+# Benchmark execution must separately enforce inference-only egress (or an
+# internal Docker network) and disable web search/fetch, per README_zh.md.
+# The archived Astra trial used enforced sandbox egress denial; see
+# authoring/astra-xhigh/trial-1/run.json.
 network_mode = "public"
 [verifier]
 timeout_sec = 120
