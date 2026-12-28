@@ -2,22 +2,16 @@
 
 **GPT-6.3 Astra, xhigh · reward 0**
 
-The model mixed four particle records in batch 7, including two frames from the same camera assigned to a single particle.
+The model mistook two exposures from the same camera for different views of one snow particle. A false triple with plausible parallax displaced the companions of several partial observations.
 
 ## What went wrong
 
-Rows 235, 247, 248 and 249 form one connected set of grouping errors. Every image appears once. There is no independent middle-camera error among groups with the correct membership. The following IDs omit the common `B07F` prefix.
+The error spans four particle records. The following links refer to the original detector crops. The trigger and camera identities can be checked directly in [source.json](../source.json).
 
-| Submitted row | Frames | Acquisition evidence |
-|---|---|---|
-| 235 | 42, 12, 36 | 12 and 42 are a pair from chunk 754, row 97. Frame 36 belongs with 57 in chunk 39, row 182. |
-| 247 | 10, 75 | Both came from camera 0, at different triggers in chunk 3052. |
-| 248 | 28, 57 | Frame 28 is the center view paired with 10 in chunk 3052, row 119. Frame 57 is the other view of 36. |
-| 249 | 41, 84 | This is missing frame 75. The full trigger in chunk 3052, row 205 has center 84 and flanks 41 and 75. |
-
-The source of confusion is visible in [10](../../environment/assets/B07F10.png), [28](../../environment/assets/B07F28.png) and [75](../../environment/assets/B07F75.png). They are 103, 103 and 104 pixels high. Both 10 and 28 show a bulky cluster on the left, a thin connecting arm and a separate lobe on the right. The projected width changes from 182 to 135 pixels. Frame 75 instead has a compact, nearly square outline with the lower extension under the main mass. Matching 10 with 75 loses the lateral branch correspondence.
-
-The incorrect triple in row 235 also illustrates why testing a triple in isolation can be misleading. The center hypothesis 42 gives a normalized projection residual of 0.0428 versus 0.0955 and 0.1560 for 12 and 36, using the measurement in [PROVENANCE.md](../PROVENANCE.md). This plausible projection combines different particles. The independent camera records in [source.json](../source.json) resolve the identity error.
+- The submitted pair [wide silhouette](../../environment/assets/B07F10.png) and [compact silhouette](../../environment/assets/B07F75.png) came from the same camera at different times. At 103 and 104 pixels high, they look similar in scale. The wide silhouette has a bulky left cluster, a thin connecting arm and a separate lobe on the right. Its [true companion](../../environment/assets/B07F28.png) preserves this arrangement as the projected width changes from 182 to 135 pixels.
+- The compact silhouette belongs with a [center exposure](../../environment/assets/B07F84.png) and [opposite flank](../../environment/assets/B07F41.png) that were submitted as a pair.
+- The wide silhouette's true companion was instead matched with [a different particle](../../environment/assets/B07F57.png). That particle's [other view](../../environment/assets/B07F36.png) was used to complete an unrelated pair.
+- The resulting false triple has a normalized projection residual of 0.0428 at the [proposed center](../../environment/assets/B07F42.png), versus 0.0955 and 0.1560 at the [other member of the pair](../../environment/assets/B07F12.png) and the unrelated view. This passes the same local geometric test used in curation. The [distractor control](../PROVENANCE.md) measures how often this ambiguity arises.
 
 ## Conditions and evidence
 
