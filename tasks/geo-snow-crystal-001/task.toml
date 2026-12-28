@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/geo-snow-crystal-001"
+version = "0.1.0"
+description = "Restore synchronized three-camera observations of free-falling snow particles from unlabeled projections."
+keywords = ["vle", "snow", "hydrometeor", "multi-view", "correspondence", "atmospheric-optics"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D05 Civil & Earth Sciences"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "Zenodo"
+source_id = "8083133"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 768
+image_resolution = "variable, native grayscale support boxes"
+reward_rule = "Recover all 288 groups and the center view in every triple. Row order, pair order and flank order are free."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

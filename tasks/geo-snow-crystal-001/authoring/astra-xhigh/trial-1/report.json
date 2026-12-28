@@ -1,0 +1,13 @@
+{
+  "reward": 0,
+  "exact_triggers": 284,
+  "correct_groups": 284,
+  "total": 288,
+  "inventory_valid": true,
+  "incorrect_rows_1_based": [
+    235,
+    247,
+    248,
+    249
+  ]
+}
