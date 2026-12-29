@@ -44,14 +44,34 @@ def verify(read):
         assert rows == pool[key]["rows"]
         for i, field in enumerate(["occupations", "codes"]):
             assert Counter(found[f"{key}{j:02d}"][i] for j in rows) == pool[key][field]
-    name = pages["M"][:-4]
-    doc = ElementTree.fromstring(read("data/Generic/pages/xml/" + name + ".alto.xml"))
-    lines = doc.findall(".//{*}TextLine")
-    for n, y in [(6, 450), (11, 719), (27, 1576)]:
-        line = lines[n - 1]
-        assert int(line.get("VPOS")) == y and int(line.get("HEIGHT")) == 64
-        text = "".join(x.get("CONTENT", "") for x in line.findall(".//{*}String"))
-        assert text.split("/")[-1].replace(" ", "") == found[f"M{n:02d}"][1]
+    boxes = json.loads((root / "authoring/row_intervals.json").read_bytes())
+    expected = {
+        k
+        for k, (job, code) in found.items()
+        if any(
+            other[0] == k[0] and job == j and code != c
+            for other, (j, c) in found.items()
+        )
+    }
+    assert set(boxes) == expected
+    for page in sorted({k[0] for k in boxes}):
+        name = pages[page][:-4]
+        doc = ElementTree.fromstring(
+            read("data/Generic/pages/xml/" + name + ".alto.xml")
+        )
+        lines = doc.findall(".//{*}TextLine")
+        for k, (top, bottom) in boxes.items():
+            if k[0] != page:
+                continue
+            line = lines[int(k[1:]) - 1]
+            assert (
+                int(line.get("VPOS")) == top and int(line.get("HEIGHT")) == bottom - top
+            )
+            text = "".join(x.get("CONTENT", "") for x in line.findall(".//{*}String"))
+            assert [
+                token(text.split("/")[-2]),
+                text.split("/")[-1].replace(" ", ""),
+            ] == found[k]
     assert found == gt and len(found) == 192
     print(
         "Verified 16 page crops, 480 source lines, 192 row associations and all inventories."
