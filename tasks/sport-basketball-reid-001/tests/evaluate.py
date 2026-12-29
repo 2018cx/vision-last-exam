@@ -126,7 +126,7 @@ try:
     q = json.loads(pathlib.Path(a.pred).read_text(), object_pairs_hook=unique)
     report["matched"] = compare(gt, q)
     report["passed"] = report["matched"] == total
-except (OSError, ValueError, TypeError, KeyError) as e:
+except (OSError, ValueError, TypeError, KeyError, RecursionError, OverflowError) as e:
     report["error"] = str(e)
 pathlib.Path(a.reward).write_text(str(int(report["passed"])) + "\n")
 pathlib.Path(a.report).write_text(json.dumps(report) + "\n")

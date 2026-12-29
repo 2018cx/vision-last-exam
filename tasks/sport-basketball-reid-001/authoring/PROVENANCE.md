@@ -63,3 +63,27 @@ cp -a environment/assets /tmp/basket-reference/assets
 VLE_WORKSPACE_DIR=/tmp/basket-reference bash solution/solve.sh
 VLE_WORKSPACE_DIR=/tmp/basket-reference VLE_LOG_DIR=/tmp/basket-logs bash tests/test.sh
 ```
+
+## Separating footage ambiguity from thumbnail processing
+
+**The same five players (A, B, C, F and H) are misassigned across all five histogram settings on the native crops, before the task applies resizing or JPEG compression.** The control supplies the true tracks and frame order, leaving only the identity assignment across a 111-frame gap. These five mismatches persist on the encoded thumbnails as well. A spatial cue lost in the histograms is the two-digit jersey marking visible across the gap.
+
+The gap from source frame 493 to 604 changes the formation. To isolate this particular association problem, give the control the true within-clip tracks, order and orientations. It must still link the ten tracks in the final clip to the earlier lineup. For each player, compare the last five available earlier crops with the five final crops. Use the central 14/24 of each crop's width, split it into horizontal bands and average the square roots of the normalized intensity histograms. Match the two sets by minimum total squared distance.
+
+The native condition uses grayscale pixels from before the task's mirroring, subpixel trimming, resizing, contrast remapping and JPEG encoding. The thumbnail condition undoes mirroring and the linear intensity map. Both keep the privacy masks and use the same descriptor directly on each pixel grid. As a provenance check, the control regenerates all 240 packaged JPEGs byte for byte.
+
+| Horizontal bands | Intensity bins | Mismatched final tracks on native crops | Mismatched final tracks on thumbnails |
+|---:|---:|---|---|
+| 4 | 16 | A, B, C, F, H, U7e408d36ad | A, B, C, F, H, U7e408d36ad |
+| 4 | 8 | A, B, C, F, H, U7e408d36ad | A, B, C, F, H, U7e408d36ad |
+| 4 | 32 | A, B, C, F, H | A, B, C, F, H |
+| 3 | 16 | A, B, C, F, H | A, B, C, F, H, U7e408d36ad |
+| 5 | 16 | A, B, C, F, H | A, B, C, F, H, U7e408d36ad |
+
+The native errors for A, B, C, F and H persist across all settings. This isolates a limitation of band histograms on the actual footage. The jersey comparison above supplies a spatial cue that these histograms discard. The earlier reference ablation additionally reconstructs and resizes each crop before extracting its descriptor, so it uses a different pixel grid.
+
+To reproduce, follow [the regeneration steps](provenance/README.md) through `archive.py` and retain that intermediate task directory before running `overlap.py`. From the submitted task directory run `python authoring/native_control.py /path/to/intermediate/sport-basketball-reid-001` with the pinned dependencies. The raw frames and unencoded crops stay local.
+
+## Verifier diagnostics
+
+Run `python authoring/check_invalid.py` to exercise nested arrays and objects at depth 5,000, duplicate keys and missing files. Each case starts with empty output paths and must produce a fresh report and zero reward. For any saved submissions, run `python authoring/components.py path/to/answer.json` with one or more paths. The diagnostic uses the packaged scoring functions and verifies that the component totals equal the verifier's report.
