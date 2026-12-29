@@ -1,43 +1,60 @@
-import argparse,json
+"""Deterministic offline verifier."""
+
+import argparse
+import json
 from pathlib import Path
-def evaluate(gt,pred):
-    rows=[];error=None
-    try:
-        if not isinstance(pred,dict) or set(pred)!={'queries','relations','bridges'}:raise ValueError('Wrong root schema')
-        for k in ('queries','relations','bridges'):
-            if not isinstance(pred[k],dict) or set(pred[k])!=set(gt[k]):raise ValueError('Wrong '+k+' keys')
-        for k,truth in gt['queries'].items():
-            q=pred['queries'][k]
-            if not isinstance(q,dict) or set(q)!={'start_id','end_id'} or any(type(q[i]) is not int for i in q):raise ValueError('Malformed ID row '+k)
-            for side in ('start_id','end_id'):rows.append({'query':k,'field':side,'pass':q[side]==truth[side]})
-        for k,truth in gt['relations'].items():
-            q=pred['relations'][k]
-            if type(q) is not bool:raise ValueError('Wrong relation type '+k)
-            rows.append({'query':k,'field':'same_neurite','pass':q==truth})
-        for field,links in gt['bridges'].items():
-            mapping=pred['bridges'][field]
-            if type(mapping) is not dict or set(mapping)!=set(links):
-                raise ValueError('Wrong start IDs for '+field)
-            for start,end in links.items():
-                if type(mapping[start]) is not int:
-                    raise ValueError('Expected integer end ID for '+field+'/'+start)
-                rows.append({'query':field+'/'+start,'field':'bridge','pass':mapping[start]==end})
-    except (ValueError,KeyError,TypeError) as e:error=str(e)
-    total=2*len(gt['queries'])+len(gt['relations'])+sum(map(len,gt['bridges'].values()));passed=sum(r['pass'] for r in rows)
-    return {'reward':int(error is None and passed==total),'passed_checks':passed,'total_checks':total,'error':error,'rows':rows}
+
+
+def distinct(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate key")
+    return obj
+
+
+def invalid(_):
+    raise ValueError("nonfinite value")
+
+
+def score(gt, out):
+    if type(out) is not dict or out.keys() != gt.keys():
+        raise ValueError("wrong key set")
+    errors = {}
+    for key, truth in gt.items():
+        row = out[key]
+        if type(row) is not list or len(row) != len(truth):
+            raise ValueError("length")
+        if any(type(v) is not int or not 1000 <= v < 65000 for v in row):
+            raise ValueError("invalid endpoint ID")
+        wrong = [i + 1 for i in range(2) if row[i] != truth[i]]
+        if wrong:
+            errors[key] = wrong
+    return dict(
+        reward=int(not errors),
+        matched=len(gt) - len(errors),
+        total=len(gt),
+        incorrect_positions_1_based=errors,
+    )
+
+
 def main():
-    p=argparse.ArgumentParser()
-    for k in ('gt','pred','reward','report'):p.add_argument('--'+k,type=Path,required=True)
-    a=p.parse_args();gt=json.loads(a.gt.read_text())
+    parser = argparse.ArgumentParser()
+    for name in ("gt", "pred", "reward", "report"):
+        parser.add_argument("--" + name, required=True, type=Path)
+    args = parser.parse_args()
+    truth = json.loads(args.gt.read_text(encoding="utf-8"))
     try:
-        def pairs(items):
-            d={}
-            for k,v in items:
-                if k in d:raise ValueError('duplicate JSON key')
-                d[k]=v
-            return d
-        out=evaluate(gt,json.loads(a.pred.read_text(),object_pairs_hook=pairs))
-    except (OSError,ValueError,TypeError) as e:out={'reward':0,'passed_checks':0,'total_checks':2*len(gt['queries'])+len(gt['relations'])+sum(map(len,gt['bridges'].values())),'error':str(e)}
-    a.reward.parent.mkdir(parents=True,exist_ok=True);a.report.parent.mkdir(parents=True,exist_ok=True)
-    a.reward.write_text(str(out['reward'])+'\n');a.report.write_text(json.dumps(out,indent=2)+'\n');print(json.dumps({k:v for k,v in out.items() if k!='rows'}))
-if __name__=='__main__':main()
+        answer = json.loads(
+            args.pred.read_text(encoding="utf-8"),
+            object_pairs_hook=distinct,
+            parse_constant=invalid,
+        )
+        result = score(truth, answer)
+    except (OSError, ValueError, RecursionError, OverflowError, TypeError):
+        result = {"reward": 0, "error": "Invalid or missing submission"}
+    args.report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    args.reward.write_text(str(result["reward"]) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

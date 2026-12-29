@@ -1,43 +1,27 @@
-# GPT-6.3 Astra offline evaluation
+# Offline failure analysis
 
-## Serial-section correspondence
+**GPT-6.3 Astra, xhigh · reward 0**
 
-The original 168-check task passed all five offline Astra xhigh trials ([baseline records](../baseline-0.1.0.json)). Version 0.2.0 retains those checks and adds 18 full-stack links for distinct instances without intermediate prompts. The independent image-only reference passed 186/186. Changing one link yielded 185/186 and reward 0. Missing and malformed link records were rejected.
+At P070 the agent traced the correct starting profile but followed a neighboring process to the final section.
 
-**Trial 3 scored 0 with 182/186 checks.** A single start-label error affected four landmarks on the same neurite. All 60 end labels, 48 pair decisions and 18 additional links were correct. The submission had the required schema and used valid local IDs.
+## What went wrong
 
-| Landmark in field-3 | Section | Submitted start | Expert start | Correct end |
-| --- | ---: | ---: | ---: | ---: |
-| 4fa641d7087ab4 | 3 | 7551 | 29245 | 44023 |
-| dd9355a6666389 | 6 | 7551 | 29245 | 44023 |
-| bb93cd9a7ecefd | 9 | 7551 | 29245 | 44023 |
-| 164be524cc7597 | 12 | 7551 | 29245 | 44023 |
+In the southeast field the point at (371, 246) has expert endpoints [22990, 31283]. The submitted pair was [22990, 34959]. Both proposed labels exist in the corresponding endpoint maps. The verifier identifies P070 as the only incorrect pair.
 
-The agent traced membrane boundaries with optical-flow checks (item_31 and item_133) and checked label membership and pair consistency (item_214). Those checks can succeed for a consistent assignment to a neighboring profile. All four source voxels belong to instance 103. Its start profile covers only 473 pixels near the lower image boundary and grows to 5,726 at the end. Start label 7551 belongs to instance 196, which touches instance 103 in section 3 and disappears from the crop by section 14. It cannot account for the final label 44023. This local tracing error propagated to every queried depth of instance 103.
+The narrow middle profile expands sharply in one direction. In sections 09 and 10 it covers 201 and 186 pixels. At section 11 it extends from y = 157 through 242 and covers 1,168 pixels. The neighboring profile runs alongside it. Following the smaller silhouette can therefore change the identity being traced.
 
-The [selection ledger](../provenance/selection_ledger.json) records the original coordinates and endpoint remappings. I checked all six endpoint images, all 60 source voxels and all 18 bridge pairs against the SHA-256-verified expert training labels. Run `python authoring/provenance/audit_labels.py /path/to/train-labels.tif` from the task directory to repeat this check.
+The annotated section 10 mask shares 116 pixels with the section 11 profile leading to 31283 and none with the one leading to 34959. In the last step the section 17 mask overlaps the correct endpoint by 3,115 pixels and the submitted endpoint by zero. Use the [source audit](../README.md) to inspect P070 with and without outlines. The endpoint maps and intervening micrographs are the only image inputs to the agent.
 
-| Trial | Image views | Submission | Verifier | Reward |
-| --- | ---: | --- | --- | ---: |
-| [1](trial-1/trajectory.jsonl) | 77 | [Answer](trial-1/answer.json) | [Report](trial-1/report.json) | [1](trial-1/reward.txt) |
-| [2](trial-2/trajectory.jsonl) | 69 | [Answer](trial-2/answer.json) | [Report](trial-2/report.json) | [1](trial-2/reward.txt) |
-| [3](trial-3/trajectory.jsonl) | 92 | [Answer](trial-3/answer.json) | [Report](trial-3/report.json) | [0](trial-3/reward.txt) |
+## Reproduction
 
-## Protocol
+Codex CLI 0.180.0-alpha.5.1 ran in an isolated Windows workspace with the task's pinned dependencies. The host provided model inference. Workspace TCP probes to two external addresses were denied with error 10013, web search was disabled and the trajectory contains no web searches. Both the agent and the verifier exited normally. A fresh offline replay reproduced the report.
 
-Each trial started a fresh, ephemeral Codex CLI session with `gpt-6.3-astra`, reasoning effort `xhigh` and a 7,200-second limit. The Windows workspace contained the instruction and Dockerfile-staged public assets. Python packages were installed from the task's dependency list before the trial. Model inference ran through the host. The elevated Windows workspace sandbox ran commands as CodexSandboxOffline with firewall egress blocking, network access disabled and approvals set to never. Both preflight TCP connections on port 443 returned WSAEACCES (10013). Search, plugins, apps, saved memory and subagents were disabled. The trajectory records zero web searches.
+The [run manifest](failure/run.json) includes settings and file hashes. The [trajectory](failure/trajectory.jsonl) retains agent messages and completed tool events with local paths normalized and command outputs represented by hashes and lengths. The [answer](failure/answer.json) and [report](failure/report.json) use LF line endings.
 
-The task source directory was denied to the offline account. A separate offline invocation of the task's Python evaluator scored the submitted files after the agent exited. Local reference and missing-output controls scored 1 and 0. The evaluation allowed up to five independent attempts. Some trials overlapped while Windows sandbox operations were pending. Attempts already in progress were allowed to finish. All scored attempts on this version are listed above.
+## Replay from the task directory
 
-Each trial directory includes `run.json` with CLI settings, timing, network probes, tool counts, scorer command and hashes. The trajectory lists completed public messages, tool calls, file changes and command results in event order. Host paths are normalized, command outputs are represented by length and SHA-256, and CLI startup notices are omitted. The root manifest hashes repository inputs. Each staged manifest records the actual trial bytes, including Windows line endings where applicable.
-
-## Rescore trial 3
-
-From the task directory, stage the public assets in `workspace/` using the Dockerfile layout. Copy the trial's submission into that directory and run the same evaluator.
-
-```sh
-mkdir -p logs workspace
-cp authoring/astra-xhigh/trial-3/answer.json workspace/
-python3 tests/evaluate.py --gt tests/gt.json --pred workspace/answer.json --reward logs/reward.txt --report logs/report.json
-cat logs/reward.txt
+```bash
+python tests/evaluate.py --gt tests/gt.json --pred authoring/astra-xhigh/failure/answer.json --reward /tmp/vle-reward.txt --report /tmp/vle-report.json
+diff -u authoring/astra-xhigh/failure/report.json /tmp/vle-report.json
+cat /tmp/vle-reward.txt
 ```
