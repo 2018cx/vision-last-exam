@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/ind-tracer-press-001"
+version = "0.1.0"
+description = "Infer loaded pressure centers from blinking polarization-coded spring tips"
+keywords = ["vle", "metrology", "contact", "tomography"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D04 Industrial Engineering"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "Zenodo"
+source_id = "22771386"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 528
+image_resolution = "600x640"
+reward_rule = "Every pad must meet the 0.24 mm center, 0.12 mm height and 0.08 stiff load share bounds."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

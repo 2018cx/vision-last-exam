@@ -1,0 +1,20 @@
+{
+  "reward": 0,
+  "pads": 306,
+  "incorrect_pads": [
+    [
+      "T03",
+      30,
+      [
+        "share"
+      ]
+    ],
+    [
+      "T11",
+      36,
+      [
+        "center"
+      ]
+    ]
+  ]
+}
