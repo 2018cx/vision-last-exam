@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/phys-fanbeam-headers-001"
+version = "0.1.0"
+description = "Recover detector and encoder origins of independent X-ray windows across two acquisitions."
+keywords = ["vle", "xray", "tomography", "fan-beam", "sinogram", "calibration"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "Zenodo"
+source_id = "1254206"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 97
+image_resolution = "2296x120 and 88x24"
+reward_rule = "Exact zero-based channel and exposure index for every burst."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
