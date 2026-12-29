@@ -38,3 +38,9 @@ To exclude ambiguous middle views, we selected records where the true center res
 Differences in vertical branch spacing, gaps and projected widths distinguish particles with similar overall heights. For complete observations the known camera angles give an additional check on which image lies between the other two. The common horizontal position of corresponding branches shifts with depth. A triple must fit those shifts consistently across different heights. For incomplete records, appearance and one-use constraints on the entire batch resolve the pairing. The acquisition index specifies every target independently. Even if the inventory of complete observations were given, one frame from a triple would still have 2,485 possible choices for its two partners.
 
 The Oracle emits the fixed trigger records. The verifier treats both orders of a pair and both flank orders in a triple as equivalent.
+
+## What can be recovered from frame IDs alone?
+
+A batch has 96 named frames. Its 24 triples each designate a center and two interchangeable flanks. Its 12 pairs are unordered. Dividing out equivalent orders leaves `96! / (2^36 × 24! × 12!)` distinct legal reconstructions for exactly the same inventory. Even with perfect grouping, each of the 24 triples has three possible centers.
+
+Run `python authoring/check_inventory.py` without opening any images. The filename-order control assigns every ID once and respects all batch sizes and row lengths. It recovers 0 of 288 particle groups. The verifier accepts all 288 individual order reversals allowed by the camera symmetries and rejects all 384 changes of center within a true triple. It also rejects 1,152 mutations covering duplicate rows, repeated frames, extra fields and trailing spaces in IDs.
