@@ -1,0 +1,579 @@
+{
+  "A": {
+    "rows": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      13,
+      15,
+      16,
+      19,
+      20,
+      22,
+      25,
+      27,
+      29
+    ],
+    "occupations": {
+      "ajusteur": 1,
+      "bonne": 1,
+      "camionneur": 1,
+      "commis": 1,
+      "commissionnaire": 1,
+      "ebeniste": 1,
+      "entrepreneur": 1,
+      "fddappareilsdeclairage": 1,
+      "femmedechambre": 1,
+      "femmedemenage": 1,
+      "gondemagasin": 1,
+      "gondhotel": 2,
+      "gouvernante": 1,
+      "hoteliere": 1,
+      "palfrenier": 1,
+      "representant": 1
+    },
+    "codes": {
+      "11158": 1,
+      "12211": 1,
+      "12260": 1,
+      "14325": 1,
+      "16352": 1,
+      "17353": 2,
+      "18371": 2,
+      "18373": 1,
+      "18374": 2,
+      "18377": 1,
+      "21399": 4
+    }
+  },
+  "B": {
+    "rows": [
+      2,
+      9,
+      11,
+      14,
+      17,
+      19,
+      20,
+      26,
+      27,
+      28,
+      30
+    ],
+    "occupations": {
+      "electricien": 2,
+      "employe": 2,
+      "industriel": 1,
+      "journaliere": 1,
+      "marchande": 1,
+      "mecanicien": 1,
+      "menagere": 1,
+      "peintre": 1,
+      "piqueur": 1
+    },
+    "codes": {
+      "10148": 1,
+      "12260": 1,
+      "12265": 2,
+      "16331": 1,
+      "16352": 1,
+      "18374": 1,
+      "18377": 2,
+      "21399": 1,
+      "22408": 1
+    }
+  },
+  "C": {
+    "rows": [
+      2,
+      3,
+      5,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29
+    ],
+    "occupations": {
+      "artiste": 1,
+      "caissiercomp": 1,
+      "commercant": 1,
+      "comptable": 1,
+      "concierge": 1,
+      "d": 2,
+      "domest": 1,
+      "ebanque": 1,
+      "ebureau": 1,
+      "ecaissier": 1,
+      "edactylo": 1,
+      "employee": 1,
+      "mecanicien": 1,
+      "negttissus": 1,
+      "partisan": 1,
+      "pgrainetier": 1,
+      "sp": 5
+    },
+    "codes": {
+      "12260": 1,
+      "18374": 8,
+      "18375": 3,
+      "18376": 1,
+      "18377": 4,
+      "19388": 1,
+      "21399": 2,
+      "22408": 2
+    }
+  },
+  "D": {
+    "rows": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "occupations": {
+      "aviateur": 1,
+      "aviatrice": 1,
+      "chauffeur": 1,
+      "d": 2,
+      "ebanque": 2,
+      "ecomce": 1,
+      "ecomptable": 1,
+      "edecommce": 1,
+      "fabtmaroquinerie": 1,
+      "fdemenage": 1,
+      "femmedechambre": 1,
+      "ingenieur": 1,
+      "journaliste": 1,
+      "photelier": 1,
+      "pmdcafevins": 1,
+      "representant": 1,
+      "sp": 6,
+      "valetchambre": 1
+    },
+    "codes": {
+      "10157": 1,
+      "12174": 1,
+      "12304": 2,
+      "17356": 2,
+      "18371": 4,
+      "18374": 1,
+      "18375": 1,
+      "18377": 5,
+      "19389": 2,
+      "21399": 3,
+      "22408": 3
+    }
+  },
+  "E": {
+    "rows": [
+      5,
+      11,
+      14,
+      21,
+      24,
+      27,
+      28
+    ],
+    "occupations": {
+      "camionneur": 1,
+      "concierge": 1,
+      "eeaugaz": 1,
+      "eedebeau": 1,
+      "eehotel": 1,
+      "peintre": 1,
+      "stenodactyl": 1
+    },
+    "codes": {
+      "14331": 1,
+      "17353": 1,
+      "18373": 1,
+      "18376": 1,
+      "18377": 2,
+      "21399": 1
+    }
+  },
+  "F": {
+    "rows": [
+      3,
+      12,
+      22,
+      23,
+      24
+    ],
+    "occupations": {
+      "chauffeur": 1,
+      "edecce": 1,
+      "journalier": 2,
+      "menuisier": 1
+    },
+    "codes": {
+      "11159": 1,
+      "12307": 1,
+      "16352": 2,
+      "18377": 1
+    }
+  },
+  "G": {
+    "rows": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      8,
+      11,
+      12,
+      14,
+      15,
+      17,
+      19,
+      20,
+      22,
+      24,
+      26,
+      30
+    ],
+    "occupations": {
+      "gardien": 1,
+      "journalier": 3,
+      "journaliere": 3,
+      "manoeuvre": 3,
+      "manutent": 1,
+      "menagere": 1,
+      "oajusteur": 1,
+      "omonteur": 2,
+      "onickeleur": 1,
+      "telegraphiste": 1
+    },
+    "codes": {
+      "12211": 1,
+      "12237": 2,
+      "12239": 1,
+      "16352": 10,
+      "21399": 2,
+      "22402": 1
+    }
+  },
+  "H": {
+    "rows": [
+      1,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      18,
+      19,
+      20,
+      23,
+      25,
+      26,
+      29,
+      30
+    ],
+    "occupations": {
+      "coltineur": 1,
+      "debardeur": 1,
+      "ebureau": 1,
+      "journalier": 3,
+      "journaliere": 2,
+      "manoeuvre": 2,
+      "menagere": 3,
+      "ocharbonnier": 1,
+      "ocoiffeur": 1,
+      "omarechalft": 1,
+      "omenuisier": 1
+    },
+    "codes": {
+      "11159": 1,
+      "12235": 1,
+      "16352": 9,
+      "18374": 1,
+      "18377": 1,
+      "20390": 1,
+      "21399": 3
+    }
+  },
+  "I": {
+    "rows": [
+      11,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      29
+    ],
+    "occupations": {
+      "d": 2,
+      "edacty": 2,
+      "edactylo": 1,
+      "edessinat": 1,
+      "einfirmie": 1,
+      "einstitce": 1,
+      "empbanq": 1
+    },
+    "codes": {
+      "14322": 1,
+      "18376": 5,
+      "18377": 1,
+      "19385": 1,
+      "20392": 1
+    }
+  },
+  "J": {
+    "rows": [
+      1,
+      7
+    ],
+    "occupations": {
+      "d": 1,
+      "econcierge": 1
+    },
+    "codes": {
+      "21399": 2
+    }
+  },
+  "K": {
+    "rows": [
+      2,
+      8
+    ],
+    "occupations": {
+      "concierge": 1,
+      "peintbat": 1
+    },
+    "codes": {
+      "14331": 1,
+      "21399": 1
+    }
+  },
+  "L": {
+    "rows": [
+      3,
+      12,
+      20,
+      26
+    ],
+    "occupations": {
+      "bimbelotier": 1,
+      "cuisinier": 1,
+      "gonmagas": 1,
+      "quincaillier": 1
+    },
+    "codes": {
+      "11161": 1,
+      "16352": 1,
+      "18372": 1,
+      "18374": 1
+    }
+  },
+  "M": {
+    "rows": [
+      2,
+      3,
+      6,
+      7,
+      9,
+      11,
+      17,
+      19,
+      20,
+      21,
+      25,
+      27,
+      28,
+      29
+    ],
+    "occupations": {
+      "comptable": 1,
+      "d": 1,
+      "edecce": 1,
+      "edece": 1,
+      "eingenieur": 3,
+      "etudiant": 1,
+      "goncafe": 1,
+      "ocuisinier": 1,
+      "ofourreur": 2,
+      "photelier": 1,
+      "reprtdec": 1
+    },
+    "codes": {
+      "10152": 2,
+      "12174": 2,
+      "12372": 1,
+      "13174": 1,
+      "18371": 2,
+      "18373": 1,
+      "18374": 1,
+      "18375": 1,
+      "18377": 2,
+      "19389": 1
+    }
+  },
+  "N": {
+    "rows": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      15,
+      23,
+      25
+    ],
+    "occupations": {
+      "concierge": 1,
+      "d": 1,
+      "ebureau": 1,
+      "edece": 1,
+      "emagasinier": 1,
+      "mdtissus": 1,
+      "oajusteur": 1,
+      "omecien": 1,
+      "otourneur": 1
+    },
+    "codes": {
+      "12211": 1,
+      "12254": 1,
+      "12260": 1,
+      "16351": 1,
+      "16352": 1,
+      "18374": 1,
+      "18377": 2,
+      "21399": 1
+    }
+  },
+  "O": {
+    "rows": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      15,
+      16,
+      20,
+      21,
+      23,
+      24,
+      27,
+      28,
+      29,
+      30
+    ],
+    "occupations": {
+      "ebanque": 1,
+      "edeb": 1,
+      "infirmiere": 1,
+      "ingenieur": 1,
+      "mecdent": 1,
+      "neant": 6,
+      "omachiniste": 1,
+      "pharmacien": 1,
+      "rept": 1,
+      "rtcce": 2
+    },
+    "codes": {
+      "12174": 1,
+      "12222": 2,
+      "12260": 1,
+      "18374": 5,
+      "18377": 2,
+      "19384": 2,
+      "20392": 1,
+      "20395": 1,
+      "22108": 1
+    }
+  },
+  "P": {
+    "rows": [
+      2,
+      3,
+      6,
+      9,
+      11,
+      16,
+      17,
+      18,
+      19,
+      23,
+      24,
+      25,
+      26,
+      29,
+      30
+    ],
+    "occupations": {
+      "comcuis": 1,
+      "d": 3,
+      "ecce": 1,
+      "edactylo": 1,
+      "elevebarts": 1,
+      "entrepreneur": 1,
+      "ingenieur": 1,
+      "neant": 4,
+      "rept": 1,
+      "restt": 1
+    },
+    "codes": {
+      "12174": 2,
+      "12265": 1,
+      "18371": 1,
+      "18374": 3,
+      "18376": 1,
+      "18377": 1,
+      "19389": 1,
+      "21399": 3,
+      "22408": 2
+    }
+  }
+}
