@@ -1,8 +1,11 @@
 Thomas Constum, Nicolas Kempf, Thierry Paquet, Pierrick Tranouez,
 Clément Chatelain, Sandra Brée and François Merveille. POPP datasets.
-Paris census of 1926, Archives de Paris. Generic test split.
-Native RGB crops of the profession and administration columns.
-Transcriptions grouped by page and normalized into token inventories.
+Paris census of 1926, Archives de Paris. Generic train, validation and test splits.
+Adaptations: cropped administrative entries from line images and reduced
+right-column previews of double-page scans. Page and card IDs reassigned.
+Constum et al., Recognition and information extraction in historical
+handwritten tables: toward understanding early 20th century Paris census,
+DAS 2022. https://doi.org/10.1007/978-3-031-06555-2_10
 https://doi.org/10.5281/zenodo.6581158
 Creative Commons Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/

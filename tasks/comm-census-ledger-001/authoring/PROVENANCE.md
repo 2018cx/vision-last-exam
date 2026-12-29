@@ -1,45 +1,46 @@
-# Paris census register audit
+# Repeated entries in the Paris census
 
-The [POPP datasets](https://doi.org/10.5281/zenodo.6581158) by Constum et al. pair archival pages with line-level transcriptions. See the [recognition study](https://hal.science/hal-03675614) and NOTICE for attribution. The original entries date to 1926. The two separate indexes are constructed for this task.
+The archival question is which physical line an index image belongs to. The card readings and page totals are supplied. None of the 1,920 physical rows is marked as a target. At preview scale a 196 by 64 entry spans about 8.17 by 2.67 pixels. Magnifying a thumbnail enlarges these integrated intensities. Distinguishing occurrences depends on how pen strokes, cancellation marks and ruling lines contribute to adjacent samples.
 
-## Sampling and transcription
+## Source and inclusion rule
 
-Use all sixteen pages of the Generic test split, 30 body lines per page. The source page names are in [pages.json](pages.json). For page width w, retain columns floor(0.78w) through w - 1 at full height and native resolution. This omits the identifying columns while retaining the printed header, rules, occupation and administration fields.
+[Constum et al., POPP](https://doi.org/10.5281/zenodo.6581158), 1926 Paris census, Archives de Paris. See [NOTICE](../NOTICE) for attribution, changes and CC BY 4.0. The two image products represent the same scans. Card and opening filenames use randomized labels. No pair of cards has a pixel-identical full-width suffix and prefix, even one scanline high. The source audit checks this directly.
 
-In Generic/lines/labels.json the final two cells of each ten-field line correspond to the two rightmost columns. Include every row with a nonempty occupation and exactly five ASCII digits after removing spaces in the final cell. POPP uses the currency sign as the empty-cell marker. Read the two-digit line suffix as zero-based. The scored row is that index plus one.
+Across all Generic splits, parse ten-field line records and remove spaces from the final field. Rank five-digit codes by the number of openings with that code on both facing pages. Take the two most widespread readings, 18377 and 22408. Use every opening with both readings on both pages and every occurrence of either reading on those pages. This gives 32 openings, 64 pages and 191 plus 181 entries. The selection function takes only the source labels as input.
 
-For the occupation token, case-fold, use Unicode NFD and retain alphanumeric characters. This treats accents and spacing uniformly and preserves abbreviations. Give the reader the exact inventory of tokens and digit strings with their page frequencies. Both inventories are sorted independently. The scored pairs are copied from the original row association. The Oracle writes this fixed register.
+The archive identifies the opening, side and zero-based body row in each line filename. Add one to that row for the answer row. The private [index](index.json) records two independently shuffled ID assignments. The oracle uses the resulting catalog links. The verifier compares the exact mapping. Neither depends on image-matching scores.
 
-## Why both columns matter
+## Competing occurrences
 
-The 192 queried rows contain 108 occupation tokens and 45 distinct codes. Eight tokens occur with multiple codes, and 22 codes have multiple occupation tokens. For example, a single two-letter token on page D takes four different codes. Counting from the header and following both sides of the ruling distinguishes them.
+A block consists of all listed slots on one page with one reading. There are 95 blocks with multiple occurrences (339 cards) and 33 singletons. Even given the correct page for every card, exchanging either member of any of 566 same-block pairs preserves every text and page constraint. The product of the block factorials exceeds 10^117. Even given the entire list of target rows and their readings, a uniform code-compatible guess has probability 1 / (191! × 181!).
 
-Even with perfect occupation readings and the best fixed code for each page and token chosen using the labels, this lookup achieves at most 177 exact pairs. In the opposite direction the upper bound for this lookup is 133. Assigning both inventories alphabetically in row order gives 9 exact pairs. The best of 1,000 seeded independent shuffles gives 15. There are more than 10^247 assignments consistent with the frequencies alone. These controls test specific shortcuts.
+On [P28R](../environment/assets/P28R.png), [C039](../environment/assets/C039.png) belongs to row 19. Its best individual cost falls on a different page, P27L. The complete assignment must respect both the reading counts and the row occupancies.
 
-## Competing readings
+## Public-input controls
 
-Use the source labels to identify every occupation that occurs on the same page with more than one code. This gives 28 rows across seven page and occupation combinations. The [vertical intervals](row_intervals.json) are zero-based and exclude the bottom endpoint. The source audit checks both columns and the line coordinates against POPP's ALTO files for all 28 rows.
+[align.py](align.py) reads only the supplied images and register. It estimates the vertical pitch and phase from the periodic rulings in the body of each page and locates the bottom border jointly on facing pages. That gives 30 candidate rows per page, including blanks.
 
-Three of these combinations have exactly two distinct codes differing in a single digit. In each, exchanging the codes leaves both frequency tables, the occupations and even the multiset of complete occupation-code pairs intact. The distinction resides in which physical line carries each stroke.
+The coarse fit integrates high-resolution ink over possible thumbnail sampling positions. It estimates the drift of the column from cards on the same page. A second fit accounts for the fact that Lanczos samples near the crop boundary also depend on ink outside the card. It uses the surrounding preview samples to estimate the contribution from inside the crop, weighting the residual by its conditional covariance under a white texture model. The final integer assignment uses one placement per card, at most one card per row and exact per-page reading totals.
 
-Fix every row’s occupation and give the complete multiset of paired records on each page. For a token appearing n times with code multiplicities m, the possible placements number n! divided by the product of m! over its codes. Across the seven sets the factors are 2, 2, 10, 120, 3, 360 and 24. Their product is 124,416,000. This counts the arrangements left unresolved by the two specified inputs alone. The diagnostic also checks each unequal-code exchange against the paired records.
+| Control | Error counted | Repeated | Singleton |
+| --- | --- | ---: | ---: |
+| Independent lowest residual | Wrong page | 17 | 3 |
+| Grid, quotas and row exclusivity | Wrong location | 1 | 0 |
+| Joint fit with boundary context | Wrong location | 0 | 0 |
 
-| Page and token | Rows | Evidence in column 15 |
-|---|---|---|
-| [A](../environment/assets/A.png) · gondhotel | 11, 15 | The curved terminal 3 in 18373 extends below the crossing stroke. Row 15 ends in the tall 1 of 18371. |
-| [C](../environment/assets/C.png) · d | 03, 26 | Both occupation cells use ditto marks. The terminal 4 in 18374 and 7 in 18377 can be checked against the preceding rows on the same sheet. |
-| [M](../environment/assets/M.png) · eingenieur | 06, 11, 27 | The second digit distinguishes 12174 from 13174. The horizontal strokes intersect the digits at different heights. See the [submitted reading](astra-xhigh/README.md). |
+The controls use 12 initial and 16 refinement phases per axis. The independent control only predicts a page. The other controls recover both page and body row. The ground truth comes from the source catalog, independently of these fits. Only [audit.py](audit.py) reads the answer key to measure errors. A prompt-only enumeration and a sorted metadata-only allocation respecting all per-page reading totals both receive reward 0.
 
-On [page P](../environment/assets/P.png) compare the four occurrences of neant at rows 11, 16, 19 and 23. The cancellation line crosses a different part of each number. Keep the printed row boundaries as the reference. The source checks do not require interpreting an occupation as a particular employer.
+Run from the task directory with the environment dependencies. The last argument to the audit is optional.
 
-The archived answer resolves six of the seven competing sets, including two of the three single-digit contrasts. The [diagnostic](competition.py) reports exact rows and complete sets separately. It also constructs an image-free assignment. It estimates token-code affinity from co-occurrences on other pages, rewards matching multiplicities and uses maximum-weight bipartite assignment while preserving the input order of row numbers. This recovers 13 of 192 rows and no complete competing set.
+```bash
+OPENBLAS_NUM_THREADS=3 python authoring/align.py environment/assets /tmp/ledger-fit
+python authoring/audit.py /tmp/ledger-fit authoring/astra-xhigh/failure/answer.json
+```
 
-## Reproduction
+## Source reproduction
 
-Download popp.zip from the linked Zenodo record (published MD5 1e6b0b56a6843421711b45ad2f5d0eaa). Run from the task directory with Python 3.11, Pillow, NumPy and SciPy. The first command compares every supplied pixel, reconstructs the row associations and checks both published indexes. The remaining checks use only packaged files.
+Use Pillow 11.3.0 and NumPy in a separate authoring environment for pixel-identical resizing. The released PNGs are fixed inputs. The source audit reads the Generic labels, double-page PNGs and line TIFFs from `popp.zip` (archive MD5 `1e6b0b56a6843421711b45ad2f5d0eaa`). It regenerates the complete inventory, all card and slot links, and every pixel. The left and right strips span 39.5–53.5% and 83.5–98.5% of the scan width respectively, at full height before reduction. Cards are centered vertically at the right edge of each original line.
 
 ```bash
 python authoring/check_source.py /path/to/popp.zip
-python authoring/controls.py
-python authoring/competition.py
 ```

@@ -3,8 +3,8 @@ artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
 
 [task]
 name = "vle/comm-census-ledger-001"
-version = "0.1.0"
-description = "Rejoin separated occupation and code indexes against original handwritten census registers."
+version = "0.7.0"
+description = "Reassociate repeated handwritten administrative entries with their exact census page and row."
 keywords = ["vle", "census", "palaeography", "ledger", "archival", "handwriting"]
 
 [metadata]
@@ -17,9 +17,9 @@ source_id = "6581158"
 source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 16
-image_resolution = "254-282 x 1790-1969"
-reward_rule = "Exact occupation token and five-digit code for every queried register row."
+image_count = 436
+image_resolution = "196x64 entry crops and variable 1/24-scale page previews"
+reward_rule = "Exact page and physical row for every entry crop."
 
 [agent]
 timeout_sec = 7200

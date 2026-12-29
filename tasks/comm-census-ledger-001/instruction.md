@@ -1,15 +1,19 @@
-# Rejoin the Paris census occupation register
+# Restore the row links of a Paris census index
 
-In a set of 1926 Paris census sheets, two indexes survive for each page. One records the handwritten occupation entries and the other records the five-digit entries in the adjacent administration column. Both preserve multiplicity but have lost their row associations. Reconstruct the joint register from the page images.
+The same administrative codes recur in many hands and often recur within a single page. Reconnect each detached entry to its exact occurrence in the original register. The transcription is already known.
 
-## Reading the pages
+## Two views of the archive
 
-The files `A.png` through `P.png` in `/workspace/assets/` show the right edge of sixteen census pages at native resolution. Read the column headed PROFESSION (14) and the adjacent column (15) on the right. There are 30 body rows per page, numbered from 1 immediately below the header, including blank rows. Follow the printed row divisions across both columns. Entries can extend over a ruling. Some digits have a horizontal stroke drawn through them.
+Files are under /workspace/assets/. The grayscale PNGs come from two representations of the same 1926 census material.
 
-The file `register.json` lists each page's queried row numbers and two separate frequency tables. Use each token and code exactly as many times as listed on that page. Rows outside the query list do not consume entries. The two tables are independently sorted.
+- Each card C001.png through C372.png is a 196 by 64 pixel crop at the right end of a line image from the page transcription archive. Cards keep the original orientation of those line images.
+- P01 through P32 identify double-page scans. The suffix L or R denotes the left or right page. Each page preview shows the right-hand columns at 1/24 of the original scan dimensions in each direction, rounded to whole pixels (Lanczos resampling). The preview retains the page skew. The two representations may differ slightly in rotation, sampling and crop origin.
+- The administrative entries lie in the rightmost ruled column. Each card covers about 8 by 2.7 preview pixels. Each page has 30 body rows numbered 01 through 30 from the top below the printed header. Count blank rows. Writing may cross a ruling, and cancellation strokes can run through several digits.
 
-Occupation tokens are archival readings in lowercase with accents, spaces and punctuation removed. Retain abbreviations and prefixes. A ditto entry such as d with a raised circle is represented by the token d. Match the mark itself rather than expanding it to the occupation above. Copy the inventory token exactly. Read the five digits in the administration column on that row, ignoring spacing and horizontal strokes. The same occupation can appear with different codes.
+The file register.json gives the archival reading of each card in `cards` and the number of occurrences of each target reading on each page in `counts`. Other writing remains visible as context. Card IDs are arbitrary. Both the locations of the target rows and their links to the detached images must be recovered.
 
-## Output and scoring
+## Deliverable
 
-Write `/workspace/answer.json` as a single UTF-8 JSON object. For each of the 192 queried rows use the uppercase page letter followed by the two-digit body row number as the key. The value must be a two-element JSON array of strings [occupation token, five-digit code]. Include every queried key exactly once, with no extra keys or commentary. Reward is 1 if every pair is correct and 0 otherwise.
+Write /workspace/answer.json as one UTF-8 JSON object mapping every card ID without its extension to the physical row where it originated. Use the page ID followed by a hyphen and the two-digit body row number, in the form PnnL-rr or PnnR-rr. Count from 01 to 30 on each side independently. Each physical row can be used at most once. Respect the per-page counts for each reading. Do not include duplicate keys, additional fields or prose.
+
+Reward is 1 for the exact archival assignment and 0 otherwise.

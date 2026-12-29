@@ -2,21 +2,20 @@
 
 **GPT-6.3 Astra, xhigh · reward 0**
 
-Astra assigned the two codes to the wrong occurrences of the same occupation on page M. Its answer satisfies both frequency tables on every page.
+GPT-6.3 Astra xhigh shifted both repeated readings on P19L down two rows. The error covers eight occurrences of 18377 and two of 22408. The page counts and unique-row constraint admit the entire shift.
 
 ## What went wrong
 
-The discrepancy is one transposition. On [page M](../../environment/assets/M.png), rows 06, 11 and 27 have the same occupation token. The cancellation strokes pass through the distinguishing digit in column 15. The published line transcriptions and the page ALTO file place the entries as follows.
+The bottom rule sets the absolute row numbering. In [P19L](../../environment/assets/P19L.png) a dark interior line competes with the border. The trajectory estimates the pitch from periodic contrast and numbers the rows backward from the darkest candidate near the bottom (items 26 and 28). Changing the right-edge estimate from 14 to 19.3 in item 43 also changed the columns used to locate the border.
 
-| Row | Native vertical interval, zero-based pixels | POPP code | Submitted code |
-|---|---|---|---|
-| M06 | 450 to 513 | 12174 | 13174 |
-| M11 | 719 to 782 | 12174 | 12174 |
-| M27 | 1576 to 1639 | 13174 | 12174 |
+| Profile columns, zero-based | Mean gray at y = 106 | Mean gray at y = 112 | Selected y | Pitch in pixels |
+| --- | ---: | ---: | ---: | ---: |
+| 4 through 17 | 118.21 | 119.86 | 106 | 3.022 |
+| 0 through 12 | 136.46 | 128.54 | 112 | 3.023 |
 
-The agent enlarged the three entries together. In event `item_83` it interpreted the rounded lower stroke in M06 as part of a 3. The crossing line runs through the lower part of that digit, while in M11 the line crosses the top. Compare the second digit with the same writer's M11 and M27 in the rightmost column. The input inventory gives two copies of 12174 and one of 13174. Assigning 13174 to M06 leaves 12174 for M27. The counts therefore agree even though the physical row links differ.
+The six-pixel displacement spans two ruling intervals. For example, C108 moved from row 01 to 03, C014 from 18 to 20 and C148 from 24 to 26. Local ink correspondences can survive this translation because the same image locations acquire different row labels. The [public fit](../align.py) uses the paired page borders and a common row pitch within each page to recover the physical numbering.
 
-The verifier reports 190 exact rows out of 192. Exchanging just the two code strings restores the archival associations. Both source representations belong to the same published annotation set.
+**Competing occurrences.** The verifier identifies 10 wrong locations in repeated page/reading blocks and zero in singleton blocks. All ten share the P19L offset. The [diagnostic](diagnose.py) reproduces both profiles from the public PNG, holds the submitted image locations fixed, and relabels them using the alternative border. This exactly accounts for the verifier's error set. Run `python authoring/astra-xhigh/diagnose.py` from the task directory.
 
 ## Conditions and evidence
 

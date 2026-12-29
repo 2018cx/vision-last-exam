@@ -19,22 +19,14 @@ def invalid(_):
 def score(gt, out):
     if type(out) is not dict or out.keys() != gt.keys():
         raise ValueError("wrong key set")
-    errors = {}
-    for key, truth in gt.items():
-        row = out[key]
-        if type(row) is not list or len(row) != len(truth):
-            raise ValueError("length")
-        if type(row[0]) is not str or type(row[1]) is not str:
-            raise ValueError("string pair required")
-        wrong = [i + 1 for i in range(2) if row[i] != truth[i]]
-        if wrong:
-            errors[key] = wrong
-    return dict(
-        reward=int(not errors),
-        matched=len(gt) - len(errors),
-        total=len(gt),
-        incorrect_positions_1_based=errors,
-    )
+    pages = {v[:4] for v in gt.values()}
+    valid = {f"{page}-{i:02}" for page in pages for i in range(1, 31)}
+    if not all(type(v) is str and v in valid for v in out.values()) or len(
+        set(out.values())
+    ) != len(gt):
+        raise ValueError("invalid or repeated physical row")
+    errors = sorted(k for k in gt if gt[k] != out[k])
+    return {"reward": int(not errors), "incorrect_cards": errors}
 
 
 def main():
