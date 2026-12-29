@@ -1,0 +1,13 @@
+{
+  "reward": 0,
+  "entries": 2876,
+  "mismatches": 2,
+  "misfiled_positions": {
+    "L02": [
+      28
+    ],
+    "L09": [
+      12
+    ]
+  }
+}

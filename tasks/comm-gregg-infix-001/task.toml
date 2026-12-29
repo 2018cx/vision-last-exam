@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/comm-gregg-infix-001"
+version = "0.1.0"
+description = "Restore a concordance of Gregg shorthand internal stroke contrasts across two print editions"
+keywords = ["vle", "stenography", "concordance", "shorthand"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "Hugging Face"
+source_id = "grascii/gregg-preanniversary-words and grascii/gregg-anniversary-words"
+source_license = "MIT"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 41
+image_resolution = "1536 wide, 144 pixels per row"
+reward_rule = "Exact cross-edition bijection consistent with a common alphabetical order."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
