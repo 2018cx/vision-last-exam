@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/phys-yarn-arc-001"
+version = "0.1.0"
+description = "Recover yarn connectivity and winding from a limited-angle X-ray sweep."
+keywords = ["vle", "xray", "tomography", "micro-ct", "fibers", "winding"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "III. Super-Decoding"
+modality = "silent_video"
+source_platform = "Zenodo"
+source_id = "7244118"
+source_license = "GPL-3.0-or-later"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1200x214"
+video_duration_sec = 12.1
+video_fps = 10
+reward_rule = "Exact endpoint permutation and every pairwise lift strictly within 180 degrees."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
