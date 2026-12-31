@@ -10,7 +10,7 @@ keywords = ["vle", "xray", "tomography", "micro-ct", "fibers", "winding"]
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
-capability = "III. Super-Decoding"
+capability = "II. Hyper-Capacity"
 modality = "silent_video"
 source_platform = "Zenodo"
 source_id = "7244118"
